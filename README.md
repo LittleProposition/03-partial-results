@@ -10,10 +10,15 @@ The draft settles the logarithmic exponent in a specified range of Conjecture 4.
 
 For large $r$, $n\ge r^2$ and $\lceil\log\log r\rceil\le s\le\sqrt r/\log r$, every $r$-edge-colouring of $K_n$ contains a connected subgraph with at most $s$ colours and at least $c s^2 n\log r/(r(\log\log r)^2)$ vertices.
 
+The parameter $f(n,r,s)$ is the largest order of a connected subgraph using at most $s$ colours guaranteed in every $r$-edge-colouring of $K_n$. In the range $(1+\varepsilon)\log\log r\le s\le r^{1/2-\varepsilon}$, the draft gives the tight estimate $\Theta_{\varepsilon}(s^2n\log r/r)$. The transition near $s=\log\log r$ and a matching estimate throughout the full range remain unresolved in this draft.
+
 [Article](https://littleproposition.github.io/03-partial-results/many-colours/) · [PDF](https://littleproposition.github.io/03-partial-results/many-colours/many-colours.pdf) · [TeX](./many-colours/many-colours.tex) · [Notes](./many-colours/README.md)
 
 **Problem and background**  
 [Alon, Bucić, Christoph and Krivelevich, The power of many colours, Conjecture 4.2 (2024)](https://doi.org/10.1017/fms.2024.120)
+
+**Keywords and related searches**  
+The power of many colours; The power of many colors; Alon–Bucić–Christoph–Krivelevich conjecture (Alon Bucic Christoph Krivelevich); Conjecture 4.2 (Forum of Mathematics, Sigma 2024, arXiv:2308.15387); large connected components using few colours; large connected subgraphs using few colors; monochromatic connected components; multicoloured connected components; multicolored connected subgraphs; r-edge-colouring of complete graphs; r-edge-colorings of K_n; at most s colours; union of s colour classes; f(n,r,s); guarantees for largest connected component; s^2 n log r/r; log log r; logarithmic exponent; log-log loss; s near log log r; s up to sqrt(r)/log r; uniform lower bound; near-optimal estimates; block-merging method; stars with common centres; multicolour Ramsey theory; extremal graph theory; combinatorial constructions; probabilistic combinatorics.
 
 ## [Thomassen’s conjecture on subgraphs of large girth](https://littleproposition.github.io/03-partial-results/thomassen-counterexample/)
 
@@ -21,10 +26,15 @@ A proposed counterexample to Thomassen’s 1983 conjecture on subgraphs of large
 
 The draft proposes bipartite graphs of arbitrarily large average degree in which every nonempty subgraph of girth at least an absolute $g_0$ has average degree at most $60$. The construction awaits verification.
 
+The original conjecture asks whether for every pair $d,g$ of positive integers every graph of sufficiently large average degree contains a subgraph with average degree at least $d$ and girth at least $g$. The proposed counterexample would refute it by taking $d=61$ and $g=g_0$; this conclusion is conditional on independent verification of the construction.
+
 [Article](https://littleproposition.github.io/03-partial-results/thomassen-counterexample/) · [PDF](https://littleproposition.github.io/03-partial-results/thomassen-counterexample/Thomassen-counterexample.pdf) · [TeX](./thomassen-counterexample/Thomassen-counterexample.tex) · [Notes](./thomassen-counterexample/README.md)
 
 **Problem and background**  
 [Thomassen, Girth in graphs (1983)](https://doi.org/10.1016/0095-8956%2883%2990067-9)
+
+**Keywords and related searches**  
+Carsten Thomassen's conjecture (Thomassen conjecture); *Girth in graphs* (JCTB 1983); Open Problem Garden OPG-46708, *Subgraph of large average degree and large girth*; graphs of large average degree; arbitrarily large average degree; large minimum degree; high-girth subgraphs; subgraphs of large girth; high-girth subgraphs of high average degree; large average degree and large girth conjecture; bipartite graphs; average degree obstruction; bounded average degree of high-girth subgraphs; candidate counterexample; proposed disproof; d=61; absolute girth g_0; uniform average degree bound 60; short cycles; Kühn–Osthus theorem (Kuhn-Osthus); C4-free subgraphs of large average degree; Erdős–Sauer problem (Erdos-Sauer); Janzer–Sudakov regular subgraphs; SL2(Fp); finite groups; left and right multiplication; double cosets; cyclic subgroups; commuting actions; spectral expansion; expander graphs; Bourgain–Gamburd; free products; probabilistic sampling; structural graph theory; extremal combinatorics. This is a proposed construction awaiting independent verification.
 
 ## [The Erdős–Gyárfás function f(n,4,3)](https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/)
 
@@ -32,10 +42,16 @@ The draft gives a superlogarithmic lower bound for f(n,4,3), addressing the 1997
 
 The claimed bound is $f(n,4,3)>\log n\,(\log\log n)^{1/1000}$ for sufficiently large $n$. The tight order remains open in this project.
 
+Here $f(n,p,q)$ is the minimum number of colours in an edge-colouring of $K_n$ in which every $K_p$ spans at least $q$ colours. The draft would answer the specific question whether $f(n,4,3)=\omega(\log n)$, rather than determine its precise order of magnitude. The question also appears as Problem 3.25 in the Conlon–Fox–Sudakov survey.
+
 [Article](https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/) · [PDF](https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/main.pdf) · [TeX](./erdos-gyarfas-function/main.tex) · [Notes](./erdos-gyarfas-function/README.md)
 
 **Problem and background**  
 [Erdős and Gyárfás, A variant of the classical Ramsey problem, p. 460 (1997)](https://doi.org/10.1007/BF01195000)
+
+**Keywords and related searches**  
+Erdős–Gyárfás function (Erdos-Gyarfas function); Erdős–Gyárfás problem; *A variant of the classical Ramsey problem* (Combinatorica 1997, p. 460); Conlon–Fox–Sudakov, *Recent developments in graph Ramsey theory* (2015), Problem 3.25; generalized Ramsey numbers; generalised Ramsey numbers; generalized Ramsey colourings; generalized Ramsey colorings; f(n,p,q); f(n,4,3); (4,3)-colouring; (4,3)-coloring; minimum number of colours; edge-colouring of complete graphs; every K4 receives at least three colours; every K_4 spans at least three colors; two-coloured K4 forbidden; almost monochromatic K4; superlogarithmic lower bound; omega(log n); log n (log log n)^(1/1000); Omega(log n); Mubayi upper bound; Kostochka–Mubayi; Fox–Sudakov; rainbow cliques; rainbow-clique-free colourings; partition trees; common marked colours; four-cycle densities; multiscale counting; extremal graph theory; Ramsey theory; probabilistic combinatorics. The draft addresses superlogarithmic growth, not the full asymptotic order.
+
 
 ---
 
