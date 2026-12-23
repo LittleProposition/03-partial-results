@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Erdős–Gyárfás function f(n,4,3) | LittleProposition</title>
+<link rel="canonical" href="https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/">
+<link rel="stylesheet" href="../article.css">
+<link rel="alternate" type="application/pdf" href="https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/main.pdf">
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<meta name="description" content="The draft gives a superlogarithmic lower bound for f(n,4,3), addressing the 1997 question of Erdős and Gyárfás and Problem 3.25 of Conlon, Fox and Sudakov.">
+<meta name="robots" content="index,follow">
+<meta name="citation_title" content="A superlogarithmic lower bound for the Erdős–Gyárfás function">
+<meta name="citation_author" content="Anonymous">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/">
+<meta name="citation_pdf_url" content="https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/main.pdf">
+<meta name="citation_keywords" content="Erdős–Gyárfás function, (4,3)-colourings, generalized Ramsey numbers, superlogarithmic growth, edge colourings, four-cycle density">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A superlogarithmic lower bound for the Erdős–Gyárfás function">
+<meta property="og:description" content="The draft gives a superlogarithmic lower bound for f(n,4,3), addressing the 1997 question of Erdős and Gyárfás and Problem 3.25 of Conlon, Fox and Sudakov.">
+<meta property="og:url" content="https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/#article",
+  "url": "https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/",
+  "mainEntityOfPage": "https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/",
+  "headline": "A superlogarithmic lower bound for the Erdős–Gyárfás function",
+  "description": "The draft gives a superlogarithmic lower bound for f(n,4,3), addressing the 1997 question of Erdős and Gyárfás and Problem 3.25 of Conlon, Fox and Sudakov.",
+  "abstract": "The draft gives f(n,4,3) > log n · (log log n)^(1/1000) for all sufficiently large n. In particular, this would imply f(n,4,3) = ω(log n).",
+  "inLanguage": "en",
+  "creativeWorkStatus": "Partial result",
+  "datePublished": "2026",
+  "isAccessibleForFree": true,
+  "publisher": {
+    "@type": "Organization",
+    "name": "LittleProposition",
+    "url": "https://github.com/LittleProposition"
+  },
+  "keywords": [
+    "Erdős–Gyárfás function",
+    "(4,3)-colourings",
+    "generalized Ramsey numbers",
+    "superlogarithmic growth",
+    "edge colourings",
+    "four-cycle density"
+  ],
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "Erdős and Gyárfás, A variant of the classical Ramsey problem, p. 460 (1997)",
+      "url": "https://doi.org/10.1007/BF01195000"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Conlon, Fox and Sudakov, Recent developments in graph Ramsey theory, Problem 3.25 (2015)",
+      "url": "https://doi.org/10.1017/CBO9781316106853.003"
+    }
+  ],
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/main.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<nav aria-label="Repository"><a href="https://github.com/LittleProposition/03-partial-results">Partial results</a> <span aria-hidden="true">/</span> <a href="https://github.com/LittleProposition/03-partial-results/blob/main/erdos-gyarfas-function/README.md">Project notes</a></nav>
+<article>
+<header>
+<p class="status">Partial result · Anonymous manuscript · 2026</p>
+<h1>A superlogarithmic lower bound for the Erdős–Gyárfás function</h1>
+<p class="lead">The draft gives a superlogarithmic lower bound for f(n,4,3), addressing the 1997 question of Erdős and Gyárfás and Problem 3.25 of Conlon, Fox and Sudakov.</p>
+<div class="resources"><a href="https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/main.pdf">Read PDF</a>
+<a href="https://github.com/LittleProposition/03-partial-results/blob/main/erdos-gyarfas-function/main.tex">LaTeX</a>
+<a href="https://github.com/LittleProposition/03-partial-results/blob/main/erdos-gyarfas-function/README.md">Project notes</a></div>
+</header>
+<section><h2>Original problem</h2>
+<p>How many colours are needed to colour the edges of Kₙ so that every copy of K₄ receives at least three colours? Erdős and Gyárfás asked whether this minimum, f(n,4,3), grows faster than log n.</p></section>
+<section class="result"><h2>Main result</h2>
+<p>The draft gives f(n,4,3) &gt; log n · (log log n)<sup>1/1000</sup> for all sufficiently large n. In particular, this would imply f(n,4,3) = ω(log n).</p></section>
+<section><h2>What remains open</h2>
+<p>The lower bound addresses superlogarithmic growth. Determining the order of f(n,4,3) up to constant factors remains a separate goal of this project.</p></section>
+<section><h2>Proof method</h2>
+<p>The proof uses partition trees, common marked colours along random paths, and a multiscale argument based on four-cycle densities.</p></section>
+<section><h2>Sources and related work</h2>
+<ul class="references">
+<li><a href="https://doi.org/10.1007/BF01195000">Erdős and Gyárfás, A variant of the classical Ramsey problem, p. 460 (1997)</a></li>
+<li><a href="https://doi.org/10.1017/CBO9781316106853.003">Conlon, Fox and Sudakov, Recent developments in graph Ramsey theory, Problem 3.25 (2015)</a></li>
+</ul></section>
+<footer>
+<p><strong>Manuscript status.</strong> This page summarises a preliminary manuscript. Its claims await independent verification.</p>
+<p><strong>AI assistance.</strong> The manuscript was prepared with AI assistance under the author’s guidance.</p>
+<p><a href="https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/">Permanent article link</a> · <a href="https://github.com/LittleProposition/03-partial-results">GitHub repository</a></p>
+</footer>
+</article>
+</main>
+</body>
+</html>

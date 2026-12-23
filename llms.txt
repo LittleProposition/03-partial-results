@@ -1,0 +1,15 @@
+# Partial results
+
+> Anonymous research manuscripts from LittleProposition. These preliminary claims await independent verification.
+
+## Research articles
+
+- [Large connected components using few colours](https://littleproposition.github.io/03-partial-results/many-colours/) — The draft settles the logarithmic exponent in a specified range of Conjecture 4.2 of Alon, Bucić, Christoph and Krivelevich.
+- [Thomassen’s conjecture on subgraphs of large girth](https://littleproposition.github.io/03-partial-results/thomassen-counterexample/) — A proposed counterexample to Thomassen’s 1983 conjecture on subgraphs of large average degree and large girth (OPG-46708).
+- [The Erdős–Gyárfás function f(n,4,3)](https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/) — The draft gives a superlogarithmic lower bound for f(n,4,3), addressing the 1997 question of Erdős and Gyárfás and Problem 3.25 of Conlon, Fox and Sudakov.
+
+## Full text
+
+- [Large connected components using few colours (PDF)](https://littleproposition.github.io/03-partial-results/many-colours/many-colours.pdf)
+- [A counterexample to Thomassen’s conjecture on subgraphs of large girth (PDF)](https://littleproposition.github.io/03-partial-results/thomassen-counterexample/Thomassen-counterexample.pdf)
+- [A superlogarithmic lower bound for the Erdős–Gyárfás function (PDF)](https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/main.pdf)

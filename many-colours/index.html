@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Large connected components using few colours | LittleProposition</title>
+<link rel="canonical" href="https://littleproposition.github.io/03-partial-results/many-colours/">
+<link rel="stylesheet" href="../article.css">
+<link rel="alternate" type="application/pdf" href="https://littleproposition.github.io/03-partial-results/many-colours/many-colours.pdf">
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<meta name="description" content="The draft settles the logarithmic exponent in a specified range of Conjecture 4.2 of Alon, Bucić, Christoph and Krivelevich.">
+<meta name="robots" content="index,follow">
+<meta name="citation_title" content="Large connected components using few colours">
+<meta name="citation_author" content="Anonymous">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="https://littleproposition.github.io/03-partial-results/many-colours/">
+<meta name="citation_pdf_url" content="https://littleproposition.github.io/03-partial-results/many-colours/many-colours.pdf">
+<meta name="citation_keywords" content="edge colouring, connected components, few colours, multicolour Ramsey theory, logarithmic exponent, complete graphs">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Large connected components using few colours">
+<meta property="og:description" content="The draft settles the logarithmic exponent in a specified range of Conjecture 4.2 of Alon, Bucić, Christoph and Krivelevich.">
+<meta property="og:url" content="https://littleproposition.github.io/03-partial-results/many-colours/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://littleproposition.github.io/03-partial-results/many-colours/#article",
+  "url": "https://littleproposition.github.io/03-partial-results/many-colours/",
+  "mainEntityOfPage": "https://littleproposition.github.io/03-partial-results/many-colours/",
+  "headline": "Large connected components using few colours",
+  "description": "The draft settles the logarithmic exponent in a specified range of Conjecture 4.2 of Alon, Bucić, Christoph and Krivelevich.",
+  "abstract": "Let f(n,r,s) be the guaranteed order of a connected subgraph using at most s colours in an r-edge-colouring of Kₙ. For sufficiently large r, n ≥ r² and ⌈log log r⌉ ≤ s ≤ √r/log r, the draft gives f(n,r,s) ≥ c s² n log r / (r (log log r)²), with c > 0 absolute. The power two in the denominator is optimal for this uniform bound. For fixed 0 \u003c ε \u003c 1/2 and (1 + ε)log log r ≤ s ≤ r^(1/2 − ε), the draft gives f(n,r,s) = Θ_ε(s² n log r / r). Logarithms are to base two.",
+  "inLanguage": "en",
+  "creativeWorkStatus": "Partial result",
+  "datePublished": "2026",
+  "isAccessibleForFree": true,
+  "publisher": {
+    "@type": "Organization",
+    "name": "LittleProposition",
+    "url": "https://github.com/LittleProposition"
+  },
+  "keywords": [
+    "edge colouring",
+    "connected components",
+    "few colours",
+    "multicolour Ramsey theory",
+    "logarithmic exponent",
+    "complete graphs"
+  ],
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "Alon, Bucić, Christoph and Krivelevich, The power of many colours, Conjecture 4.2 (2024)",
+      "url": "https://doi.org/10.1017/fms.2024.120"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Preprint of The power of many colours (arXiv:2308.15387)",
+      "url": "https://arxiv.org/abs/2308.15387"
+    }
+  ],
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://littleproposition.github.io/03-partial-results/many-colours/many-colours.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<nav aria-label="Repository"><a href="https://github.com/LittleProposition/03-partial-results">Partial results</a> <span aria-hidden="true">/</span> <a href="https://github.com/LittleProposition/03-partial-results/blob/main/many-colours/README.md">Project notes</a></nav>
+<article>
+<header>
+<p class="status">Partial result · Anonymous manuscript · 2026</p>
+<h1>Large connected components using few colours</h1>
+<p class="lead">The draft settles the logarithmic exponent in a specified range of Conjecture 4.2 of Alon, Bucić, Christoph and Krivelevich.</p>
+<div class="resources"><a href="https://littleproposition.github.io/03-partial-results/many-colours/many-colours.pdf">Read PDF</a>
+<a href="https://github.com/LittleProposition/03-partial-results/blob/main/many-colours/many-colours.tex">LaTeX</a>
+<a href="https://github.com/LittleProposition/03-partial-results/blob/main/many-colours/README.md">Project notes</a></div>
+</header>
+<section><h2>Original problem</h2>
+<p>In every r-edge-colouring of the complete graph Kₙ, how many vertices can one guarantee in a connected subgraph using at most s colours? Write f(n,r,s) for this guarantee. Conjecture 4.2 in The power of many colours asks for the exponent of log r in the bound for f(n,r,s).</p></section>
+<section class="result"><h2>Main result</h2>
+<p>Let f(n,r,s) be the guaranteed order of a connected subgraph using at most s colours in an r-edge-colouring of Kₙ. For sufficiently large r, n ≥ r² and ⌈log log r⌉ ≤ s ≤ √r/log r, the draft gives f(n,r,s) ≥ c s² n log r / (r (log log r)²), with c &gt; 0 absolute. The power two in the denominator is optimal for this uniform bound. For fixed 0 &lt; ε &lt; 1/2 and (1 + ε)log log r ≤ s ≤ r<sup>1/2 − ε</sup>, the draft gives f(n,r,s) = Θ<sub>ε</sub>(s² n log r / r). Logarithms are to base two.</p></section>
+<section><h2>What remains open</h2>
+<p>The remaining goal for this project is a matching estimate throughout the range, including the transition near s = log log r. The uniform bound alone does not give a matching estimate for each s.</p></section>
+<section><h2>Proof method</h2>
+<p>The argument merges blocks of different sizes and constructs stars with a common set of centres, controlling the number of colours used by the resulting connected subgraph.</p></section>
+<section><h2>Sources and related work</h2>
+<ul class="references">
+<li><a href="https://doi.org/10.1017/fms.2024.120">Alon, Bucić, Christoph and Krivelevich, The power of many colours, Conjecture 4.2 (2024)</a></li>
+<li><a href="https://arxiv.org/abs/2308.15387">Preprint of The power of many colours (arXiv:2308.15387)</a></li>
+</ul></section>
+<footer>
+<p><strong>Manuscript status.</strong> This page summarises a preliminary manuscript. Its claims await independent verification.</p>
+<p><strong>AI assistance.</strong> The proof was developed with ChatGPT. Detailed verification is in progress.</p>
+<p><a href="https://littleproposition.github.io/03-partial-results/many-colours/">Permanent article link</a> · <a href="https://github.com/LittleProposition/03-partial-results">GitHub repository</a></p>
+</footer>
+</article>
+</main>
+</body>
+</html>

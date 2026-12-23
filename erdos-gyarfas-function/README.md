@@ -1,17 +1,23 @@
 # A Superlogarithmic Lower Bound for the Erdős–Gyárfás Function
 
+[Read the article summary](https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/)
+
 **Manuscript:** *A superlogarithmic lower bound for the Erdős–Gyárfás function.*
 
-[Read the PDF](./main.pdf) · [LaTeX manuscript](./main.tex)
+[Read the PDF](https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/main.pdf) · [LaTeX manuscript](./main.tex)
 
-## Overview
+## Original problem
+
+How many colours are needed to colour the edges of Kₙ so that every copy of K₄ receives at least three colours? Erdős and Gyárfás asked whether this minimum, f(n,4,3), grows faster than log n.
+
+- [Erdős and Gyárfás, A variant of the classical Ramsey problem, p. 460 (1997)](https://doi.org/10.1007/BF01195000)
+- [Conlon, Fox and Sudakov, Recent developments in graph Ramsey theory, Problem 3.25 (2015)](https://doi.org/10.1017/CBO9781316106853.003)
+
+## Notation
 
 This is a preliminary research manuscript on the **Erdős–Gyárfás function**
 $f(n,p,q)$, the minimum number of colours needed in an edge-colouring
 of $K_n$ in which every copy of $K_p$ receives at least $q$ colours.
-
-We focus on $f(n,4,3)$, the minimum number of colours in an edge-colouring
-of $K_n$ with no copy of $K_4$ using at most two colours.
 
 ## Main result
 
@@ -35,6 +41,10 @@ Kostochka and Mubayi proved a lower bound of order
 $\log n/\log\log\log n$, subsequently improved to $\Omega(\log n)$
 by Fox and Sudakov. The question also appears as Problem 3.25 in the
 survey of Conlon, Fox and Sudakov.
+
+## What remains open
+
+The lower bound addresses superlogarithmic growth. Determining the order of f(n,4,3) up to constant factors remains a separate goal of this project.
 
 ## Outline of the argument
 
