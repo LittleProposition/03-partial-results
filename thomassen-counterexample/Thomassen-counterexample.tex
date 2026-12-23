@@ -1,0 +1,1134 @@
+% Run pdfLaTeX three times from a clean directory to resolve references
+% and PDF bookmarks. The bibliography is included at the end of this file.
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,amsthm}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[english]{babel}
+\usepackage[babel]{microtype}
+\usepackage[shortlabels]{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage[capitalise]{cleveref}
+
+% ------ Page layout ------
+\renewcommand{\baselinestretch}{1}
+\addtolength{\footskip}{\baselineskip/2}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\titlespacing*{\section}
+  {0pt}{2.5ex plus .5ex minus .2ex}{1.2ex plus .2ex}
+\titlespacing*{\subsection}
+  {0pt}{2ex plus .4ex minus .2ex}{0.8ex plus .2ex}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+
+% ------ Theorem styles ------
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\newenvironment{poc}
+{\begin{proof}[Proof of claim]\renewcommand*{\qedsymbol}{$\blacksquare$}}
+{\end{proof}}
+
+% ------ Commands ------
+\newcommand{\avgdeg}{\operatorname{avgdeg}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}_2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+
+% ------ Cleveref ------
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{claim}{Claim}{Claims}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{defn}{Definition}{Definitions}
+
+\hypersetup{
+  hidelinks,
+  pdftitle={A Counterexample to Thomassen's Conjecture on Subgraphs of Large Girth},
+  pdfsubject={Working draft},
+  pdfkeywords={average degree, girth, bipartite graphs, expansion}
+}
+
+\title{A Counterexample to Thomassen's Conjecture\\
+       on Subgraphs of Large Girth}
+\author{}
+\date{\small Working draft}
+
+\begin{document}
+
+\maketitle
+\begin{abstract}
+In 1983, Thomassen conjectured that, for any positive integers $d$ and $g$,
+every graph of sufficiently large average degree contains a subgraph of
+average degree at least $d$ and girth at least $g$.
+We construct bipartite graphs of arbitrarily large average degree in which
+every subgraph of girth at least an absolute constant has average degree at
+most $60$.
+
+Our construction uses left and right multiplication in $\SL(\F_p)$.
+Commuting actions on opposite sides restrict the number of vertices at
+which a subgraph of large girth can use two given layers. Expansion for
+actions on the same side allows us to control the edges that remain on
+small sets of vertices. We combine these two estimates by decomposing
+the neighbourhoods on one side of the graph into pairs.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+How much of the average degree of a graph can one retain while
+eliminating all short cycles? In 1983, Thomassen~\cite{Thomassen}
+proposed the following conjecture. Throughout the paper all graphs
+are finite and simple. We write $\avgdeg(G)=2e(G)/|V(G)|$ for the
+average degree of a nonempty graph $G$ and give forests infinite girth.
+
+\begin{conjecture}[Thomassen~\cite{Thomassen}]\label{conj:thomassen}
+For all positive integers $d$ and $g$, there exists a constant $C=C(d,g)$
+such that every graph of average degree at least $C$ contains a subgraph
+of average degree at least $d$ and girth at least $g$.
+\end{conjecture}
+
+K\"uhn and Osthus~\cite{KO} proved that every graph of sufficiently large
+average degree contains a $C_4$-free subgraph of large average degree.
+By taking a maximum cut, their result implies \cref{conj:thomassen} for
+$g\le 6$. Montgomery, Pokrovskiy and Sudakov~\cite{MPS} subsequently
+improved the quantitative bound in this result.
+For general $g$, a theorem of Janzer and Sudakov~\cite{JS} on regular
+subgraphs implies that a graph of maximum degree $\Delta$ and average
+degree at least $C(d,g)\log\log(\Delta+4)$ contains the required subgraph.
+
+Our main result shows that the dependence on the maximum degree cannot
+be removed in general.
+
+\begin{theorem}\label{thm:main}
+There exists a positive integer $g_0$ such that, for every positive integer
+$D$, there is a bipartite graph $G$ of average degree at least $D$
+satisfying
+\[
+                  \avgdeg(H)\le 60
+\]
+for every nonempty subgraph $H\subseteq G$ of girth at least $g_0$.
+\end{theorem}
+
+Taking $d=61$ and $g=g_0$ in \cref{thm:main} disproves
+\cref{conj:thomassen}. We make no attempt to optimise either constant.
+
+To see the role of irregularity, let $G$ be an $r$-regular graph on
+$n$ vertices and keep each edge independently with probability $2d/r$,
+where $r\ge 2d$. There are at most $nr^{k-1}$ cycles of length $k$.
+For fixed $d$ and $g$, the expected number of retained edges is $dn$,
+while the expected number of retained cycles of length less than $g$
+is at most
+\[
+    \frac{n}{r}\sum_{k=3}^{g-1}(2d)^k=o(n)
+\]
+as $r$ tends to infinity. Deleting one edge from each such cycle gives
+the desired subgraph for large $r$.
+
+The construction of Pyber, R\"odl and Szemer\'edi~\cite{PRS} of graphs
+with large average degree and no $3$-regular subgraph illustrates the
+difficulty caused by vertices of widely varying degrees. One may arrange
+a bipartite graph with parts $X$ and $Y$ so that $X$ is partitioned into
+layers of very different sizes and every vertex of $Y$ has one neighbour
+in each layer. In our setting there is a further difficulty. If the
+neighbours in different layers are chosen independently and uniformly,
+one may have very few short cycles to begin with. We shall impose
+relations between every two layers, while keeping enough independence
+to rule out dense subgraphs of large girth on small vertex sets.
+
+\medskip
+\noindent\textbf{Organization of the paper.}
+In \cref{sec:overview} we give an overview of the proof.
+In \cref{sec:construction} we describe the group actions and the random
+construction. In \cref{sec:two} we bound the number of vertices using two
+given layers. In \cref{sec:small} we control the matchings on small sets.
+We complete the proof of \cref{thm:main} in \cref{sec:mainproof}.
+Finally, in \cref{sec:group} we prove the group-theoretic lemma used in
+the construction.
+
+\section{Proof overview of Theorem~\ref{thm:main}}\label{sec:overview}
+
+Let $h$ be a large integer. We take $Y$ to be a finite group $\Gamma$
+and write $X=X_1\cup\cdots\cup X_h$. Each $y\in Y$ will have exactly
+one neighbour in each $X_i$, and the total size of $X$ will be at most
+$|Y|/4$. We shall delete at most $|Y|/4$ vertices of $Y$ at the end.
+The main point is to choose the neighbourhoods so that every subgraph
+of large girth has bounded average degree, independently of $h$.
+
+\medskip
+\noindent\textbf{Step 1. Grids from two group actions.}
+For each $i$, we take two cyclic subgroups $U_i,V_i$ of orders comparable
+to $q_i$, where $q_1,\ldots,q_h$ grow rapidly. The double cosets
+$U_i x V_i$ partition $\Gamma$ into grids. An element $uxv$ of such
+a grid has coordinates $u$ and $v$. We assign a short list of colours
+to each possible coordinate. The neighbour of $uxv$ in $X_i$ is given
+by the grid and a pair of colours, one chosen from each list. In
+particular, two vertices with a common neighbour in $X_i$ must lie in
+the same grid.
+
+\medskip
+\noindent\textbf{Step 2. Using two layers.}
+For $i<j$, left multiplication by $U_i$ commutes with right
+multiplication by $V_j$. This gives a second partition of $\Gamma$,
+this time into the grids $U_i x V_j$. A line in one direction of this
+grid is also a line of an $i$th layer grid. A line in the other direction
+is a line of a $j$th layer grid. Thus, the two layers together use few
+possible neighbours on $U_i x V_j$.
+
+Let $H$ be a subgraph of large girth. Replace every two-edge path of
+$H$ from $X_i$ to $X_j$ through a vertex of $U_i x V_j$ by a single
+edge. The resulting graph still has large girth. A breadth-first search,
+keeping track of the degrees on both sides, shows that only a small
+fraction of $U_i x V_j$ can occur as middle vertices of these paths.
+
+\medskip
+\noindent\textbf{Step 3. Finding a small set.}
+At each vertex of $X$ we pair its neighbours in $H$, leaving at most
+one unpaired. Each layer gives a matching on the vertices of $Y$ used
+by $H$. We separate the pairs according to whether their first
+coordinate, second coordinate, or both coordinates change. If $H$ is
+dense, one of the three resulting graphs has many edges.
+
+We discard the pairs for which some endpoint uses fewer than two
+higher layers in $H$. We then prune vertices of low degree and remove
+the highest remaining layer whenever it contributes few edges. This
+gives a connected graph on a set $S$, with highest layer $j$, in which
+at least $|S|/h$ edges come from layer $j$. Step 2, applied to pairs of
+layers above $j$, implies that $S$ is very small compared with $\Gamma$.
+Moreover, after removing the matching in layer $j$, all components still
+have large order.
+
+\medskip
+\noindent\textbf{Step 4. Excluding the small sets.}
+Suppose that the first coordinate changes on every edge. Consider
+the lines of the $j$th layer grids along which the first coordinate
+varies. We will use expansion to show that few vertices of $S$ lie
+on lines containing many vertices of $S$. Indeed, the union $W$ of
+these lines is invariant under left multiplication by $U_j$. A short
+path in earlier layers gives a map $x\mapsto wxv$, where $w$ is a
+nonempty reduced word in the earlier left subgroups. Our choice of
+subgroups ensures that $W$ meets $wWv$ in very few elements.
+Consequently, most vertices of $S\cap W$ are far apart in the graph
+formed by the earlier layers. The lower bound on the orders of its
+components then bounds $|S\cap W|$.
+
+On the remaining lines the lists have almost disjoint sets of colours.
+A fixed set $S$ is therefore very unlikely to support the required
+matching in layer $j$. To count the possible sets $S$ through a given
+vertex, we use a spanning tree with very few edges from layer $j$.
+This allows us to sum the probabilities and then delete all vertices
+that belong to any such set.
+
+
+
+\section{The random construction}\label{sec:construction}
+
+For a positive integer $k$, let $[k]=\{1,\ldots,k\}$.
+All logarithms are natural. We first state the properties of the group
+actions that we need. The proof of the next lemma is the only part of
+the argument that uses results on expansion in finite groups.
+
+\subsection{Left and right multiplication}\label{sec:actions}
+
+Let $\Gamma$ be a finite group. We equip $\ell^2(\Gamma)$ with counting
+measure and write $\ell^2_0(\Gamma)$ for the subspace of functions of
+mean zero. For $w\in\Gamma$, write
+\[
+   \lambda_w f(x)=f(w^{-1}x),\qquad \rho_w f(x)=f(xw).
+\]
+For a subgroup $A$ of $\Gamma$, let
+\[
+ P_A=\frac{1}{|A|}\sum_{a\in A}\lambda_a,\qquad
+ P_A^{\mathrm{r}}=\frac{1}{|A|}\sum_{a\in A}\rho_a.
+\]
+These are the orthogonal projections onto the functions invariant
+under left and right multiplication by $A$, respectively.
+We write $\norm{T}_0$ for the operator norm of $T$ on $\ell^2_0(\Gamma)$.
+
+Given subgroups $A_1,\ldots,A_h$, a reduced word of length $k$ in
+these subgroups is a product $a_1\cdots a_k$ with
+$a_i\in A_{j_i}\setminus\{1\}$ and $j_i\ne j_{i+1}$ for $1\le i<k$.
+For $k\ge2$ it is cyclically reduced if also $j_k\ne j_1$.
+We use the same notation for a word and its value in $\Gamma$.
+
+\begin{lemma}\label{lem:group}
+There is an absolute constant $c>0$ with the following property.
+Let $h,L$ be positive integers, and let $q_1,\ldots,q_h$ be sufficiently
+large integers with $q_{i+1}>2q_i$ for every $i<h$.
+For arbitrarily large primes $p$, the group $\Gamma=\SL(\F_p)$ contains
+cyclic subgroups $U_1,V_1,\ldots,U_h,V_h$ satisfying the following.
+\begin{enumerate}[(i),leftmargin=*,itemsep=3pt]
+\item\label{it:orders} Their orders are distinct primes, with
+$q_i\le |U_i|,|V_i|\le 2q_i$ for all $i\in[h]$.
+\item\label{it:words} No nonempty reduced word of length at most $L$
+in $U_1,\ldots,U_h$ is equal to the identity. The same holds for
+$V_1,\ldots,V_h$.
+\item\label{it:conjugacy} No cyclically reduced word of length between $2$
+and $L$ in $U_1,\ldots,U_h$ is conjugate to a cyclically reduced word
+of length between $2$ and $L$ in $V_1,\ldots,V_h$.
+\item\label{it:expansion} For each $j\in[h]$ and each nonempty reduced
+word $w$ of length at most $L$ in $U_1,\ldots,U_{j-1}$, we have
+\[
+       \norm{P_{U_j}\lambda_w P_{U_j}}_0\le q_j^{-c}.
+\]
+Similarly, $\norm{P_{V_j}^{\mathrm r}\rho_w P_{V_j}^{\mathrm r}}_0\le q_j^{-c}$
+for each such word in $V_1,\ldots,V_{j-1}$.
+\end{enumerate}
+\end{lemma}
+
+We record a consequence of \cref{lem:group} that will be used for
+paths whose edges come from layers below $j$. For $W\subseteq\Gamma$,
+write $\one_W$ for its indicator function.
+
+\begin{corollary}\label{cor:mixing}
+Suppose $U_jW=W$ and $w$ is as in \cref{lem:group}\,\ref{it:expansion}.
+Then, for every $v\in\Gamma$,
+\begin{equation}\label{eq:mixing}
+             |W\cap wWv|\le \frac{|W|^2}{|\Gamma|}+q_j^{-c}|W|.
+\end{equation}
+If $WV_j=W$, the same bound holds for $|W\cap vWw|$ when $w$ is a
+nonempty reduced word of length at most $L$ in $V_1,\ldots,V_{j-1}$.
+\end{corollary}
+\begin{proof}
+Put $f=\one_W-|W|/|\Gamma|$. Since $P_{U_j}f=f$ and left and right
+translations commute,
+\[
+ |W\cap wWv|-\frac{|W|^2}{|\Gamma|}
+ =\langle f,P_{U_j}\lambda_wP_{U_j}\rho_{v^{-1}}f\rangle
+ \le q_j^{-c}\norm{f}_2^2\le q_j^{-c}|W|.
+\]
+The proof of the second assertion is identical with the roles reversed.
+\end{proof}
+
+\subsection{Lists of colours}\label{sec:lists}
+
+Fix the constant $c$ from \cref{lem:group} and choose
+\begin{equation}\label{eq:gamma}
+  0<\gamma<\min\{c/100,1/100\}.
+\end{equation}
+For a large integer $q$, set
+\[
+       t=\floor{q^\gamma},\qquad Q=\ceil{q^{1-3\gamma}},
+       \qquad \delta=q^{-\gamma/3}.
+\]
+A list is a map from $[t]$ to $[Q]$. We allow repetitions, and a random
+choice from a list always means a uniformly random position in the list.
+
+\begin{lemma}\label{lem:lists}
+Let $q\le |Z|\le 2q$. For sufficiently large $q$, there are lists
+$\ell_z\colon[t]\to[Q]$, $z\in Z$, with the following properties.
+\begin{enumerate}[(i),leftmargin=*,itemsep=2pt]
+\item Each colour occurs in at most $4q^{4\gamma}$ positions over all the lists.
+\item For every $A\subseteq Z$ of size at most $q^{1-6\gamma}$,
+\[
+               \left|\bigcup_{z\in A}\ell_z([t])\right|
+                    \ge (1-\delta)t|A|.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose all entries independently and uniformly from $[Q]$.
+The expected number of occurrences of each colour is at most
+$2q^{4\gamma}$. By the Chernoff bound and a union bound, (i) holds
+with probability $1-o(1)$ as $q$ tends to infinity.
+
+Fix $A$ of size $a$, where $1\le a\le q^{1-6\gamma}$.
+Expose the $ta$ entries in any order. At each step the conditional
+probability of seeing a colour already exposed is at most
+$ta/Q\le q^{-2\gamma}$. For $b=\ceil{\delta ta}$, the probability of
+at least $b$ repetitions is at most
+\[
+   \binom{ta}{b}q^{-2\gamma b}
+     \le (e q^{-5\gamma/3})^{\delta ta}.
+\]
+There are at most $(2q)^a$ choices of $A$ of size $a$.
+As $\delta t\to\infty$, summing over $a$ gives $o(1)$.
+\end{proof}
+
+For later use we give a two-dimensional version of the preceding estimate.
+Let $Z_1,Z_2$ have sizes between $q$ and $2q$ and fix lists as in
+\cref{lem:lists} on both sets. For a cell $(x,y)\in Z_1\times Z_2$,
+the $t^2$ choices of positions give pairs $(\ell_x(a),\ell_y(b))$,
+where $a,b\in[t]$. A line is obtained by fixing either coordinate.
+
+\begin{lemma}\label{lem:product}
+Let $A\subseteq Z_1\times Z_2$ meet every line in at most
+$q^{1-12\gamma}$ cells. Then the $t^2|A|$ choices of positions over
+the cells of $A$ give at least $(1-2\delta)t^2|A|$ distinct colour pairs.
+At most $4\delta t^2|A|$ of these choices give a colour pair occurring
+more than once.
+\end{lemma}
+\begin{proof}
+First fix $y$ and apply \cref{lem:lists} to the possible values of $x$.
+In this way we obtain at least $(1-\delta)t|A|$ distinct pairs $(\alpha,y)$,
+where $\alpha$ is a colour in the list of some $x$ with $(x,y)\in A$.
+For a fixed $\alpha$, at most $4q^{4\gamma}$ values of $x$ have this
+colour in their lists. Thus the number of corresponding values of $y$ is at most
+\[
+           4q^{4\gamma} q^{1-12\gamma}\le q^{1-6\gamma}.
+\]
+Applying \cref{lem:lists} to these values of $y$ for each $\alpha$ gives
+at least $(1-\delta)^2t^2|A|$ distinct colour pairs.
+For the last assertion, a pair of multiplicity $b\ge2$ accounts for
+$b-1$ repetitions and $b\le 2(b-1)$ choices.
+\end{proof}
+
+\subsection{Choice of parameters}\label{sec:parameters}
+
+Fix
+\[
+       k_0=\ceil{10/\gamma},\qquad g_0=8k_0+1 .
+\]
+In particular, $g_0$ is independent of the number of layers.
+Let $h\ge 3$ be any integer and let $L=\ceil{10^6h/\gamma}$.
+Choose sufficiently large integers $q_1,\ldots,q_h$ in this order,
+with $q_{j+1}>2q_j$. We make the required inequalities explicit.
+For each $j$ put
+\[
+              D_j=1+4\sum_{i<j}q_i^2 .
+\]
+When choosing $q=q_j$, require that
+\begin{align}
+ 4q^{-6\gamma}&\le 1/(4h),\qquad
+ h^3 q^{-\gamma}\le q_{j-1}^{-10}\quad\text{if }j\ge2,\label{eq:par1}\\
+ D_j^{L+1}\left(4q^{24\gamma-10}+2q^{12\gamma-c}\right)
+       &\le 1/(100h), \label{eq:par2}\\
+ 4eh q^{-\gamma/3}&\le q^{-\gamma/10},\label{eq:par3}\\
+ 8 D_j(4q^2)^{1/L} q^{-\gamma/(10h)}
+       &\le q^{-\gamma/(20h)}\le 1/(100h).\label{eq:par4}
+\end{align}
+The first inequality in \eqref{eq:par1} is required also for $j=1$.
+These choices are possible by \eqref{eq:gamma} and $2/L<\gamma/(20h)$.
+We also take $q_1$ large enough for the preceding lemmas and for
+$q^{\gamma}/16-1\ge q^{\gamma/2}$ whenever $q\ge q_1$.
+
+We now take $\Gamma,U_i,V_i$ as in \cref{lem:group}. Write
+$t_i,Q_i,\delta_i$ for the parameters of \cref{sec:lists} with $q=q_i$.
+
+\subsection{The bipartite graph}\label{sec:host}
+
+For all $i,j\in[h]$, the double cosets $U_i xV_j$ partition $\Gamma$.
+For a fixed representative $x$, the map
+\[
+          U_i\times V_j\longrightarrow U_i x V_j,\qquad
+          (u,v)\longmapsto uxv
+\]
+is a bijection. Indeed, $U_i\cap xV_jx^{-1}$ is trivial since
+$|U_i|$ and $|V_j|$ are distinct primes. We refer to the double cosets
+as grids. A \emph{left line} varies the first coordinate and a
+\emph{right line} varies the second. In particular, these lines are
+the sets $U_i y$ and $yV_j$, respectively.
+
+Let $Y=\Gamma$. For each $j$, fix a representative of each grid $B$
+of the form $U_j x V_j$. We call these the grids of layer $j$.
+Let
+\[
+    X_j=\{(j,B,\alpha,\beta): B\text{ is a grid of layer }j,\
+                                      \alpha,\beta\in [Q_j]\}.
+\]
+We call the vertices of $X=\bigcup_{j=1}^h X_j$ points and the vertices
+of $Y$ labels. By \eqref{eq:par1},
+\begin{equation}\label{eq:points}
+ |X_j|=\frac{|\Gamma|Q_j^2}{|U_j||V_j|}
+         \le 4q_j^{-6\gamma}|\Gamma|,\qquad |X|\le |\Gamma|/4.
+\end{equation}
+
+Fix lists as in \cref{lem:lists} separately on $U_j$ and $V_j$ for each $j$.
+We suppress the layer and the side in the notation for the lists.
+For every $y\in Y$ and $j\in[h]$, let $B=U_jxV_j$ be the grid
+containing $y$, and write $y=uxv$ using its fixed representative.
+Choose independent uniform positions $a,b\in[t_j]$ and join $y$ to
+\[
+           f_j(y)=(j,B,\ell_u(a),\ell_v(b)).
+\]
+All choices of positions are independent over the pairs $(y,j)$.
+In the resulting random graph $G^*$, each $y$ has degree $h$.
+The choice of grids and lists is deterministic throughout.
+
+\section{Using two layers}\label{sec:two}
+
+For a subgraph $H$ of $G^*$, say that $y$ \emph{uses layer $i$} if
+$yf_i(y)\in E(H)$. For $i<j$, let $Y_{ij}(H)$ be the set of labels
+using both $i$ and $j$.
+
+\begin{lemma}\label{lem:two}
+For every outcome of the random choices, every subgraph $H\subseteq G^*$
+of girth at least $g_0$ and every $i<j$, we have
+\[
+                    |Y_{ij}(H)|\le q_i^{-\gamma}|\Gamma|.
+\]
+\end{lemma}
+\begin{proof}
+Fix a grid $B=U_i x V_j$. Each of its $|V_j|$ left lines lies in one
+grid of layer $i$ and has constant second coordinate there.
+The first colour has at most $Q_i$ possible values and the second
+has at most $t_i$. Thus $f_i$ takes at most $|V_j|Q_i t_i$ values on $B$.
+The analogous statement for $f_j$ follows by considering the right lines.
+
+Form a bipartite graph $J$ with an edge $f_i(y)f_j(y)$ for each
+$y\in B\cap Y_{ij}(H)$. Two parallel edges would give a $4$-cycle in
+$H$. Moreover, subdividing every edge of $J$ once gives a subgraph
+of $H$. Thus $J$ is simple and has girth at least $g_0/2$.
+The orders $n_i,n_j$ of its two parts satisfy
+\[
+       n_i\le 4q_jq_i^{1-2\gamma},\qquad
+       n_j\le 4q_iq_j^{1-2\gamma}.
+\]
+Suppose $m=e(J)>q_i^{-\gamma}|B|$.
+Repeatedly delete vertices of current degree less than $m/(4n_i)$
+on the first side and less than $m/(4n_j)$ on the second side.
+At most $m/2$ edges are deleted. In the remaining graph the minimum
+degrees on the two sides are at least
+\[
+  \frac{q_i^\gamma}{16}
+        \qquad\text{and}\qquad
+  \frac{q_i^{-\gamma}q_j^{2\gamma}}{16}
+        \ge \frac{q_j^\gamma}{16},
+\]
+respectively. Since the girth is greater than $4k_0$, a breadth-first
+search to depth $2k_0$ has no repeated vertices among its non-backtracking
+paths from the root. At every two steps the number of paths grows by
+a factor of at least $(q_iq_j)^{\gamma/2}$. At depth $2k_0$ there are
+at least $(q_iq_j)^{\gamma k_0/2}>8q_iq_j$ vertices, a contradiction.
+Hence $|B\cap Y_{ij}(H)|\le q_i^{-\gamma}|B|$. Summing over the grids
+of this form proves the lemma.
+\end{proof}
+
+
+\section{Matchings on small sets}\label{sec:small}
+
+We first describe the graphs on $Y$ that can arise by pairing
+neighbours of points. We distinguish between pairs that are possible
+from the group action and pairs that actually receive the same colours.
+
+\subsection{Three types of pairs}
+
+Two distinct labels $y,z$ in a common grid of layer $i$ satisfy
+$z=uyv$ for unique $u\in U_i$ and $v\in V_i$. For this layer we call
+the pair $yz$ a \emph{left pair} if $v=1$, a \emph{right pair} if $u=1$,
+and a \emph{diagonal pair} if $u,v\ne1$. The type is independent of the
+ordering of $y,z$. We say that the pair is \emph{realised} in layer $i$
+if $f_i(y)=f_i(z)$.
+
+Consider a simple graph $F$ on a subset of $Y$, each of whose edges
+has a layer in $[h]$. We require the edges in any one layer to form a
+matching and the endpoints of each edge to lie in a common grid of
+its layer. We say that $F$ has type $\tau$, where $\tau$ is left, right
+or diagonal, if all its edges have type $\tau$ in their respective layers.
+Write $F_i$ for the matching in layer $i$ and $F_{<j}$ for the spanning
+subgraph of edges in layers below $j$.
+
+\begin{lemma}\label{lem:cycles}
+Every graph $F$ of one type as above has girth greater than $L$.
+\end{lemma}
+\begin{proof}
+Suppose $y_0y_1\cdots y_k$ is a cycle with $y_k=y_0$ and $k\le L$.
+Write $y_a=u_a y_{a-1}v_a$, where $u_a\in U_{i_a}$ and
+$v_a\in V_{i_a}$ for the layer $i_a$ of $y_{a-1}y_a$.
+Consecutive layers are distinct, also at $y_0$, since each layer is a
+matching. We have
+\[
+           y_0=(u_k\cdots u_1)y_0(v_1\cdots v_k).
+\]
+For left or right pairs this contradicts \cref{lem:group}\,\ref{it:words}.
+For diagonal pairs it makes $u_k\cdots u_1$ conjugate to
+$(v_1\cdots v_k)^{-1}$, contrary to \cref{lem:group}\,\ref{it:conjugacy}.
+\end{proof}
+
+\begin{defn}\label{def:candidate}
+Fix a layer $j$ and a type $\tau$. Call a nonempty set $S\subseteq Y$
+a \emph{candidate} for $(j,\tau)$ if $s=|S|\le q_j^{-10}|\Gamma|$
+and there exists a connected graph $F$ of type $\tau$ on $S$, using
+only layers at most $j$, in which every component of $F_{<j}$ has
+at least $L$ vertices. A candidate is \emph{bad} if there is a matching
+of at least $s/h$ realised pairs of type $\tau$ in layer $j$ on $S$.
+\end{defn}
+
+In particular, the graph in the definition of a candidate need not have
+any realised pairs. We can fix one such graph for every candidate
+before exposing the random positions. This will allow us to use a
+probability estimate for a fixed set even though the subgraph of large
+girth may depend on all the random choices.
+
+\subsection{Lines containing many labels}
+
+\begin{lemma}\label{lem:lines}
+Let $S$ be a candidate for $(j,\tau)$ and put $q=q_j$ and $s=|S|$.
+There is a set $S'\subseteq S$, determined before the random choices,
+with $|S\setminus S'|\le s/(4h)$, satisfying the following.
+If $\tau$ is left or diagonal, every left line of layer $j$ meets $S'$
+in at most $q^{1-12\gamma}$ labels. If $\tau$ is right or diagonal,
+the analogous assertion holds for right lines.
+\end{lemma}
+\begin{proof}
+Fix a graph $F$ witnessing \cref{def:candidate}. We first consider the
+left lines when $\tau$ is left or diagonal. Let $W$ be the union of
+the left lines of layer $j$ containing more than $q^{1-12\gamma}$
+labels of $S$. These lines partition their union and have size at most
+$2q$. In particular,
+\[
+              U_jW=W,\qquad |W|\le 2q^{12\gamma}s.
+\]
+
+Suppose that $y,z\in S\cap W$ are distinct and that their distance in
+$F_{<j}$ is at most $L$. Following a shortest path from $y$ to $z$
+gives $z=wyv$, where $w$ is a nonempty reduced word of length at most $L$
+in $U_1,\ldots,U_{j-1}$. Indeed, at every step the left multiplier is
+nontrivial, and consecutive edges belong to different layers. There are
+at most $D_j^{L+1}$ choices of $(w,v)$ arising from these paths,
+since a step has at most $\sum_{i<j}|U_i||V_i|$ choices of multipliers.
+For any such choice, \cref{cor:mixing} yields
+\begin{align*}
+       |W\cap wWv|
+       &\le \frac{|W|^2}{|\Gamma|}+q^{-c}|W|\\
+       &\le \left(4q^{24\gamma-10}+2q^{12\gamma-c}\right)s.
+\end{align*}
+Here we used $s\le q^{-10}|\Gamma|$. By \eqref{eq:par2}, at most
+$s/(100h)$ vertices of $S\cap W$ have another such vertex at distance
+at most $L$ in $F_{<j}$.
+
+The balls of radius $\floor{L/2}$ about the remaining vertices of
+$S\cap W$ in $F_{<j}$ are pairwise disjoint. Each contains at least
+$L/2$ vertices, since its component has order at least $L$.
+Consequently,
+\begin{equation}\label{eq:heavy}
+                |S\cap W|\le \frac{s}{100h}+\frac{2s}{L}.
+\end{equation}
+For right or diagonal pairs we apply the same argument to the union
+of the right lines containing more than $q^{1-12\gamma}$ labels of $S$,
+using the second assertion of \cref{cor:mixing}.
+For diagonal pairs the two estimates are taken separately.
+Deleting the labels counted in the applicable estimates
+\eqref{eq:heavy} costs at most $2s/(100h)+4s/L\le s/(4h)$, as desired.
+\end{proof}
+
+\subsection{The probability of a large matching}
+
+\begin{lemma}\label{lem:fixed}
+For a fixed candidate $S$ for $(j,\tau)$, the probability that $S$
+is bad is at most $q_j^{-\gamma |S|/(10h)}$.
+\end{lemma}
+\begin{proof}
+Write $q=q_j$, $t=t_j$, $\delta=\delta_j$ and $s=|S|$.
+Take $S'$ as in \cref{lem:lines}. If $S$ is bad, there is a matching
+of at least $s/(2h)$ realised pairs of the given type in $S'$,
+since each removed vertex destroys at most one matching edge.
+
+For diagonal pairs, within each grid of layer $j$ consider all $t^2$
+choices of positions for each label of $S'$ in that grid.
+Mark a choice if its colour pair occurs more than once among these
+choices in the grid. By \cref{lem:product}, at most $4\delta t^2|S'|$
+choices are marked in total. If a diagonal pair is realised in $S'$,
+the choices of both endpoints are marked.
+
+For left pairs we work on each left line separately. Mark a position
+of a first-coordinate list if its colour occurs more than once among
+the first-coordinate lists of $S'$ on this line. By \cref{lem:lists}
+and the multiplicity count in \cref{lem:product}, there are at most
+$2\delta t|S'|$ marked positions altogether. Both endpoints of any
+realised left pair in $S'$ choose marked positions. The argument for
+right pairs uses the second-coordinate lists instead.
+
+In all three cases the number $Z$ of labels of $S'$ making a marked
+choice is a sum of independent indicators with $\E Z\le4\delta s$.
+The marks were fixed using all possible choices, independently of
+which choices will be made. A matching of size at least $s/(2h)$
+requires $Z\ge s/h$. Therefore, by the Chernoff bound and
+\eqref{eq:par3},
+\[
+       \PP(S\text{ is bad})
+          \le \PP(Z\ge s/h)
+          \le (4eh\delta)^{s/h}
+          \le q^{-\gamma s/(10h)}. \qedhere
+\]
+\end{proof}
+
+\subsection{Counting the candidates}
+
+\begin{lemma}\label{lem:count}
+For fixed $j,\tau$ and $y\in Y$, the number of candidates of size $s$
+for $(j,\tau)$ containing $y$ is at most
+\[
+                    8^s D_j^s(4q_j^2)^{s/L}.
+\]
+\end{lemma}
+\begin{proof}
+Let $F$ witness that $S$ is a candidate. Take a spanning tree of each
+component of $F_{<j}$ and connect these trees using edges of $F_j$.
+There are at most $s/L$ components, so the resulting spanning tree
+uses at most $s/L$ edges of layer $j$.
+
+Root the tree at $y$ and order the children of every vertex.
+There are at most $4^s$ rooted plane tree shapes and at most $2^s$
+choices for marking the edges in layer $j$. Along an unmarked edge,
+given its parent $x$, there are at most $D_j$ choices of the child
+$uxv$ over all earlier layers. Along a marked edge there are at most
+$|U_j||V_j|\le4q_j^2$ choices. Every candidate has such a description
+and the description determines its vertex set.
+\end{proof}
+
+\begin{proposition}\label{prop:deletion}
+There is an outcome of the random choices and a set $Y_0\subseteq Y$ of
+size at least $3|Y|/4$ such that no subset of $Y_0$ is a bad candidate
+for any $(j,\tau)$.
+\end{proposition}
+\begin{proof}
+For each $y\in Y$, the probability that $y$ belongs to some bad candidate
+is at most
+\[
+   3\sum_{j=1}^h\sum_{s\ge1}
+       \left(8D_j(4q_j^2)^{1/L} q_j^{-\gamma/(10h)}\right)^s
+       \le 3h\sum_{s\ge1}(100h)^{-s}<\frac14
+\]
+by \cref{lem:fixed,lem:count} and \eqref{eq:par4}.
+Hence, in some outcome, fewer than $|Y|/4$ labels belong to any bad
+candidate. Delete all these labels and let $Y_0$ be the remaining set.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:mainproof}
+
+Take $h\ge\max\{3,D\}$ and choose the parameters as in
+\cref{sec:parameters}. Let $G=G^*[X\cup Y_0]$ for the outcome and
+the set $Y_0$ given by \cref{prop:deletion}. By \eqref{eq:points},
+\[
+          \avgdeg(G)=\frac{2h|Y_0|}{|X|+|Y_0|}
+                      \ge \frac32 h\ge D .
+\]
+Let $H$ be any nonempty subgraph of $G$ of girth at least $g_0$.
+Write $n=|V(H)\cap Y_0|$ and $m=|V(H)\cap X|$.
+
+At every point $x\in X\cap V(H)$, partition its neighbours in $H$
+into pairs, leaving at most one neighbour unpaired.
+For $x\in X_i$, assign the resulting pairs to layer $i$.
+The pairs in any one layer form a matching, since a label has a unique
+neighbour in that layer. No pair can occur twice, as this would give a
+$4$-cycle in $H$. We obtain a simple graph on the $n$ labels with at least
+\begin{equation}\label{eq:pair-count}
+      \sum_{x\in X\cap V(H)}\floor{d_H(x)/2}
+                  \ge \frac{e(H)-m}{2}
+\end{equation}
+edges. Each of these edges is a realised pair in its assigned layer.
+
+\begin{claim}\label{cl:five}
+There are at most $5n$ pairs of each of the three types.
+\end{claim}
+\begin{poc}
+Suppose that the graph of pairs of some type $\tau$ has more than
+$5n$ edges. Delete a pair in layer $i$ if at least one of its endpoints
+uses fewer than two layers above $i$ in $H$. We always refer to the
+layers used in the original $H$. Each label can be responsible for a
+deletion only in the two highest layers that it uses, and each of
+these layers forms a matching. Thus more than $3n$ edges remain.
+
+As long as an edge remains, perform the first applicable operation below.
+\begin{enumerate}[(i),leftmargin=*,itemsep=2pt]
+\item If some vertex has current degree at most two, delete it.
+\item Otherwise, let $j$ be the largest index of a remaining layer and
+let $s_0$ be the current number of vertices. If layer $j$ has at most
+$s_0/h$ edges, delete all edges of that layer.
+\end{enumerate}
+If neither operation applies, stop. The first operation deletes at most
+$2n$ edges in total. The second deletes at most $n$ edges since each
+layer is removed at most once. Thus we stop with a nonempty graph
+of minimum degree at least three. Its highest layer $j$ accounts for
+more than $s_0/h$ edges.
+
+By averaging, some component $F$ with vertex set $S$ has at least
+$s/h$ edges in layer $j$, where $s=|S|$. The graph $F_{<j}$ has
+minimum degree at least two, as $F_j$ is a matching. Each component
+of $F_{<j}$ therefore contains a cycle, and hence has more than $L$
+vertices by \cref{lem:cycles}.
+
+Every endpoint of $F_j$ uses two layers above $j$ in $H$. In particular
+$j\le h-2$. Applying \cref{lem:two} to these higher layers, we obtain
+\[
+    \frac{2s}{h}\le 2|E(F_j)|
+       \le \sum_{j<k<l\le h}|Y_{kl}(H)|
+       \le h^2 q_{j+1}^{-\gamma}|\Gamma|.
+\]
+It follows from \eqref{eq:par1} that $s\le q_j^{-10}|\Gamma|$.
+Thus $S\subseteq Y_0$ is a candidate for $(j,\tau)$, witnessed by $F$.
+Its matching $F_j$ consists of realised pairs, so $S$ is bad. This
+contradicts \cref{prop:deletion}.
+\end{poc}
+
+Combining \cref{cl:five} with \eqref{eq:pair-count}, we get
+\[
+               e(H)\le 30n+m,\qquad
+               \avgdeg(H)\le \frac{60n+2m}{n+m}\le60.
+\]
+This proves \cref{thm:main}, subject only to \cref{lem:group}.
+
+
+
+\section{Expansion between the layers}\label{sec:group}
+
+In this section we prove \cref{lem:group}. We give the details of the
+dependence on the orders of the cyclic subgroups. In particular, we need
+a power saving with an absolute exponent in \cref{lem:group}\,\ref{it:expansion}.
+Throughout the section all orders and all word length bounds specified
+in \cref{lem:group} are fixed before $p$ tends to infinity.
+
+For a finite group $G$ and a probability measure $\nu$ on $G$, we write
+$\lambda(\nu)=\sum_{x\in G}\nu(x)\lambda_x$. We use convolution with
+respect to counting measure. For a subgroup $A$, let $u_A$ be its
+uniform probability measure, so that $\lambda(u_A)=P_A$.
+
+\subsection{A bound for two conjugate subgroups}\label{sec:spectral}
+
+We first prove an estimate that uses only the absence of short relations.
+For subgroups $A,B$ of order $r$, we regard a word in the abstract
+free product $A*B$ as a word in two distinct copies of the subgroups.
+Its length is the number of nonidentity factors in its reduced form.
+Thus nonidentity elements of the factors have length one.
+
+\begin{lemma}\label{lem:two-groups}
+There are absolute constants $c>0$ and $r_0$ with the following property.
+Let $r\ge r_0$ be fixed, let $p$ be a sufficiently large prime in terms
+of $r$ and let $\Gamma=\SL(\F_p)$. Let $A$ be a cyclic subgroup of
+order $r$ and let $B=wAw^{-1}$ for some $w\in\Gamma$. Put
+\[
+                  R=\floor{\frac{\log p}{100\log r}}.
+\]
+Suppose that no nonempty reduced word of length at most $R$ in $A*B$
+is equal to the identity in $\Gamma$. Then
+\[
+                        \norm{P_A\lambda_wP_A}_0\le r^{-c}.
+\]
+\end{lemma}
+
+We follow the expansion argument of Bourgain and Gamburd~\cite{BG}.
+The point is to obtain escape from every proper subgroup in
+$O(\log p/\log r)$ steps, with an absolute implied constant.
+
+\begin{proof}
+Let $T=P_A\lambda_wP_A$ and let $\mu=u_A*u_B*u_A$. Then
+\begin{equation}\label{eq:TT}
+                       TT^*=P_AP_BP_A=\lambda(\mu).
+\end{equation}
+Put $m=\floor{R/100}$, $n=2m+1$ and $\nu=\mu^{*m}$.
+Since $u_A*u_A=u_A$, the measure $\nu$ is the distribution of a
+product of $n$ independent uniform elements taken alternately from
+$A$ and $B$, starting and ending with $A$. For sufficiently large $p$
+we have $32n\le R$.
+
+\begin{claim}\label{cl:atom}
+We have $\norm{\nu}_\infty\le p^{-1/60000}$.
+\end{claim}
+\begin{poc}
+First perform the walk in $A*B$ and reduce the word after every step.
+There are four possibilities at each step. We may append a nonidentity
+factor, cancel the last factor, replace the last factor by another
+nonidentity element of the same subgroup, or multiply by the identity.
+Let the respective numbers of these steps be $a,b,d,e$.
+
+Clearly $b\le a$. Also $d\le b+e$. Indeed, after an append or a
+replacement the last factor belongs to the subgroup used at that step,
+so the next step cannot be a replacement. Thus
+\[
+                   b+d\le 2a+2e,\qquad b+d\le 2n/3 .
+\]
+Fix an endpoint and a sequence of the four types of steps, and read
+the walk backwards. At an append or an identity step the preceding
+word is uniquely determined. At a cancellation or a replacement there
+are at most $r$ choices for the preceding word. Once the preceding word
+is known, the multiplier is determined. Hence the probability of
+the prescribed endpoint is at most
+\[
+          4^n r^{2n/3}r^{-n}\le r^{-n/6}\le p^{-1/60000}.
+\]
+The last two inequalities use $r\ge 4^6$ and
+$n\ge (\log p)/(10^4\log r)$, respectively.
+The natural map from $A*B$ to $\Gamma$ is injective on the ball of
+radius $n$, since $2n\le R$. This proves the claim.
+\end{poc}
+
+\begin{claim}\label{cl:escape}
+There is an absolute constant $\kappa>0$ such that, for every proper
+subgroup $H<\Gamma$ and every $x\in\Gamma$,
+\[
+                           \nu(xH)\le |\Gamma|^{-\kappa}.
+\]
+\end{claim}
+\begin{poc}
+Every proper subgroup of $\Gamma$ has a metabelian subgroup of bounded
+index, where a group is metabelian if its commutator subgroup is abelian.
+Indeed, by the finite subgroup theorem for $\SL$~\cite[Theorem~5.2.7]{Tao},
+either $[H:H\cap B_0]=O(1)$ for a Borel subgroup $B_0$ over
+the algebraic closure, or $|H|$ is comparable to the cube of the order
+of a finite subfield of $\overline{\F}_p$. In the first case we use that
+upper triangular groups in $\SL$ are metabelian. In the second case
+$|H|\gg p^3$, which would give $[\Gamma:H]=O(1)$. This is impossible
+for large $p$. The permutation representation on the cosets of $H$
+contains a nontrivial irreducible constituent if $H$ is proper, and every
+such constituent has dimension at least $(p-1)/2$ by Frobenius' bound
+\cite[Lemma~3.0.5]{Tao}. All implied constants here are absolute.
+
+It suffices to bound the number of words of length at most $n$ which
+map into a fixed coset of a metabelian subgroup. We recall a standard
+fact about the free product $A*B$. For any nonidentity element $z$, the
+centraliser of $z$ contains $O(r+b)$ elements of length at most $b$.
+To see this, consider the tree with vertices the left cosets of the two
+factors and one edge from $gA$ to $gB$ for every $g\in A*B$
+(see~\cite[Chapter~I]{Serre}). Edge stabilisers are trivial, and the
+distance from the midpoint of the identity edge to the midpoint of the
+edge indexed by $g$ is the reduced length of $g$. A nonidentity element
+fixing a vertex fixes only one vertex, and its centraliser lies in that
+vertex stabiliser, of order $r$. Otherwise the element acts by translation
+on its axis. Its centraliser acts faithfully by translations on the same
+axis, and elements of length at most $b$ have translation distance at
+most $b$. This gives the stated bound.
+
+If the set of words in the coset is nonempty, multiply on the left by
+the inverse of one of them in the free product. The resulting set
+$\mathcal W$ lies in the ball of radius $2n$ and maps into the metabelian
+subgroup. Write $[x,y]=xyx^{-1}y^{-1}$. For all $x,y,z,t\in\mathcal W$,
+\[
+                          [[x,y],[z,t]]=1
+\]
+in $A*B$, since the identity holds in $\Gamma$ and the reduced length
+on the left is at most $32n\le R$.
+If the elements of $\mathcal W$ commute pairwise, the centraliser bound
+gives $|\mathcal W|=O(r+n)$, including the case $\mathcal W=\{1\}$.
+Otherwise fix $x,y\in\mathcal W$ with $[x,y]\ne1$. For every
+$t\in\mathcal W$, the element $[x,t]$ centralises $[x,y]$ and has
+length at most $8n$. It has $O(r+n)$ possible values. If
+$[x,t]=[x,t_0]$, then $t_0^{-1}t$ centralises $x$ and has length
+at most $4n$. Each value thus has $O(r+n)$ preimages, proving
+$|\mathcal W|=O((r+n)^2)$.
+
+By \cref{cl:atom}, the mass of any coset of $H$ is at most
+$O((r+n)^2 p^{-1/60000})$. Since $r$ is fixed before $p$ tends to
+infinity and $|\Gamma|=p(p^2-1)$, we can take $\kappa=10^{-6}$.
+\end{poc}
+
+\medskip
+\noindent\textbf{Flattening the measure.}
+We include the argument to make clear that the number of convolution
+squarings is bounded independently of $r$. Put $M=|\Gamma|$.
+Every convolution power $\sigma$ of $\nu$ is symmetric and satisfies
+the bound of \cref{cl:escape}, as convolution on the left averages
+the masses of left cosets. In particular $\norm{\sigma}_\infty\le M^{-\kappa}$.
+
+We use the weighted Balog--Szemer\'edi--Gowers lemma and the product
+theorem in $\SL(\F_p)$ in the forms of
+\cite[Lemma~4.0.19 and Theorem~5.3.1]{Tao}.
+Recall that a $K$-approximate group is a symmetric set containing the
+identity whose square is covered by at most $K$ left translates of the set.
+Suppose that
+\[
+                      \norm{\sigma}_2\ge M^{-1/2+1/16}.
+\]
+For an absolute $\eps>0$ to be chosen sufficiently small, the weighted
+lemma gives either
+\begin{equation}\label{eq:flattening}
+              \norm{\sigma*\sigma}_2\le M^{-\eps}\norm{\sigma}_2
+\end{equation}
+or an $M^{O(\eps)}$-approximate group $K\subseteq\Gamma$ and
+$x\in\Gamma$ such that
+\[
+       |K|\le M^{O(\eps)}\norm{\sigma}_2^{-2},
+       \qquad \sigma(xK)\ge M^{-O(\eps)} .
+\]
+In the latter case, the bounds on the largest atom and the $\ell^2$ norm give
+\[
+               M^{\kappa-O(\eps)}\le |K|\le M^{7/8+O(\eps)}.
+\]
+Also, $K$ generates $\Gamma$, since otherwise the mass of
+$x\langle K\rangle$ contradicts \cref{cl:escape}.
+The product theorem gives $|K|\le M^{O(\eps)}$ or
+$|K|\ge M^{1-O(\eps)}$. All the implied constants are absolute, so
+these alternatives are impossible for $\eps$ sufficiently small in
+terms of $\kappa$. This proves \eqref{eq:flattening}.
+
+Starting with $\nu$, whose $\ell^2$ norm is at most one, we reach
+$\ell^2$ norm at most $M^{-1/2+1/16}$ in at most $\ceil{1/\eps}$
+squarings. Thus for some $N=2^a m$, where $0\le a\le\ceil{1/\eps}$,
+\begin{equation}\label{eq:power}
+     \norm{\mu^{*N}}_2\le M^{-1/2+1/16},\qquad
+     N\le C\frac{\log p}{\log r}
+\end{equation}
+for an absolute constant $C$.
+
+\medskip
+\noindent\textbf{The operator norm.}
+The operator $\lambda(\mu)$ is positive semidefinite by \eqref{eq:TT}.
+It commutes with the right regular representation. The eigenspace for
+the largest eigenvalue on $\ell^2_0(\Gamma)$ is therefore invariant
+under right translations and contains no nonzero constant function.
+It has dimension at least $(p-1)/2$ by Frobenius' bound. Consequently,
+\[
+   \frac{p-1}{2}\norm{T}_0^{4N}
+     \le \tr\big(\lambda(\mu)^{2N}\big)
+     = M \mu^{*2N}(1)
+     = M\norm{\mu^{*N}}_2^2
+     \le M^{1/8}.
+\]
+It follows that $\norm{T}_0^{4N}\le p^{-1/2}$ for large $p$.
+By \eqref{eq:power}, $\norm{T}_0\le r^{-1/(8C)}$.
+This completes the proof of \cref{lem:two-groups}.
+\end{proof}
+
+\clearpage
+\subsection{The simultaneous choice of the cyclic subgroups}
+
+\begin{proof}[Proof of \cref{lem:group}]
+For each $i$, choose two distinct odd primes in $[q_i,2q_i]$,
+one for $U_i$ and one for $V_i$. These exist for all sufficiently
+large $q_i$ by the prime number theorem. All $2h$ primes are distinct.
+By Dirichlet's theorem we may choose arbitrarily large primes $p$
+congruent to $1$ modulo their product. For each of the chosen orders
+$r$, the diagonal subgroup of $\SL(\F_p)$ contains a cyclic subgroup of
+order $r$ generated by $\operatorname{diag}(\omega,\omega^{-1})$ for
+an element $\omega\in\F_p^*$ of order $r$.
+
+For the left subgroups, choose $h$ distinct lines in $\F_p^2$, all
+different from the two coordinate axes. For each $i$ take a nonzero
+vector $u_i$ on the $i$th line and a nonzero linear functional $\phi_i$
+with that line as kernel. The matrix $N_i=u_i\phi_i$ satisfies
+$N_i^2=0$. Conjugate the $i$th diagonal subgroup by $I+tN_i$,
+using a common parameter $t\in\F_p$ for all the left subgroups.
+For a nonidentity element $D$ of the $i$th diagonal subgroup,
+\[
+ (I+tN_i)D(I-tN_i)=D+t(N_iD-DN_i)-t^2N_iDN_i .
+\]
+Its leading coefficient is $-\phi_i(Du_i)N_i\ne0$. Indeed, $D$ has
+distinct eigenvalues since its order is odd and greater than one,
+and the line through $u_i$ is not a coordinate axis.
+
+Consider a reduced word of length $b$ with successive indices
+$i_1,\ldots,i_b$. The coefficient of $t^{2b}$ in the product is a
+nonzero scalar multiple of
+\[
+ N_{i_1}\cdots N_{i_b}
+ =u_{i_1}\phi_{i_b}\prod_{a=1}^{b-1}\phi_{i_a}(u_{i_{a+1}}),
+\]
+which is nonzero because consecutive indices are distinct. Thus the
+word takes the identity value with probability at most $2b/p$ for
+uniform $t$. If $b\ge2$ and the word is cyclically reduced, the trace
+of this leading coefficient is also nonzero, since
+$\phi_{i_b}(u_{i_1})\ne0$. Its trace is a polynomial of degree $2b$.
+
+Repeat the construction for the right subgroups using a parameter $t'$
+independent of $t$. The probability that a fixed cyclically reduced
+left word of length $2\le b\le L$ and a fixed cyclically reduced right
+word of length between $2$ and $L$ have equal trace is at most $2b/p$,
+by first fixing $t'$. Conjugate matrices have equal trace. Since $h,L$
+and the orders are fixed, a union bound gives
+\cref{lem:group}\,\ref{it:words} and \ref{it:conjugacy} with probability
+$1-o(1)$.
+
+It remains to exclude the longer relations as required by
+\cref{lem:two-groups}. Fix $j$ and a formal nonempty reduced word $w$
+of length at most $L$ in the earlier left subgroups. Set $A=U_j$,
+$r=|A|$, $B=wAw^{-1}$ and $R=\floor{(\log p)/(100\log r)}$.
+Take a nonempty reduced word in $A*B$ of length at most $R$. Replacing
+each nonidentity factor from $B$ by $waw^{-1}$, $a\in A\setminus\{1\}$,
+gives a nonempty reduced word in the original factors of length at
+most $(2L+1)R$. Indeed, $w$ involves only earlier subgroups and
+consecutive factors in $A*B$ alternate. All letters of this expanded
+word are expressed using the same parameter $t$.
+
+There are at most $(2r)^R$ words to consider. The probability that any
+of them equals the identity in $\Gamma$ is at most
+\[
+          \frac{2(2L+1)R(2r)^R}{p}=o(1).
+\]
+Here $(2r)^R\le p^{1/50}$. There are only finitely many choices of
+$j,w$ independently of $p$, and the same argument applies on the right.
+Hence we can choose $t,t'$ so that all of the required relations are
+excluded simultaneously. For large enough $p$, \cref{lem:two-groups}
+now gives the left-hand estimate in \cref{lem:group}\,\ref{it:expansion},
+since $r\ge q_j$. The right-hand estimate follows by conjugating
+the right regular representation to the left regular representation
+using the isometry $f(x)\mapsto f(x^{-1})$.
+\end{proof}
+
+\clearpage
+\section{Concluding remarks}\label{sec:conclusion}
+
+The two uses of girth in the construction occur at different scales.
+The girth required of $H$ is used only in \cref{lem:two}, and it depends
+only on $\gamma$. The longer cycles excluded in \cref{lem:cycles} are
+controlled by the choice of the subgroups. This is why $L$ can grow
+with $h$ while $g_0$ remains fixed.
+
+It would be interesting to determine the smallest integer $g$ for which
+there are graphs of arbitrarily large average degree whose subgraphs
+of girth at least $g$ have bounded average degree. The result of K\"uhn
+and Osthus~\cite{KO} gives a lower bound of seven. In particular, the
+argument here does not settle the case of excluding $4$- and $6$-cycles
+in bipartite graphs.
+
+
+
+% ------ References ------
+\begin{thebibliography}{99}
+
+\bibitem{BG}
+J. Bourgain and A. Gamburd.
+\href{https://doi.org/10.4007/annals.2008.167.625}{Uniform expansion bounds for Cayley graphs of
+$\SL(\F_p)$}.
+\emph{Ann. of Math. (2)}, 167(2):625--642, 2008.
+
+\bibitem{JS}
+O. Janzer and B. Sudakov.
+\href{https://arxiv.org/abs/2204.12455}{Resolution of the Erd\H{o}s--Sauer problem on regular subgraphs}.
+\emph{Forum Math. Pi}, 11:e19, 2023.
+
+\bibitem{KO}
+D. K\"uhn and D. Osthus.
+Every graph of sufficiently large average degree contains a $C_4$-free
+subgraph of large average degree.
+\emph{Combinatorica}, 24(1):155--162, 2004.
+
+\bibitem{MPS}
+R. Montgomery, A. Pokrovskiy and B. Sudakov.
+\href{https://doi.org/10.1007/s11856-021-2236-8}{$C_4$-free subgraphs with large average degree}.
+\emph{Israel J. Math.}, 246(1):55--71, 2021.
+
+\bibitem{PRS}
+L. Pyber, V. R\"odl and E. Szemer\'edi.
+\href{https://doi.org/10.1006/jctb.1995.1004}{Dense graphs without $3$-regular subgraphs}.
+\emph{J. Combin. Theory Ser. B}, 63(1):41--54, 1995.
+
+\bibitem{Serre}
+J.-P. Serre.
+\href{https://doi.org/10.1007/978-3-642-61856-7}{\emph{Trees}}.
+Translated by J. Stillwell. Springer-Verlag, Berlin, 1980.
+
+\bibitem{Tao}
+T. Tao. \emph{Expansion in Finite Simple Groups of Lie Type}.
+Graduate Studies in Mathematics, vol.~164.
+American Mathematical Society, Providence, RI, 2015.
+We use the numbering in the
+\href{https://terrytao.wordpress.com/wp-content/uploads/2021/05/expander-book.pdf}{author's electronic version}.
+
+\bibitem{Thomassen}
+C. Thomassen.
+\href{https://doi.org/10.1016/0095-8956(83)90067-9}{Girth in graphs}.
+\emph{J. Combin. Theory Ser. B}, 35(2):129--141, 1983.
+
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,628 @@
+\documentclass[11pt]{article}
+
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amsthm, amsmath, amssymb, amsfonts, url, booktabs, tikz, setspace, fancyhdr, bm}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{hyperref, enumerate}
+\usepackage[shortlabels]{enumitem}
+\usepackage[babel]{microtype}
+\usepackage[english]{babel}
+\usepackage[capitalise]{cleveref}
+\usepackage{comment}
+\usepackage{bbm}
+\usepackage{csquotes}
+\usepackage{graphicx}
+\usepackage{float}
+
+\usepackage{soul}
+\usepackage{mathtools}
+\usepackage[normalem]{ulem}
+\usepackage{titlesec}
+
+\usetikzlibrary{
+    positioning,
+    arrows.meta,
+    shapes.geometric,
+    decorations.pathmorphing,
+    decorations.pathreplacing,
+    fit,
+    backgrounds
+}
+
+% ------ Page layout ------
+\renewcommand{\baselinestretch}{1}
+\addtolength{\footskip}{\baselineskip/2}
+
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+
+\titlespacing*{\section}
+  {0pt}{2.5ex plus .5ex minus .2ex}{1.2ex plus .2ex}
+
+\titlespacing*{\subsection}
+  {0pt}{2ex plus .4ex minus .2ex}{0.8ex plus .2ex}
+
+\counterwithin{figure}{section}
+\numberwithin{equation}{section}
+
+% ------ Theorem Styles ------
+\newtheorem{example}{Example}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem*{thm}{Theorem}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem{obs}[theorem]{Observation}
+\newtheorem{algorithm}{Algorithm}
+\newtheorem{construction}{Construction}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\newtheorem*{defn-non}{Definition}
+\newtheorem{exam}[theorem]{Example}
+\newtheorem{setup}[theorem]{Setup}
+\newtheorem{exer}[theorem]{Exercise}
+\newtheorem{ques}[theorem]{Question}
+\newtheorem{rmk}[theorem]{Remark}
+\newtheorem*{notation}{Notation}
+
+% ------ Case environments ------
+\newlist{Case}{enumerate}{2}
+\setlist[Case,1]{%
+    label={\bfseries Case \arabic*.},
+    labelindent=1em,
+    labelwidth=1.3cm,
+    labelsep*=1em,
+    leftmargin=!
+}
+\setlist[Case,2]{%
+    label={\bfseries Subcase \arabic{Casei}.\arabic*.},
+    labelindent=-1em,
+    labelwidth=1.3cm,
+    labelsep*=1em,
+    leftmargin=!
+}
+
+\newenvironment{poc}
+{\begin{proof}[Proof of claim]\renewcommand*{\qedsymbol}{$\blacksquare$}}
+{\end{proof}}
+% ------ Commands ------
+\newcommand{\avgdeg}{\operatorname{avgdeg}}
+
+\newcommand{\Yemph}[1]{\textcolor{black}{\emph{#1}}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+
+\newcommand{\C}[1]{{\protect\mathcal{#1}}}
+\newcommand{\B}[1]{{\bf #1}}
+\newcommand{\I}[1]{{\mathbbm #1}}
+\renewcommand{\O}[1]{\overline{#1}}
+\newcommand{\M}[1]{\mathrm{#1}}
+\newcommand{\ser}[1]{\mathsf{#1}}
+\newcommand{\G}[1]{\mathfrak{#1}}
+\newcommand{\V}[1]{\mathbf{#1}}
+\newcommand{\cl}[1]{#1^{\cap}}
+\newcommand{\Matrix}[2]{\left(\begin{array}{#1} #2\end{array}\right)}
+
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\innprod}[1]{\langle #1\rangle}
+\newcommand{\me}{{\mathsf e}}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\blue}{\textcolor{blue}}
+\newcommand{\red}{\textcolor{red}}
+
+% ------ Project-specific commands ------
+\newcommand{\Rind}{\widehat R_{\mathrm{ind}}}
+
+% ------ Cleveref ------
+\crefname{theorem}{Theorem}{Theorems}
+\Crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\Crefname{lemma}{Lemma}{Lemmas}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\Crefname{conjecture}{Conjecture}{Conjectures}
+\crefname{corollary}{Corollary}{Corollaries}
+\Crefname{corollary}{Corollary}{Corollaries}
+\crefname{proposition}{Proposition}{Propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+\crefname{remark}{Remark}{Remarks}
+\Crefname{remark}{Remark}{Remarks}
+
+\hypersetup{pdftitle={Large connected components using few colours}}
+\title{Large connected components using few colours}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{abstract}
+Let $f(n,r,s)$ be the largest order of a connected subgraph that one can
+guarantee in every $r$-edge-colouring of $K_n$ using at most $s$ colours.
+For $\log\log r\le s\le\sqrt r/\log r$ we prove a lower bound of order
+$s^2n\log r/(r(\log\log r)^2)$ for large $n$. The power two in the
+denominator is best possible for a uniform bound. For every fixed
+$\eps>0$ we also prove $f(n,r,s)=\Theta_\eps(s^2n\log r/r)$
+throughout $(1+\eps)\log\log r\le s\le r^{1/2-\eps}$.
+\end{abstract}
+
+\section{Introduction}
+For a set $A$ of colours, let $G_A$ consist of all edges of $K_n$ whose
+colour belongs to $A$. We write $f(n,r,s)$ for the minimum, over all
+$r$-edge-colourings of $K_n$, of the largest order of a component of
+$G_A$ over all $A\subseteq [r]$ with $|A|\le s$.
+All logarithms are to base two.
+
+Alon, Buci\'c, Christoph and Krivelevich~\cite[Proposition~3.7]{ABCK}
+proved that for $2\le s\le r$ and $n\ge r/s$,
+\begin{equation}\label{eq:upper}
+ f(n,r,s)\le 8s(s+1)n\log r/r.
+\end{equation}
+Their Conjecture~4.2 asks whether the exponent of $\log r$ is one
+up to a term tending to zero. We resolve this logarithmic-exponent
+question in the range $\lceil\log\log r\rceil\le s\le\sqrt r/\log r$,
+and prove a stronger quantitative bound.
+
+\begin{theorem}\label{thm:main}
+Let $a=\log\log r$. For all sufficiently large $r$, all $n\ge r^2$
+and all integers $\lceil a\rceil\le s\le\sqrt r/\log r$, we have
+\[
+ f(n,r,s)\ge c\,\frac{(1+s-\lceil a\rceil)^2 n}{r}
+ \max\left\{\log\frac{r}{s^2},\frac{\log r}{a^2}\right\}
+\]
+for an absolute constant $c>0$.
+\end{theorem}
+
+\begin{corollary}\label{cor:uniform}
+For all sufficiently large $r$ and $n\ge r^2$,
+\[
+ \min_{\lceil a\rceil\le s\le \sqrt r/\log r}
+ \frac{r f(n,r,s)}{s^2n\log r}
+ =\Theta\left(\frac{1}{a^2}\right).
+\]
+At $s=\lceil a\rceil$ we have $f(n,r,s)=\Theta(n\log r/r)$.
+\end{corollary}
+\begin{proof}
+If $s\le 2a$, then $\log(r/s^2)\ge(\log r)/2$ and $s^2\le4a^2$.
+If $s>2a$, then $1+s-\lceil a\rceil\ge s/2$.
+These two cases give the lower bounds by \cref{thm:main}.
+
+For the upper bounds we recall the construction of Liu, Morris and
+Prince given in \cite[Proposition~3.1]{ABCK}. Take
+$j=\lfloor\log(r+1)\rfloor$ and partition the vertices as evenly
+as possible into $2^j$ classes indexed by $\mathbb F_2^j$. Colour the
+edges between classes $x$ and $y$ by $x-y$ and use any nonzero vector
+inside each class. This uses at most $r$ colours. With $s$ colours
+each component meets only classes in one coset of their span. Thus
+$f(n,r,s)\le 2^s\lceil n/2^j\rceil$. At $s=\lceil a\rceil$ this is
+$O(n\log r/r)$, as required.
+\end{proof}
+
+\begin{corollary}\label{cor:interior}
+For every fixed $0<\eps<1/2$ and $n\ge r^2$, uniformly for
+$(1+\eps)\log\log r\le s\le r^{1/2-\eps}$, we have
+$f(n,r,s)=\Theta_\eps(s^2 n\log r/r)$.
+\end{corollary}
+\begin{proof}
+Use $1+s-\lceil a\rceil\ge\eps s/(1+\eps)$ and
+$\log(r/s^2)\ge2\eps\log r$ in \cref{thm:main}, and apply \eqref{eq:upper}.
+\end{proof}
+
+The minimum in \cref{cor:uniform} concerns a single bound valid for
+all $s$. It does not assert a matching estimate for each $s$ near
+the upper endpoint.
+
+\section{Parameters and reductions}
+Write
+\[
+ w=1+s-\lceil a\rceil,\quad b=\lceil w/8\rceil,\quad
+ m=r/b,\quad d=m/b,\quad P=\lceil(\log r)^2\rceil,\quad z=\lfloor P/200\rfloor.
+\]
+In particular $m^2=rd$, $d\ge(\log r)^2$ and $s/b=O(a)$.
+Choose a sufficiently small absolute constant $\eta>0$, with
+$\eta\le 10^{-9}$, and put
+\[
+ k=\left\lfloor\eta\max\left\{\log d,\frac{\log r}{a^2}\right\}\right\rfloor,
+ \qquad h=\lceil\log k\rceil.
+\]
+Since $k\le\eta\log r$, we have $h\le a-7$. Hence
+$h+4b\le a-7+w/2+4\le s$. It suffices to connect
+$\Omega(bkn/m)$ vertices, since $b\ge w/8$ and $d\ge r/s^2$.
+
+When $\log d\ge(\log r)/a^2$, we construct many blocks using a common
+set of colours. We keep track of their actual sizes. A larger increase
+in size allows us to retain fewer blocks. When $\log d<(\log r)/a^2$,
+we find stars of one colour whose centres lie in a common set chosen by averaging.
+To control repeated coverage of the same leaves, we separate vertices
+that occur together too often.
+
+\begin{lemma}\label{lem:sample}
+It suffices to prove that every $r$-edge-colouring on
+$N_0=\lceil Pm\rceil$ vertices has a component of order at least
+$c_0 bkP$ in at most $s$ colours, for some absolute $c_0>0$.
+\end{lemma}
+\begin{proof}
+Suppose that every component in at most $s$ colours has order less
+than $\rho n$, where $\rho=c_0bkP/(10N_0)$. Choose a uniform ordered
+sample of $N_0$ distinct vertices. Fix a position and a palette of size
+$s$. Conditional on the vertex in that position, each specified set
+of $j$ other positions lies in its full component with probability at
+most $\rho^j$, by sampling without replacement. Take
+$j=\lceil c_0 bkP\rceil-1$. The probability that some such component
+contains at least $j+1$ sampled vertices is at most
+\[
+ N_0\binom rs\binom{N_0-1}{j}\rho^j
+ \le N_0 r^s(eN_0\rho/j)^j=o(1),
+\]
+since $s/b=O(a)$ and $kP/(a\log r)\to\infty$. Every component in the sample lies in
+a full component, and every smaller palette extends to one of size $s$.
+This gives the desired contradiction.
+\end{proof}
+
+A family of disjoint blocks has a common palette if every block is
+contained in a component of that palette. Paths may leave the block.
+To colour the complete graph on the blocks, choose one representative
+per block and use the colours between representatives. Any set connected
+in this graph lifts to a connected set containing the corresponding
+blocks after adding the common palette. Also, any $u$ connected sets
+can be joined with at most $u-1$ extra colours by joining one
+representative of each to the first.
+
+\begin{lemma}\label{lem:low}
+Let $Pm/2\le N\le 2Pm$. In an $r$-edge-colouring $\chi$ of $K_N$
+write $d_i(x)$ for the degree of $x$ in colour $i$.
+If at least $N^2/4$ ordered pairs of distinct vertices $(x,y)$ satisfy
+$d_{\chi(xy)}(x)<P$, then $\Omega(m)$ disjoint blocks of size $z$
+have a common palette of at most $b$ colours.
+\end{lemma}
+\begin{proof}
+At least $N/8$ vertices $x$ start at least $N/8$ such pairs.
+For one such $x$, let $w_i$ count these pairs in colour $i$.
+Choose a uniform $b$-subset $A$ of colours. For $X=\sum_{i\in A}w_i$
+we have $\mu=\E X\ge bN/(8r)\ge P/16$. Since $w_i\le P$ and distinct
+inclusion indicators have nonpositive covariance, $\E X^2\le\mu^2+P\mu$.
+By Cauchy--Schwarz,
+$\PP(X\ge z)\ge(\mu-z)^2/(\mu^2+P\mu)=\Omega(1)$.
+Thus some $A$ has $\Omega(N)$ vertices in components of order at least
+$z$. Split each such component into blocks of size $z$, keeping at
+least half its vertices.
+\end{proof}
+
+\section{Merging blocks of variable size}
+Suppose $\log d\ge(\log r)/a^2$, so that $k=\lfloor\eta\log d\rfloor$.
+We use the following observation twice. Given disjoint sets of
+sizes $v_j\ge u$ with $\sum_j v_j^2\ge D$, some power of two $t\ge1$
+satisfies
+\begin{equation}\label{eq:dyad}
+ \big|\{j:tu\le v_j<2tu\}\big|\ge\frac{D}{8u^2t^3}.
+\end{equation}
+Otherwise summing the upper bounds on the contributions to
+$\sum_j v_j^2$ gives less than $(D/2)\sum_{i\ge0}2^{-i}=D$.
+If all sizes are at least $2u$, the chosen $t$ is at least two.
+
+\begin{lemma}\label{lem:start}
+Suppose $Pm/2\le N\le2Pm$ and every monochromatic component has
+order less than $kz$. For some integer $1\le B_0<k$ there are
+$\Omega(m/B_0^3)$ disjoint blocks of size $B_0z$ with a common
+palette of at most $b$ colours.
+\end{lemma}
+\begin{proof}
+If \cref{lem:low} applies, take $B_0=1$. Otherwise at least $N^2/4$
+ordered pairs $(x,y)$ satisfy $d_{\chi(xy)}(x)\ge P$.
+In each of at most $b$ steps we select one colour and remove all
+its components of order at least $P/2$ in the remaining graph.
+Stop once at least $N/100$ vertices have been removed.
+
+Before each step, at least $N^2/5$ ordered pairs in the remaining
+graph still have degree at least $P/2$ in their colour at the first
+vertex. Indeed, removing vertices destroys at most $2N^2/100$ ordered
+pairs. For each surviving $x$ and colour with original degree at least
+$P$ and current degree below $P/2$, fewer pairs of that colour from $x$
+remain than were destroyed. This accounts for at most another $2N^2/100$
+pairs. Thus we can choose a colour with at least $N^2/(5r)$ qualifying
+ordered pairs. All these pairs lie in the components we remove.
+
+The sum of the squares of the orders removed is at least $bN^2/(5r)$
+if we take all $b$ steps, and at least $NP/200$ if we stop early.
+Both bounds are $\Omega(mP^2)$. Apply \eqref{eq:dyad} with $u=z$,
+take $B_0=t$ and trim each selected component to $B_0z$ vertices.
+The component size bound gives $B_0<k$.
+\end{proof}
+
+\begin{lemma}\label{lem:merge}
+Under the assumptions of \cref{lem:start}, at most $h+4b$ colours
+connect $\Omega(bkP)$ vertices.
+\end{lemma}
+\begin{proof}
+At stage $i$ we have $M_i$ disjoint blocks of size $B_i z$ with a
+common palette, where $B_i<k$. Start with \cref{lem:start}.
+If necessary, trim the initial list to $\lfloor m\rfloor$ blocks,
+so that $M_0\le m$ and $M_0=\Omega(m/B_0^3)$.
+Write $q_i=\lceil b/2^{i+1}\rceil$.
+
+\medskip\noindent\textbf{Step 1. A round of merging.}
+Assume $M_i\ge 8bk$. Work on the complete graph on these blocks.
+Greedily remove disjoint monochromatic connected sets on exactly
+$\lceil k/B_i\rceil$ vertices, stopping if we find $b$ sets.
+In that case join them using at most $2b$ extra colours in total.
+This connects at least $bkz$ original vertices. Otherwise fewer
+than $bk$ blocks were removed and all remaining monochromatic
+components have order less than $\lceil k/B_i\rceil$. Here we use
+that a connected graph contains connected sets of every smaller
+positive order, by pruning a spanning tree.
+
+Now take up to $q_i$ steps. At each step choose a most frequent
+colour on the unused blocks and set aside all its nontrivial
+components. Stop if at least $M_i/4$ blocks have been set aside.
+Before each step at least $M_i/2$ blocks remain. Thus the sum of
+the squares of the component orders set aside at this step is
+$\Omega(M_i^2/r)$, by counting edges. If we stop early, the total
+sum of squares is $\Omega(M_i)$. As $q_i\le b$ and $M_i\le m$, in either case the total
+sum of squares is $\Omega(q_iM_i^2/r)$.
+
+Apply \eqref{eq:dyad} with $u=1$. In each selected component
+merge $t_i=t$ of its blocks and discard all unused blocks. This
+adds at most $q_i$ colours to the common palette. For an absolute
+constant $c_1>0$,
+\begin{equation}\label{eq:round}
+ 2\le t_i<k/B_i,\qquad B_{i+1}=t_iB_i,\qquad
+ M_{i+1}\ge \frac{c_1 M_i^2}{2^{i+1}m t_i^3}.
+\end{equation}
+The strict upper bound on $t_i$ follows from the preliminary removals.
+
+\medskip\noindent\textbf{Step 2. The number of remaining blocks.}
+Put $x_i=\log(m/M_i)$. The initial bound gives
+$x_0\le C+3\log B_0$, and \eqref{eq:round} gives
+$x_{i+1}\le2x_i+C+i+1+3\log t_i$ for an absolute $C$.
+Consequently
+\[
+ \frac{x_i}{2^i}
+ \le C'+3\log B_0+3\sum_{j<i}2^{-j-1}\log(t_j/2)
+ \le C'+3\log(B_i/2^i).
+\]
+Here we used $\sum_{j\ge0}(j+1)2^{-j}<\infty$ and $t_j\ge2$.
+Since $B_i/2^i\ge1$, this yields $x_i\le C''B_i$ for an absolute
+$C''$. Take $\eta$ small enough that $C''\eta\le1/2$.
+Then at every stage reached,
+\[
+ M_i\ge m\,2^{-C''k}\ge m/\sqrt d=b\sqrt d\ge8bk,
+\]
+where the last inequality uses $k\le\eta\log d$. This justifies
+the assumption in Step~1 by induction.
+
+Each completed round at least doubles $B_i$ while keeping it below
+$k$. Thus we must succeed within $h$ rounds. The total number of
+colours used is at most $b+\sum_{i<h}q_i+2b\le h+4b$.
+\end{proof}
+
+\section{Stars with a common set of centres}
+Suppose $\log d<(\log r)/a^2$, so $k=\lfloor\eta\log r/a^2\rfloor$.
+Set $R=r^{1/(10^5a)}$. For sufficiently large $r$, we have
+$d\le R^{1/10}$ and $b=\sqrt{r/d}\ge r^{0.49}$.
+We use the following lemma on either the sampled graph or a graph
+of blocks.
+
+\begin{lemma}\label{lem:stars}
+Let $1\le L\le P$ be an integer and $N=\Theta(Lm)$. Suppose an
+$r$-edge-colouring of $K_N$ has all monochromatic degrees at most $kL$,
+and at least $N^2/4$ ordered pairs $(x,y)$ satisfy $d_{\chi(xy)}(x)\ge L$.
+Then at most $2b$ colours connect $\Omega(bkL)$ vertices.
+\end{lemma}
+
+We first construct a random pair $(X,Y)$ of disjoint vertex sets.
+The set $X$ consists of $k$ centres and $Y$ consists of
+$u=k\lceil L/10\rceil$ leaves. Each leaf has an edge to a centre,
+and all these edges have the same colour. We need to control two
+probabilities. Each vertex should have a small chance to be a leaf.
+We also need a bound on the probability that a given vertex is a leaf
+and a prescribed nonempty set of vertices consists of centres.
+The second bound will control overlaps when two choices share centres.
+
+\subsection{Separating centres and leaves}
+For each vertex $x$ and colour $i$ with $d_i(x)\ge L$, divide its
+outgoing edges of colour $i$ into stars of $L$ edges, discarding
+fewer than $L$ remaining edges. We keep at least half of the edges
+at each such $(x,i)$. Every directed edge occurs at most once. There
+are at least $N^2/(8L)$ stars. A vertex is a centre in at most $N/L$
+stars and a leaf in at most $N$ stars. Within one colour these bounds
+are $k$ and $kL$, respectively.
+
+Group the stars of each colour into families of exactly
+$T=\lfloor\gamma Ld\rfloor$ stars, discarding the remainder for each
+colour. Here $\gamma>0$ is a sufficiently small constant.
+As $m^2=rd$ and $N=\Theta(Lm)$, we can ensure $rT\le N^2/(16L)$.
+We obtain $\Theta(r)$ families in total. A family contains a vertex
+if one of its stars contains it.
+
+Join distinct vertices in an auxiliary graph $H$ if more than $N/R$
+families contain both. Each vertex belongs to at most $2N$ families,
+each with at most $(L+1)T$ vertices. Hence
+\[
+ \Delta(H)\le 2R(L+1)T\le R^2.
+\]
+Set $J=\lceil1000a\rceil$. A ball of radius $2J$ in $H$ has size
+at most $(1+R^2)^{2J}\le r^{1/10}=o(N)$. Call a directed edge far
+if its endpoints have distance greater than $2J$ in $H$, allowing
+infinite distance. Only $o(N^2)$ directed edges are not far.
+Delete stars with fewer than $0.9L$ far edges, and drop families
+with fewer than $T/2$ surviving stars. Since we started with
+$\Omega(N^2)$ directed edges, $\Theta(r)$ families remain.
+Keep $H$ fixed.
+
+\begin{claim}\label{cl:sep}
+In each remaining family we can choose a random pair $(X,Y)$ as above
+with no $H$-edge between $X$ and $Y$. For every set $I$ of $j\ge1$
+vertices the probability that $I\subseteq X$ is at most
+$2(2qk/T)^j$, where $q=100k$. For every $y$ the probability that
+$y\in Y$ is at most $4q t_y/T$, where $t_y$ counts surviving stars
+of this family having leaf $y$.
+\end{claim}
+\begin{poc}
+Draw $q$ surviving stars independently and uniformly with replacement.
+For two draws the chance of equal centres is at most $2k/T$, and
+the expected number of common leaves is at most $2L(kL)/T$. Discard
+all draws whose centre is repeated and all leaf occurrences repeated
+among different draws. The expected number of lost edges is at most
+\[
+ O\big(q^2(Lk+kL^2)/T\big)=o(qL),
+\]
+since $qk/d=o(1)$. Keep only far edges. With probability at least
+$1/2$ we retain at least $0.8qL$ edges. Condition on this event.
+
+On the endpoints of the retained edges take the induced graph of $H$.
+Give each vertex weight equal to the number of retained directed edges
+incident with it. The total weight is at most $2qL$.
+We partition all but a small weight of vertices into sets of diameter
+at most $2J$ in $H$, with no $H$-edge between different sets.
+
+Indeed, take any remaining vertex and form balls in the current
+induced graph. For some $0\le j<J$, the ball of radius $j+1$ has
+weight at most $1.01$ times that of the ball of radius $j$, since
+$1.01^J>2qL$. Keep the inner ball as one part, discard the next
+layer and remove both from the graph. Repeat until the graph is empty.
+The discarded weight is at most $0.02qL$, and the deleted layers
+separate the parts.
+
+Every remaining directed edge goes between different parts since it
+is far. Independently assign each part to one of two sides with equal
+probability. Some assignment keeps at least $0.78qL/4$ edges directed
+from the first side to the second. Since each of the $q$ draws
+contributes at most $L$ edges, at least $k$ draws contribute at least
+$\lceil L/10\rceil$ edges each. Otherwise the total would be at most
+$kL+qL/10<0.78qL/4$. Take exactly $k$ of these stars and
+exactly $\lceil L/10\rceil$ of the indicated edges in each, breaking
+ties by fixed rules. Their centres and leaves give $X$ and $Y$.
+The deletions ensure distinct centres and distinct leaves. The two
+sides ensure that no centre is a leaf, even if a vertex played both
+roles before the cut. The separation of parts excludes all $H$-edges
+between $X$ and $Y$.
+
+Before conditioning, having all $j$ vertices of $I$ as centres requires
+distinct draw positions for them. A union bound gives $(2qk/T)^j$.
+Similarly the chance of drawing a star with leaf $y$ is at most
+$2qt_y/T$. Conditioning costs at most a factor of two.
+\end{poc}
+
+\subsection{Choosing a common set of centres}
+Choose one of the remaining families uniformly, then draw $(X,Y)$
+as in \cref{cl:sep}. Write $\lambda_y=\PP(y\in Y)$. Since $y$
+is a leaf in at most $N$ stars in total, we have
+\begin{equation}\label{eq:leaf}
+ \lambda_y=O\left(\frac{qN}{rT}\right)=O(u/N),
+ \qquad \sum_y\lambda_y=u.
+\end{equation}
+If $I$ is a nonempty set of $j$ vertices, then
+\begin{equation}\label{eq:joint}
+ \PP(y\in Y,\ I\subseteq X)
+ \le O\left(\frac{N}{rR}\right)(2qk/T)^j.
+\end{equation}
+Indeed, fix $x\in I$. The event is impossible if $x=y$ or $xy\in E(H)$.
+Otherwise at most $N/R$ families contain both vertices. Within each
+of them we apply the bound for $I$ in \cref{cl:sep}.
+
+\begin{proof}[Proof of \cref{lem:stars}]
+\textbf{Step 1. A second moment estimate.}
+Choose a uniform $b$-subset $S$ of the vertices, independently of
+$(X,Y)$. Write $p=b/N$ and $h_i=\binom bi/\binom Ni$.
+For fixed $S$, define
+\[
+ W(S)=\frac{\PP(X\subseteq S)}{h_k},\qquad
+ W_y(S)=\frac{\PP(X\subseteq S,\ y\in Y)}{h_k},
+\]
+where the probabilities are over the pair. Thus $\E_S W=1$ and
+$\sum_y W_y=uW$. We claim that
+\begin{equation}\label{eq:square}
+ \E_S\sum_y W_y^2=O(u^2/N).
+\end{equation}
+
+Take an independent copy $(X',Y')$. Since $k^2=o(b)$, we have
+$h_k\ge (1-o(1))p^k$ by the product formula, and $h_i\le p^i$.
+Consequently
+\[
+ \E_S W_y^2
+ =\E\left[{\bf 1}_{\{y\in Y\cap Y'\}}\frac{h_{2k-|X\cap X'|}}{h_k^2}\right]
+ \le 2\E\left[{\bf 1}_{\{y\in Y\cap Y'\}}p^{-|X\cap X'|}\right].
+\]
+Fix $(X',Y')$ with $y\in Y'$. Expand the product over $x\in X'$
+of $1+(p^{-1}-1){\bf 1}_{\{x\in X\}}$. By \eqref{eq:joint},
+\begin{align*}
+ \E\left[{\bf 1}_{\{y\in Y\}}p^{-|X\cap X'|}\mid X',Y'\right]
+ &\le \lambda_y+
+ \sum_{\emptyset\ne I\subseteq X'}p^{-|I|}\PP(y\in Y,\ I\subseteq X)\\
+ &\le \lambda_y+O\left(\frac{N}{rR}\right)
+ \left(1+\frac{2qk}{Tp}\right)^k
+ =\lambda_y+o(u/N).
+\end{align*}
+For the last step, $Tp=\Theta(1)$ since $T=\Theta(Ld)$ and
+$N=\Theta(Lbd)$. Since $q=100k$, we have
+$\log(1+2qk/(Tp))\le3a$ for large $r$. Thus the power is at most
+$2^{3ak}\le R^{1/100}$ by the choice of $\eta$.
+Also $N^2/r=O(L^2d)\le R^{1/10+o(1)}$, so the error term times
+$N$ is at most $R^{-0.89+o(1)}$.
+Multiplying by $2\lambda_y$ and summing over $y$ now proves
+\eqref{eq:square} by \eqref{eq:leaf}.
+
+\medskip\noindent\textbf{Step 2. Fixing the centres.}
+Let $C$ be a constant in \eqref{eq:square}. There exists an $S$ with
+\[
+ W(S)-\frac{N}{2Cu^2}\sum_y W_y(S)^2\ge 1/2
+\]
+by averaging. In particular $W(S)\ge1/2$. For a pair chosen
+conditionally on $X\subseteq S$, the leaf probabilities
+$\pi_y=W_y(S)/W(S)$ satisfy
+$\sum_y\pi_y^2\le 4Cu^2/N$.
+
+Take $b$ independent pairs with this conditional law. The expected
+size of the union of their leaf sets is at least
+\[
+ bu-\binom b2\sum_y\pi_y^2\ge (1-o(1))bu,
+\]
+since $bu/N=O(k/d)=o(1)$. Join the $b$ vertices of $S$ by a tree
+and add the colour of each chosen pair. All the leaves now lie in
+one component, using at most $2b-1$ colours. This proves the lemma.
+\end{proof}
+
+\section{Proof of the main theorem}
+\begin{proof}[Proof of \cref{thm:main}]
+By \cref{lem:sample} we work on $N_0=\lceil Pm\rceil$ vertices and
+seek a component of order $\Omega(bkP)$. Greedily remove disjoint
+monochromatic connected sets on $kz$ vertices. If we obtain $b$
+sets we can connect them with at most $2b$ colours in total.
+Otherwise $N\ge N_0-bkz\ge Pm/2$ vertices remain since $k/d=o(1)$.
+Every monochromatic component now has order less than $kz$.
+
+If $\log d\ge(\log r)/a^2$, apply \cref{lem:merge}. Suppose then
+that $\log d<(\log r)/a^2$. If at least $N^2/4$ ordered pairs
+$(x,y)$ satisfy $d_{\chi(xy)}(x)\ge P$, apply \cref{lem:stars}
+with $L=P$. Otherwise \cref{lem:low} gives $\Theta(m)$ blocks
+of size $z$ with a common palette of at most $b$ colours.
+
+On the complete graph on these blocks greedily remove disjoint
+monochromatic stars on $k$ vertices. If we obtain $b$ stars,
+join them as before. Otherwise $\Theta(m)$ vertices remain since
+$bk=o(m)$. All monochromatic degrees are at most $k$, and every
+ordered pair of distinct vertices satisfies $d_{\chi(xy)}(x)\ge1$.
+Apply \cref{lem:stars} with $L=1$ to connect $\Omega(bk)$ blocks.
+Including the common palette costs at most $3b$ colours in total.
+In all cases we use at most $h+4b\le s$ colours.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{ABCK}
+N.~Alon, M.~Buci\'c, M.~Christoph and M.~Krivelevich,
+The power of many colours,
+\emph{Forum Math. Sigma} \textbf{12} (2024), e118.
+\href{https://doi.org/10.1017/fms.2024.120}{doi:10.1017/fms.2024.120}.
+\end{thebibliography}
+\end{document}
