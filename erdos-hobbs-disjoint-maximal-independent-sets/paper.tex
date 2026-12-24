@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Bounds for the Erdos--Hobbs problem on disjoint maximal independent sets}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Bounds for the Erd\H{o}s--Hobbs problem on disjoint maximal independent sets}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $f(n)$ be the largest integer such that every $n$-vertex graph of minimum degree greater than $n-f(n)$ has two disjoint maximal independent sets. We obtain the lower bound $f(n)\ge n^{4/7}$ and describe a construction giving $f(n)=O(n^{46/77})$. The exact exponent remains undetermined. These are preliminary results awaiting independent verification.
+\end{abstract}
+
+\section{Introduction}
+Erd\H{o}s and Hobbs asked for the order of magnitude of $f(n)$ in 1977 \cite[Problem II.5]{E77}. Erd\H{o}s, Hobbs and Payan \cite{EHP} obtained bounds of orders $n^{1/2}$ and $n^{2/3}$. We work with the equivalent formulation
+\[
+ f(n)=\min_H(\Delta(H)+1),
+\]
+where the minimum is over all $n$-vertex graphs $H$ whose inclusion-maximal cliques are pairwise intersecting. Indeed, these are precisely the complements of graphs with no two disjoint maximal independent sets; the strict inequality in the degree condition gives the displayed normalization.
+
+\begin{theorem}
+For all sufficiently large $n$,
+\[
+ n^{4/7}\le f(n)\le O(n^{46/77}).
+\]
+Moreover, $f(n)=n^{\alpha+o(1)}$ for some $\alpha\in[4/7,46/77]$.
+\end{theorem}
+
+\section{Lower bound}
+Let $H$ be an admissible graph, put $D=\Delta(H)+1$, and choose a probability distribution $\mu$ on its maximal cliques minimizing
+\[
+ p=\max_v\Pr_{A\sim\mu}(v\in A).
+\]
+Such a distribution exists by compactness. Uniform sampling of a vertex followed by an arbitrary extension to a maximal clique gives $p\le D/n$, since any chosen vertex whose extension contains $v$ belongs to $N[v]$.
+
+For each pair of maximal cliques fix a symmetric choice $x(A,B)\in A\cap B$. Sample $A,B,C$ independently from $\mu$. The three selected pairwise intersections form a clique (possibly with repeated vertices), so extend them to a maximal clique $T$. For any vertex $v$, write
+\[
+ K_v(A,B)=\mathbf{1}_{\{x(A,B)\in N[v]\}}.
+\]
+Independence implies $\mathbb E K_v\le Dp^2$. If $v\in T$, all three intersection vertices lie in $N[v]$. Let $M_{AB}=\sqrt{\mu(A)\mu(B)}K_v(A,B)$. The matrix $M$ is real symmetric, and hence
+\[
+ \Pr(v\in T)
+ \le\operatorname{tr}(M^3)
+ \le(\operatorname{tr}(M^2))^{3/2}
+ =(\mathbb E K_v)^{3/2}
+ \le D^{3/2}p^3.
+\]
+Here the trace inequality follows from the corresponding inequality for the absolute values of the eigenvalues. By minimality of $p$, the distribution of $T$ gives $p\le D^{3/2}p^3$. Thus $D^{-3/4}\le p\le D/n$ and $D\ge n^{4/7}$.
+
+\section{Upper-bound construction}
+We describe a graph with order $\Theta(q^{77})$ and maximum closed-neighborhood size $O(q^{46})$, for integers $q\ge2$. Let $I=[q]^{31}$ and, for a string $a\in I$, let $a|_r$ denote its prefix of length $r$. A prefix represents all strings extending it. Start with the line graph $X=L(K_I)$, writing $x_{ab}$ for the vertex corresponding to $\{a,b\}$.
+
+\subsection{Labels and auxiliary vertices}
+A label $R$ is a list of prefixes of prescribed lengths (repetitions allowed except in type $Y$). Write $|R|$ for their total length. It specifies a set $E_R$ of edges of $K_I$ as follows; we also view these as vertices of $X$.
+\[
+\begin{array}{ccl}
+\toprule
+\text{type}&\text{lengths}& E_R\\
+\midrule
+Y&(8,8,8)&\text{edges between distinct groups in the list}\\
+U&(8,8)&\text{edges with both endpoints in the union}\\
+E&(9,9)&\text{edges with both endpoints in the union}\\
+S&(16,1,1)&\text{edges with at least one endpoint in the first group}\\
+B_1&(13,3)&\text{edges between first and second groups}\\
+B_2&(13,3,3)&\text{edges between first and other groups}\\
+P&\text{as below}&\varnothing\\
+\bottomrule
+\end{array}
+\]
+For $P$ allow every list of positive lengths with sum at most $15$ (including the empty list), and the lists $(5,5,4,4)$, $(8,4,2,2,1,1)$, $(9,2,2,2,1,1)$, in any order. A $Y$ label is an unordered triple of distinct length-$8$ prefixes. For each $i\in I$ and label $R$, introduce a vertex $v_{i,R}$ adjacent to $E_R$ and every edge incident to $i$ in $X$. For each pair of labels $R,T$, introduce $w_{R,T}$ adjacent to $E_R\cup E_T$ in $X$; take these vertices indexed by unordered pairs, allowing $R=T$.
+
+Associate to these vertices the lists $(i,R)$ and $(R,T)$ respectively, and thresholds
+\[
+ t(v_{i,R})=(|R|-15)_+,\qquad
+ t(w_{R,T})=(|R|+|T|-46)_+ .
+\]
+The matching score of two lists is the maximum weight of a matching of their slots: a pair of prefixes can be matched if one extends the other, with weight the shorter length. Distinct auxiliary vertices are adjacent if their score is at least the maximum of their thresholds, except for two vertices $v_{i,R},v_{j,T}$ with both labels of type $Y$. In that case they are adjacent exactly when $i=j$, $R=T$, or
+\[
+ |R\cap T|\ge2 \quad\text{and}\quad (i|_8\in T\text{ or }j|_8\in R).
+\]
+Finally put $q^{46}$ independent vertices in each row $i$, each with neighborhood exactly the clique
+\[
+ S_i=\{x_{ij}:j\ne i\}\cup\{v_{i,R}:R\text{ a label}\}.
+\]
+All these added vertices are mutually nonadjacent, also across rows. The set $S_i$ is indeed a clique: the basic edges share an endpoint, and same-row auxiliary vertices match in their row slot or satisfy the special $Y$ rule.
+
+\subsection{Verification of clique intersections}
+Maximal cliques containing added independent vertices are the corresponding $S_i$ together with one such vertex. Those intersect each other, since distinct rows $i,j$ share $x_{ij}$. We prove that any maximal clique $C$ avoiding added vertices has a label $R$ such that every $v_{i,R}$ and every $w_{R,T}$ belongs to $C$. It then meets every $S_i$. Two such cliques with labels $R,T$ both contain $w_{R,T}$.
+
+It suffices to find a label $R$ covering $C\cap X$ such that its list alone matches the list of each auxiliary vertex of $C$ to score at least the maximum of the vertex's threshold and $(|R|-15)_+$. When $R$ has type $Y$, we additionally need the special rule for $v_{i,R}$ against the $Y$ row vertices of $C$. These conditions imply the desired assertion by maximality, since $t(w_{R,T})\le (|R|-15)_+$ for all $T$. In the checks below, the only row vertices of threshold $9$ are those of type $Y$; all other auxiliary thresholds are at most $4$, and those of the $w$ vertices at most $2$.
+
+A nonempty clique in a line graph of a complete graph is either a star (including a single edge) or a triangle of edges.
+
+\paragraph{A single edge $ab$.}
+Take the $E$ label $(a|_9,b|_9)$. If an auxiliary vertex is adjacent to $x_{ab}$ via its row, a slot matches to length $9$. Otherwise a covering label contains a prefix of length at least $8$ covering an endpoint. This gives score at least $8$; for a $Y$ row vertex whose row is not an endpoint, its two distinct groups covering the edge give score at least $16$. All thresholds are satisfied.
+
+\paragraph{A triangle.}
+If its vertices have three distinct length-$8$ prefixes, take the $Y$ label consisting of these. A compatible $Y$ row vertex either has the same label or has two of the prefixes and its row is the third vertex, which gives the special adjacency rule to every $v_{i,R}$. In either case the score is at least $16$. For other compatible vertices, consider all slots of length at least $8$ covering a triangle endpoint (including the row slot, if present). These cover a vertex set meeting all three edges: every covered edge has an endpoint in a long slot. At least two distinct triangle groups therefore occur in these slots, giving score at least $16$.
+If the triangle has at most two length-$8$ prefixes, take the $U$ label of its groups, repeating a group if needed. Any compatible $Y$ row vertex must contain both groups because the triangle contains two cross-group edges and no single row outside the triangle can cover them; if the row is an endpoint, the remaining edge must be cross-group for compatibility. More explicitly, a row at the singleton-group vertex leaves an internal edge and is impossible, while other rows require a cross-group edge. A triangle internal to one group has no compatible $Y$ row vertex. Other compatible vertices have a long slot covering an endpoint, giving score at least $8$. 
+
+\paragraph{A star with at least two edges.}
+Let $a$ be its center. According as its leaves occupy one, two, or at least three different length-$3$ groups, choose $R$ of type $B_1$, $B_2$, or $S$, respectively. For $B_1,B_2$ take the center prefix $a|_{13}$ and the one or two leaf-group prefixes. For $S$ take $a|_{16}$ and the length-$1$ prefixes of any two distinct leaves (these prefixes may coincide). These labels cover the star.
+
+For a compatible $Y$ row vertex, if its row is the center then its row slot gives score at least $13$. Otherwise at most one leaf edge is covered by its row. At least one of the edges is covered by its label, forcing the center group into the label; a covered leaf gives at least three additional matching letters for $B_1,B_2$, and at least one for $S$ by choosing one of the two selected leaves not covered by the row. The center contributes eight letters, so the score is at least nine.
+
+For any other compatible auxiliary vertex, if a long slot (length at least eight) covers the center, its match to the center contributes at least eight. Otherwise labels of types $Y,U,E$ cannot cover a star edge. An edge must then be covered through a row slot at its leaf, a long $S$ slot at its leaf, or a long $B$ slot at its leaf and a short $B$ slot at the center. Each distinct length-$3$ leaf group requires a separate long slot in this situation. For $B_2$ this yields six matching letters. For $B_1$ it gives three, enough except against a row vertex of type $B_2$ (threshold four); in that case at least one edge must be covered by its label, supplying an additional center match of length three. For $S$ the situation cannot occur: there are at most two available long leaf slots (one row and one covering label, or two covering labels), whereas there are at least three leaf groups.
+
+\paragraph{No basic vertices.}
+First assume that $C$ has no $Y$ row vertices. Choose a member with largest threshold $r$, and truncate each slot of its list to length at most $r$, dropping empty slots. The resulting $P$ label has total length at most $15$: the largest relevant row threshold is four, attained by $B_2$, whose truncation has lengths $(4,4,3,3)$; the other types satisfy the bound directly, including the three exceptional $P$ lists and the double-label vertices (threshold at most two). Truncation retains a score of at least $r$ against each member, so this label works.
+
+Now assume there is a $Y$ row vertex in $C$. Any other, non-$Y$ row member or double-label member has matching score at least nine to each $Y$ row vertex. If we truncate one such reference $Y$ vertex keeping its row prefix to length at least four and each of its three label prefixes to length at least two, the score against every non-$Y$ member remains at least three. Indeed a single matching pair of weight nine must use the row slot; otherwise at least two pairs are used and their total after truncation is at least three. Against a $B_2$ row vertex the score remains at least four, since all its slots have length at least three. This suffices for the thresholds of all the $P$ labels used next.
+
+Write each $Y$ row vertex as $(i,R_i)$, with $R_i$ a triple of length-$8$ groups. If all triples pairwise intersect in at least two groups, choose a reference vertex and retain its three label prefixes to lengths $5,5,4$ and its row to length $4$. This $P$ label matches each $Y$ vertex to score at least nine via two group slots. If all $Y$ vertices have the same row, retain its first nine letters and the three reference groups to length two, again giving the required score.
+
+In the remaining case there are two triples intersecting in at most one group; their vertices must have the same row $i$. Since there is an off-row vertex, that vertex's triple intersects both in at least two groups, so the two triples must be of the form $\{c,a,b\}$ and $\{c,d,e\}$ with all five groups distinct. Every off-row triple is $\{c,x,y\}$ for $x\in\{a,b\}$ and $y\in\{d,e\}$. If every triple contains $c$, retain $c$ to length eight, the row $i$ to length four, $a,b$ to length two, and $d,e$ to length one. Off-row triples match via $c$ and another group; same-row triples match via $c$ and the row. This is an allowed $P$ list.
+If a triple in row $i$ omits $c$, then every off-row triple contains $i|_8$: otherwise adjacency with the original two triples forces the off-row index to have prefix $c$, contradicting adjacency with the triple omitting $c$. Retain row $i$ to length nine, $c,a,b$ to length two, and $d,e$ to length one. Every same-row vertex matches the row; every off-row triple matches the row prefix against its group $i|_8$ and has another group among the five. The score is again at least nine. In both subcases the non-$Y$ checks follow from the retained reference slots as above. This finishes the clique-intersection verification.
+
+\subsection{Order and degrees}
+All lists have a bounded number of slots, independent of $q$. A family of lists with $s$ free letters has at most $O(q^{s-r})$ members matching a fixed list with score at least $r$: fix one of the constantly many matching patterns, which specifies at least $r$ letters in distinct slots. Thus ordinary auxiliary neighbors of row-label type are bounded by
+\[
+ O(q^{31+|R|-(|R|-15)_+})=O(q^{46})
+\]
+per label type, and double-label neighbors by
+\[
+ O(q^{|R|+|T|-(|R|+|T|-46)_+})=O(q^{46}).
+\]
+In the special $Y$ rule, same-row and same-label neighbors number $O(q^{24})$ and $O(q^{31})$. Sharing two groups leaves at most $q^8$ choices for the third group, and at most $q^{31}$ choices for the row, also sufficient.
+
+Every label covers $O(q^{46})$ basic edges: a group of length $r$ has $q^{31-r}$ strings, and for type $S$ the first group has $q^{15}$ strings. For each fixed basic edge, the number of labels covering it is $O(q^9)$: for $Y$, two groups are fixed; for $U$ and $E$, at least one group is fixed; for $S$, its first group is fixed; and for $B_1,B_2$, the long and one short slot are fixed. Hence at most $O(q^{40})$ row-label vertices are adjacent to it by label coverage, and at most $O(q^{33})$ double-label vertices, since the total number of labels is $O(q^{24})$. Row incidence contributes $O(q^{24})$ further neighbors. The line graph itself has degree $O(q^{31})$. Each core vertex belongs to at most two row cliques, giving at most $2q^{46}$ neighbors among the added vertices. The maximum closed-neighborhood size is therefore $O(q^{46})$.
+
+The core contains $O(q^{62})$ vertices and the added vertices number $q^{77}$. For an arbitrary sufficiently large $n$, take $q=\lfloor n^{1/77}\rfloor$, construct the core and distribute the remaining vertices as equally as possible among the $q^{31}$ rows. Every row receives a positive number and at most $O(q^{46})$ vertices; the argument is unchanged. This proves the asserted upper bound.
+
+\section{Existence of an exponent}
+The strong product of two graphs with pairwise-intersecting maximal cliques also has this property: its maximal cliques are products of maximal cliques of the factors, as follows by projecting a clique onto each factor and using maximality. Closed-neighborhood sizes multiply. Consequently $f(ab)\le f(a)f(b)$. Set $\alpha=\inf_{m\ge2}\log f(m)/\log m$. For fixed $m$ and $m^k\le n<m^{k+1}$, take the $k$-fold strong product of an extremal graph of order $m$, and replace its vertices by nonempty cliques of sizes differing by at most one to obtain order $n$. Such a blow-up preserves the intersection property and increases closed-neighborhood sizes by at most $m$. Hence $f(n)\le m f(m)^k$, while the definition of $\alpha$ gives $f(n)\ge n^\alpha$. Taking the infimum over $m$ yields $f(n)=n^{\alpha+o(1)}$. The exact value of $\alpha$ remains open in this draft.
+
+\begin{thebibliography}{9}
+\bibitem{E77} P. Erd\H{o}s, Problems and results in combinatorial analysis, Proc. 8th Southeastern Conference on Combinatorics, Graph Theory and Computing (1977), 3--12. \url{https://www.renyi.hu/~p_erdos/1977-24.pdf}.
+\bibitem{EHP} P. Erd\H{o}s, A. M. Hobbs and C. Payan, Disjoint cliques and disjoint maximal independent sets of vertices in graphs, \emph{Discrete Mathematics} \textbf{42} (1982), 57--61. \url{https://www.renyi.hu/~p_erdos/1982-03.pdf}.
+\end{thebibliography}
+\end{document}
