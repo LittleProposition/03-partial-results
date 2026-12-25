@@ -69,6 +69,21 @@ The manuscript gives the bounds $n^{4/7}\le f(n)\le O(n^{46/77})$ and the existe
 Erdős–Hobbs problem (Erdos-Hobbs problem); Erdős–Hobbs–Payan (Erdos Hobbs Payan); Paul Erdős; Arthur M. Hobbs; C. Payan; Problems and results in combinatorial analysis (1977); Problem II.5; Disjoint cliques and disjoint maximal independent sets of vertices in graphs (Discrete Mathematics 42, 1982, pp. 57–61); two disjoint maximal independent sets; disjoint maximal stable sets; disjoint maximal cliques; pairwise intersecting maximal cliques; clique-complete graphs; inclusion-maximal cliques; maximal versus maximum independent sets; minimum-degree threshold; maximum-degree threshold in the complement; delta(G) > n - f(n); f(n); Delta(H)+1; B(G)=1; idomatic number; independent domination; independent dominating sets; independent domatic number; clique intersection property; n^(4/7); O(n^(46/77)); n^(3/5); n^(1/2); n^(2/3); 4/7; 46/77; 0.597403; f(n)=n^(alpha+o(1)); sharp asymptotic exponent; probability distributions on maximal cliques; triangle of clique intersections; matrix trace inequality; Cauchy–Schwarz; line graph of a complete graph; auxiliary witnesses; prefix matching; row cliques; strong graph product; clique blow-ups; extremal graph theory; graph theory open problems.
 
 
+## [The optimal leading coefficient for cycle lengths in degree 3-critical graphs](./degree-three-critical-cycle-lengths/)
+
+Narins–Pokrovskiy–Szabó Conjecture 6.2 (also Conjecture A of Di Braccio et al., Combinatorica 2026) asks whether every $n$-vertex degree 3-critical graph has at least $3\log_2n-O(1)$ distinct cycle lengths. A graph is degree 3-critical if $e(G)=2n-2$ and every nonempty proper induced subgraph has minimum degree at most two. The manuscript establishes $|L(G)|\ge3\log_2n-O(\log\log n)$, matching the conjectured leading coefficient. The constant-error refinement remains open.
+
+Preliminary manuscript; internally reviewed, not externally peer reviewed.
+
+[PDF](./degree-three-critical-cycle-lengths/main.pdf) · [TeX](./degree-three-critical-cycle-lengths/main.tex) · [Notes](./degree-three-critical-cycle-lengths/README.md)
+
+**Problem and background**  
+[Narins–Pokrovskiy–Szabó, original Conjecture 6.2](https://arxiv.org/abs/1408.5289) · [Di Braccio et al., Leaf-to-leaf paths and cycles in degree-critical graphs, Theorem 1 and Conjecture A (Combinatorica 2026)](https://arxiv.org/abs/2504.11656)
+
+**Keywords and related searches**  
+Narins–Pokrovskiy–Szabó (Narins Pokrovskiy Szabo); Conjecture 6.2; Conjecture A; Di Braccio–Katsamaktsis–Ma–Malekshahian–Zhao; Leaf-to-leaf paths and cycles in degree-critical graphs; 3-critical graph; degree 3-critical graph; 2-degenerate proper induced subgraphs; n vertices 2n−2 edges; minimum number of distinct cycle lengths; cycle spectrum; 3 log₂ n; O(log log n); Bollobás–Brightwell; forward orientation; vine; antichain; leaf-to-leaf distances; 3-critical 图圈长谱.
+
+
 ---
 
 [Manuscripts in preparation](https://github.com/LittleProposition/01-manuscripts-in-preparation) · [Complete results](https://github.com/LittleProposition/02-complete-results) · **Partial results**
