@@ -1,8 +1,8 @@
-# A Superlogarithmic Lower Bound for the Erdős–Gyárfás Function
+# A power improvement on the logarithmic lower bound for the Erdős–Gyárfás function
 
 [Read the article summary](https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/)
 
-**Manuscript:** *A superlogarithmic lower bound for the Erdős–Gyárfás function.*
+**Manuscript:** *A power improvement on the logarithmic lower bound for the Erdős–Gyárfás function.*
 
 [Read the PDF](https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/main.pdf) · [LaTeX manuscript](./main.tex)
 
@@ -21,15 +21,13 @@ of $K_n$ in which every copy of $K_p$ receives at least $q$ colours.
 
 ## Main result
 
-The main result of the manuscript is a superlogarithmic lower bound: there exists
-an absolute constant $c>0$ such that, for all sufficiently large $n$,
+The revised draft proposes that there is an absolute constant $c>0$ such that, for all sufficiently large $n$,
 
 $$
-f(n,4,3) > \log n\,(\log\log n)^c.
+f(n,4,3)>(\log n)^{1+c}.
 $$
 
-The proof gives $c=1/1000$. This would answer the question of Erdős and
-Gyárfás (1997) as to whether $f(n,4,3)=\omega(\log n)$.
+This would imply $f(n,4,3)=\omega(\log n)$ and strengthen the [previous draft](https://github.com/LittleProposition/03-partial-results/tree/069e3f7e52df6122474eaa6a74ea9437e7de95b8/erdos-gyarfas-function). The new argument gives a very small positive exponent increment. The proof awaits independent verification.
 
 ## Relation to previous work
 
@@ -44,7 +42,7 @@ survey of Conlon, Fox and Sudakov.
 
 ## What remains open
 
-The lower bound addresses superlogarithmic growth. Determining the order of f(n,4,3) up to constant factors remains a separate goal of this project.
+The draft leaves open whether a lower bound of order (log n)² holds and what the asymptotic order of f(n,4,3) is.
 
 ## Outline of the argument
 
@@ -56,10 +54,8 @@ The lower bound addresses superlogarithmic growth. Determining the order of f(n,
    split by that colour; no colour can recur along a root-to-leaf path.
 3. **Common marked colours.** Show that three appropriate randomly chosen
    paths in distinct trees must share many marked colours in expectation.
-4. **Four-cycle densities.** Use the $(4,3)$-colouring condition to show
-   that a common mark forces an increase in an appropriate four-cycle
-   density under refinement. A multiscale counting argument bounds the
-   number of common marks, yielding a contradiction.
+4. **Four-cycle densities.** A weighted four-cycle estimate bounds the probability of repeated common marks in an ordered sequence of rectangles of depths.
+5. **Ordered scales.** A large set of common marks yields increasing chains of scales. Piecewise linear approximation gives a small family of rectangle sequences covering such chains, allowing a union bound.
 
 ## Keywords and related searches
 

@@ -38,9 +38,11 @@ Carsten Thomassen's conjecture (Thomassen conjecture); *Girth in graphs* (JCTB 1
 
 ## [The Erdős–Gyárfás function f(n,4,3)](https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/)
 
-The draft gives a superlogarithmic lower bound for f(n,4,3), addressing the 1997 question of Erdős and Gyárfás and Problem 3.25 of Conlon, Fox and Sudakov.
+The revised manuscript proposes that for some absolute constant $c>0$ and all sufficiently large $n$,
 
-The claimed bound is $f(n,4,3)>\log n\,(\log\log n)^{1/1000}$ for sufficiently large $n$. The tight order remains open in this project.
+$$
+f(n,4,3)>(\log n)^{1+c}.
+$$
 
 Here $f(n,p,q)$ is the minimum number of colours in an edge-colouring of $K_n$ in which every $K_p$ spans at least $q$ colours. The draft would answer the specific question whether $f(n,4,3)=\omega(\log n)$, rather than determine its precise order of magnitude. The question also appears as Problem 3.25 in the Conlon–Fox–Sudakov survey.
 
@@ -50,7 +52,7 @@ Here $f(n,p,q)$ is the minimum number of colours in an edge-colouring of $K_n$ i
 [Erdős and Gyárfás, A variant of the classical Ramsey problem, p. 460 (1997)](https://doi.org/10.1007/BF01195000)
 
 **Keywords and related searches**  
-Erdős–Gyárfás function (Erdos-Gyarfas function); Erdős–Gyárfás problem; *A variant of the classical Ramsey problem* (Combinatorica 1997, p. 460); Conlon–Fox–Sudakov, *Recent developments in graph Ramsey theory* (2015), Problem 3.25; generalized Ramsey numbers; generalised Ramsey numbers; generalized Ramsey colourings; generalized Ramsey colorings; f(n,p,q); f(n,4,3); (4,3)-colouring; (4,3)-coloring; minimum number of colours; edge-colouring of complete graphs; every K4 receives at least three colours; every K_4 spans at least three colors; two-coloured K4 forbidden; almost monochromatic K4; superlogarithmic lower bound; omega(log n); log n (log log n)^(1/1000); Omega(log n); Mubayi upper bound; Kostochka–Mubayi; Fox–Sudakov; rainbow cliques; rainbow-clique-free colourings; partition trees; common marked colours; four-cycle densities; multiscale counting; extremal graph theory; Ramsey theory; probabilistic combinatorics. The draft addresses superlogarithmic growth, not the full asymptotic order.
+Erdős–Gyárfás function (Erdos-Gyarfas function); Erdős–Gyárfás problem; *A variant of the classical Ramsey problem* (Combinatorica 1997, p. 460); Conlon–Fox–Sudakov, *Recent developments in graph Ramsey theory* (2015), Problem 3.25; generalized Ramsey numbers; generalised Ramsey numbers; generalized Ramsey colourings; generalized Ramsey colorings; f(n,p,q); f(n,4,3); (4,3)-colouring; (4,3)-coloring; minimum number of colours; edge-colouring of complete graphs; every K4 receives at least three colours; every K_4 spans at least three colors; two-coloured K4 forbidden; almost monochromatic K4; superlogarithmic lower bound; omega(log n); (log n)^(1+c); Omega(log n); Mubayi upper bound; Kostochka–Mubayi; Fox–Sudakov; rainbow cliques; rainbow-clique-free colourings; partition trees; common marked colours; four-cycle densities; multiscale counting; extremal graph theory; Ramsey theory; probabilistic combinatorics. The asymptotic order remains open in this draft.
 
 ## [Bounds for the Erdős–Hobbs problem on disjoint maximal independent sets](./erdos-hobbs-disjoint-maximal-independent-sets/)
 

@@ -54,16 +54,17 @@
 \Crefname{proposition}{Proposition}{Propositions}
 \crefname{corollary}{Corollary}{Corollaries}
 
-\hypersetup{
-  pdftitle={A superlogarithmic lower bound for the Erdos-Gyarfas function},
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+  pdftitle={A power improvement on the logarithmic lower bound for the Erdos-Gyarfas function},
   pdfauthor={},
   pdfsubject={Ramsey theory},
   pdfkeywords={generalised Ramsey numbers, Erdos-Gyarfas function}
 }
 
-\title{A superlogarithmic lower bound for the Erd\H{o}s--Gy\'arf\'as function}
+\title{A power improvement on the logarithmic lower bound for the Erd\H{o}s--Gy\'arf\'as function}
 
-\date{}
+\author{}
+\date{\small Research draft for independent verification}
 
 \begin{document}
 \maketitle
@@ -72,8 +73,8 @@
 In 1997, Erd\H{o}s and Gy\'arf\'as asked whether the minimum number
 of colours needed to colour the edges of $K_n$ so that every copy of
 $K_4$ receives at least three colours grows faster than $\log n$.
-In this paper, we answer this question in the affirmative by showing
-that at least $\log n\,(\log\log n)^c$ colours are needed for some
+We give a candidate proof
+that at least $(\log n)^{1+c}$ colours are needed for some
 absolute constant $c>0$ and all sufficiently large $n$.
 \end{abstract}
 
@@ -99,13 +100,13 @@ $\Omega(\log n)$ by Fox and Sudakov~\cite{FS08}.
 The question of Erd\H{o}s and Gy\'arf\'as is also listed as Problem~3.25
 in the survey of Conlon, Fox and Sudakov~\cite{CFS15}.
 
-We answer this question in the affirmative.
+We propose the following stronger lower bound.
 
 \begin{theorem}\label{thm:four}
 There exists an absolute constant $c>0$ such that, for all sufficiently
 large $n$,
 \[
-    f(n,4,3)>\log n\,(\log\log n)^c.
+    f(n,4,3)>(\log n)^{1+c}.
 \]
 \end{theorem}
 
@@ -121,26 +122,16 @@ We recursively split vertex sets in this way, obtaining trees whose
 nodes are vertex sets and whose splits are marked by colours.
 The same colour cannot mark two nodes on a root-to-leaf path.
 
-Our goal is then to compare three randomly chosen paths in different
-trees. On the one hand, since there are relatively few colours,
-we can find three trees whose random paths share many marked colours.
-On the other hand, two nodes with the same marked colour restrict
-the distribution of edges of any fixed colour between their children:
-a four-cycle of one colour between the two nodes, together with
-two edges of the common marked colour on its vertex set, would
-violate the $(4,3)$-colouring condition.
-We use this to show that, whenever a common mark occurs and the
-prescribed colour is sufficiently dense between the nodes, the
-expected four-cycle density increases under refinement.
-By considering the paths at different scales, we show that the
-number of common marks is much smaller than required. This gives
-the desired contradiction.
-
-Section~\ref{sec:trees} constructs the partition trees.
-In Section~\ref{sec:common}, we find three paths with many common
-marked colours in expectation.
-Section~\ref{sec:proofs} establishes the four-cycle density bound
-and completes the proof.
+The tree construction and the choice of three trees adapt the earlier
+draft~\cite{Draft}. The main new step is a bound on common marks at
+many different scales. Between two trees, a four-cycle of one colour
+cannot have both diagonals of the same marked colour. We use this
+obstruction to obtain a multiplicative four-cycle estimate that remains
+valid after restricting the edge set to pairs of paths with a specified
+property. A combinatorial argument produces many ordered scales of common
+marks. A covering argument for increasing chains, based on piecewise
+linear approximation, makes the number of possible choices of rectangles
+small enough to apply the multiplicative estimate.
 
 \section{Constructing partition trees}\label{sec:trees}
 
@@ -152,9 +143,10 @@ count and density of colour $c$ between disjoint nonempty sets $X,Y$.
 
 Fix a sufficiently large integer $k$ and let
 \[
-    t=\ceil{(\log k)^{1/500}},\qquad
+    t=\ceil{k^a},\qquad
     n=\ceil{\exp(k/\sqrt t)}.
 \]
+Here $0<a<10^{-7}$ is a sufficiently small absolute constant, chosen at the end.
 We will show that there is no $(4,3)$-colouring of $K_n$ with $k$ colours.
 All asymptotic notation in the proof is with respect to $k\to\infty$.
 
@@ -192,16 +184,30 @@ In particular, uniformly for $t<u\le k+2$,
     =O(k\log u/u+\log k)=o(k/\sqrt u).
 \end{equation}
 
+We record a useful observation. In a set of $M$ vertices with no rainbow
+$K_v$, where $M/v^5\to\infty$ and $v$ is large, at least half the vertices have
+degree at least $M/(2v^4)$ in some colour. Otherwise choose $v$ vertices
+uniformly without replacement from the low-degree half. For two distinct
+edges, exposing an endpoint belonging to only one edge last shows that
+their colours agree with probability at most $(1+o(1))/v^4$. There are
+fewer than $v^4/8$ pairs of edges, a contradiction. This applies with
+$(M,v)=(N,u)$ and later with $(M,v)=(|S|,t)$.
+
 We apply dependent random choice to find a large set in which
 every $d$ vertices have many common neighbours in a single colour.
-By Fox and Sudakov~\cite[Corollary~2.2]{FS08}, there is a colour $i$
+By the observation above, there is a colour $i$
 in which at least $N/(2k)$ vertices have degree at least $N/u^5$
 in $S$.
 Applying~\cite[Lemma~2.3]{FS08} with $h$ random vertices and
 common-neighbourhood threshold $N^{1-m/(8k)}$ gives a set $B\subseteq S$
 of size at least $Nu^{-5h}/(2k)-1$ such that every $d$ vertices of $B$
 have at least $N^{1-m/(8k)}$ common colour-$i$ neighbours in $S$.
-Indeed, $N^{d-mh/(8k)}\le1$ by the choice of $h$.
+For completeness, choose the $h$ vertices independently and uniformly
+in $S$. Their common colour-$i$ neighbourhood has expected size at least
+$Nu^{-5h}/(2k)$. The expected number of $d$-sets in it that fail the
+threshold is at most $N^{d-mh/(8k)}\le1$. Choose a sample maximising
+the difference of these two counts and delete one vertex from each
+failing set.
 By \eqref{eq:rainbow-loss} and $N\ge n^{1/2}$, we have
 $|B|\ge Nu^{-5h}/(4k)$.
 
@@ -254,7 +260,7 @@ constant in $[0,1]$. The change is therefore at most the cut error
 of the edge indicator. Summing over the replacements gives the claim.
 \end{proof}
 
-Put $\sigma=t^{-5}$.
+Put $\sigma=t^{-5}$ and $\xi=k^{-0.002}$.
 The next lemma gives a way of splitting a vertex set so that the
 colour used between the two parts cannot be used for another such
 split inside either part.
@@ -263,9 +269,9 @@ split inside either part.
 Let $S$ be a vertex set of size at least $n^{1/16}$ in a $(4,3)$-colouring
 with $k$ colours and no rainbow $K_t$.
 Then there exist a colour $c$ and disjoint sets $U^+,U^-\subseteq S$
-of equal size at least $|S|/k^2$ such that the colour-$c$ graph
+of equal size at least $|S|\exp(-k^{0.004})$ such that the colour-$c$ graph
 between them has density at least $\sigma$ and cut error at most
-$\sigma^{32}$. Moreover, the colour-$c$ graph inside each of
+$\xi$. Moreover, the colour-$c$ graph inside each of
 $U^+$ and $U^-$ is a matching (possibly with isolated vertices).
 \end{lemma}
 
@@ -275,7 +281,7 @@ every vertex $v$ and colour $c$. Indeed, a two-edge path of colour $c$
 inside $N_c(v)$ would, together with $v$, give five colour-$c$ edges
 on four vertices.
 
-By~\cite[Corollary~2.2]{FS08}, we can choose a set $A\subseteq S$
+By the observation in the proof of Lemma~\ref{lem:reduction}, we can choose a set $A\subseteq S$
 of size $\floor{|S|/(4k)}$ whose vertices all have at least
 $|S|/(2t^4)$ neighbours of a common colour $c$ in $S$.
 Let $B=S\setminus A$. Since $k\ge t^4$, each vertex of $A$
@@ -298,30 +304,30 @@ By restricting the larger set to a uniformly chosen subset of the
 smaller size, we can make their sizes equal without decreasing the
 density. This gives a pair of density at least $1/(4t^4)\ge\sigma$.
 
-It remains to reduce the cut error. If it is greater than $\sigma^{32}$,
+It remains to reduce the cut error. If it is greater than $\xi$,
 split both sets according to a witnessing rectangle.
 The four resulting rectangles have weighted density deviations
 from the original density summing to zero. One of them must have
-positive weighted deviation greater than $\sigma^{32}/3$.
+positive weighted deviation greater than $\xi/3$.
 Keeping this rectangle increases the density by at least
-$\sigma^{32}/3$ and keeps at least a $\sigma^{32}/3$ fraction
+$\xi/3$ and keeps at least a $\xi/3$ fraction
 of each side. Make the sides equal again without decreasing the density.
 
-After at most $3\sigma^{-32}$ such refinements, the cut error is at
-most $\sigma^{32}$. The matching property is preserved throughout,
+After at most $3\xi^{-1}$ such refinements, the cut error is at
+most $\xi$. The matching property is preserved throughout,
 and both final sets have size at least
 \[
     \frac{|S|}{32kt^4}
-    \exp\bigl(-O(\sigma^{-32}\log(1/\sigma))\bigr)
-    \ge\frac{|S|}{k^2},
+    \exp\bigl(-O(\xi^{-1}\log(1/\xi))\bigr)
+    \ge|S|\exp(-k^{0.004}),
 \]
 where the last inequality follows from
-$\sigma^{-32}\log(1/\sigma)=o(\log k)$.
+$\xi^{-1}\log(1/\xi)=o(k^{0.004})$.
 \end{proof}
 
 \subsection{Constructing the trees}\label{subsec:trees}
 
-Let $D$ be the largest power of two not exceeding $\log n/(8\log k)$.
+Let $D$ be the largest power of two not exceeding $k^{0.99}$.
 By a \emph{partition tree} on a vertex set $X$, we mean a rooted tree
 obtained by successive refinements of the partition $\{X\}$.
 The nodes at each depth form a partition of $X$, and the children
@@ -338,7 +344,7 @@ marked by colours, satisfying the following properties.
 \begin{enumerate}[(i)]
     \item Each marked node has two equal-sized children, between
     which the marked colour has density at least $\sigma$ and cut
-    error at most $\sigma^{32}$.
+    error at most $\xi$.
     \item No colour marks two nodes on any root-to-leaf path.
     \item If $x$ is chosen uniformly from $X$, the expected number
     of marked nodes on its path is at least $D/4$.
@@ -356,16 +362,16 @@ the two children $U^+,U^-$. These children become the active
 nodes for the next round. The leftover set, if nonempty, is
 carried unchanged through all subsequent levels and is never marked.
 
-Each active set has size at least a $k^{-3}$ fraction of its
+Each active set has size at least an $\exp(-2k^{0.004})$ fraction of its
 parent active set. Consequently, whenever we apply
 Lemma~\ref{lem:split}, the remaining set has size at least
-$n^{1/4}k^{-3D/2}\ge n^{1/16}$.
+$n^{1/4}\exp(-Dk^{0.004})\ge n^{1/16}$.
 This justifies all the applications of the lemma.
 
 By construction, every colour used to mark a node induces a matching
 inside each of its two children. Such a colour cannot be used for
 a later split inside either child: the new pair has size at least
-$n^{1/16}/k^2$ on each side and colour density at least $\sigma$,
+$n^{1/16}\exp(-k^{0.004})$ on each side and colour density at least $\sigma$,
 which is impossible for a matching. Thus (i) and (ii) hold.
 
 At each round, a fraction of at most $1/k$ of the active vertices
@@ -381,12 +387,11 @@ vertex set of size at least $n^{1/2}$ with no rainbow $K_t$.
 Our next goal is to find three disjoint subsets of this vertex set,
 each equipped with a partition tree, such that three independently
 chosen paths have many common marked colours.
-In addition, for each pair of trees we want a fixed colour which is
-dense between the nodes corresponding to these common marks.
+In addition, for each pair of trees we want a fixed colour on the edge joining the sampled vertices.
 To achieve this, we first find a larger collection of disjoint
 vertex sets before constructing the trees.
 
-Put $r=\ceil{(\log k)^2}$ and $\eta=(\log k)^{-6}$.
+Put $r=\ceil{k^{0.02}}$ and $\eta=k^{-0.08}$.
 We will use the following inequalities, which follow from our
 choices of $D$, $t$ and $n$:
 \begin{equation}\label{eq:parameters}
@@ -473,93 +478,44 @@ $\E[(d_{ij}')^2]-d_{ij}^2>3\sigma^2\ge\eta^2$, again contradicting
 \eqref{eq:energy}.
 \end{proof}
 
-Construct partition trees on the sets $X_i$ given by Lemma~\ref{lem:roots}.
-For $ij\in E(H)$, a node of the tree on $X_i$ and a node of the tree
-on $X_j$ form a \emph{good pair} if they have the same marked colour
-and the density of $\gamma_{ij}$ between them is at least $\sigma^4$.
+
+
+Equip each $X_i$ with a tree from Lemma~\ref{lem:tree}. For a triangle
+$I$ of $H$ choose one vertex independently and uniformly in each of
+its three sets. Let $A_I$ be the event that all three edges have their
+prescribed colours. Call three nodes \emph{eligible} if they have the
+same mark and, conditional on visiting them, $A_I$ has probability
+at least $\sigma^3/2$. On $A_I$, let $Z_I$ consist of the depth triples
+of all eligible triples on the sampled paths. Off $A_I$, put $Z_I=\varnothing$.
+No two distinct points in $Z_I$ agree in any coordinate.
 
 \begin{lemma}\label{lem:common}
-There exist three disjoint vertex sets $X_1,X_2,X_3$, each of size
-at least $n^{1/4}$ and equipped with a partition tree as in
-Lemma~\ref{lem:tree}, and three colours
-$\gamma_{12},\gamma_{13},\gamma_{23}$ with the following property.
-Independently choose one uniform vertex from each $X_i$.
-Let $Z$ be the set of triples $z=(z_1,z_2,z_3)\in\{0,\ldots,D-1\}^3$
-such that the nodes at depths $z_i,z_j$ on the chosen paths form
-a good pair for each $1\le i<j\le3$. Then
-\[
-    \E|Z|\ge\frac{k}{(\log k)^6}.
-\]
+For some triangle $I$ we have $\E|Z_I|\ge k^{0.93}$.
 \end{lemma}
-
 \begin{proof}
-Take $X_1,\ldots,X_r$ and $H$ as in Lemma~\ref{lem:roots}, and equip
-all sets with partition trees given by Lemma~\ref{lem:tree}.
-Independently sample a uniform vertex from each of these sets.
-For each triangle $I$ of $H$, let $Z_I$ be the set of triples
-defined as in the statement for the three corresponding paths.
-Since no mark repeats on a path, $|Z_I|$ is the number of common
-marked colours for which all three pairs of nodes are good.
+For a colour $c$ let $p$ be the probability that all three paths
+carry $c$. The nodes marked $c$ in each tree are disjoint, so the
+event in question is a product of three vertex subsets. By
+Lemma~\ref{lem:cut}, its intersection with $A_I$ has probability at
+least $\sigma^3p-3\eta$. Ineligible triples carrying $c$ contribute
+at most $\sigma^3p/2$ to this probability.
 
-Fix a triangle $I$ and a colour $c$, and let $p$ be the probability
-that all three paths have mark $c$.
-The nodes marked $c$ within any one tree are pairwise disjoint,
-so their union is exactly the set of vertices whose paths have
-this mark. By Lemma~\ref{lem:cut}, the probability that all three
-sampled vertices belong to these unions and the three edges between
-them receive the prescribed colours is at least $\sigma^3p-3\eta$.
-
-If a pair of nodes marked $c$ has density less than $\sigma^4$
-in the prescribed colour, the probability of its sampled edge
-having that colour is less than $\sigma^4$. Summing over such
-pairs, and using the independence of the third sampled vertex,
-the contribution to the above probability from triples failing
-this density condition on a fixed pair is at most $\sigma^4p$.
-Subtracting the three possible contributions, we see that the
-probability that $c$ contributes to $Z_I$ is at least
-$(\sigma^3-3\sigma^4)p-3\eta\ge\sigma^3p/2-3\eta$.
-
-To sum this bound over all triangles and colours, let $r_c$ be the
-number of sampled paths carrying mark $c$.
-Since $H$ has no independent set of size $t$, the Ramsey bound
-$R(3,t)\le\binom{t+1}{2}\le t^2$ implies that every set of $t^2$
-vertices of $H$ contains a triangle.
-Thus, by repeatedly removing triangles, we can find at least
-$(r_c-t^2)/3$ vertex-disjoint triangles among the roots whose
-sampled paths carry mark $c$.
-Also, Lemma~\ref{lem:tree} gives $\E\sum_{c\in[k]}r_c\ge rD/4$.
-Summing the probability bound above over all colours and triangles
-of $H$ and using \eqref{eq:parameters}, we obtain
+Sample one vertex in every root independently. If $r_c$ paths carry
+$c$, the induced graph of the corresponding roots has at least
+$(r_c-t^2)/3$ triangles, by repeatedly applying
+$R(3,t)\le\binom{t+1}{2}\le t^2$ and removing the triangle found.
+Since $\E\sum_c r_c\ge rD/4$, summing over colours and triangles gives
 \[
-    \sum_{I\text{ triangle of }H}(\E|Z_I|+3k\eta)
-    \ge\frac{\sigma^3}{6}\left(\frac{rD}{4}-kt^2\right)
-    \ge\frac{\sigma^3rD}{48}.
+ \sum_I(\E|Z_I|+3k\eta)\ge
+ \frac{\sigma^3}{6}(rD/4-kt^2)\ge\frac{\sigma^3 rD}{48}.
 \]
-As $H$ has at most $r^3/6$ triangles, for some triangle $I$,
-$\E|Z_I|\ge\sigma^3D/(8r^2)-3k\eta$.
-Using $D=\Theta(k/(\sqrt t\log k))$, we have
-\[
-    \frac{\sigma^3D}{k\eta r^2}
-    =\Theta\left(\frac{\log k}{t^{31/2}}\right)\to\infty.
-\]
-In particular, $\E|Z_I|\ge k\eta$ for large $k$. Relabelling the three
-sets corresponding to $I$ gives the desired result.
+There are at most $r^3/6$ triangles, so the maximum expectation is at
+least $\sigma^3D/(8r^2)-3k\eta\ge k^{0.93}$ by the parameter choices.
 \end{proof}
 
-Note that no two distinct points of $Z$ agree in any coordinate,
-since a marked colour occurs at most once on each path.
-
-\section{Bounding common marks and completing the proof}\label{sec:proofs}
-
-We now show that the expected number of common marked colours
-obtained in Lemma~\ref{lem:common} is too large.
-The key is that good pairs of nodes force an increase in the
-four-cycle density of the prescribed colour under refinement.
-
-\subsection{Four-cycle densities}\label{subsec:densities}
-
+\section{A multiplicative four-cycle estimate}
 Let $X,Y$ be two disjoint vertex sets and fix a colour.
-Write $F:X\times Y\to\{0,1\}$ for the edge indicator of that colour.
+Let $F:X\times Y\to\{0,1\}$ indicate any subset of the edges of that colour.
 For nonempty $U,U'\subseteq X$ and $V,V'\subseteq Y$, define
 \[
     M_F(U,U';V,V')=
@@ -593,253 +549,353 @@ Also, two applications of Cauchy--Schwarz give
     W_F(U,V)\ge\left(\E_{U\times V}F\right)^4.
 \end{equation}
 
-Suppose now that $X,Y$ are equipped with partition trees as in
-Lemma~\ref{lem:tree}.
-Choose a uniform vertex from each of $X$ and $Y$ independently,
-and let $U_i$ and $V_j$ be the nodes at depths $i,j$ of their paths,
-respectively. For convenience, continue the trees unchanged beyond
-their final level, with no further marks.
-Set $W_{ij}=W_F(U_i,V_j)$ and $w(i,j)=\E W_{ij}$.
-Then $0\le w(i,j)\le1$, and $w$ is nondecreasing in both coordinates.
-Let $E(i,j)$ be the event that $U_i,V_j$ form a good pair with
-respect to the colour indicated by $F$.
 
-The next lemma controls the probability of a good pair occurring
-anywhere in a square of depths by the expected density increase
-between its opposite corners.
 
-\begin{lemma}\label{prop:rectangle}
-There exists an absolute constant $C>0$ such that, for all nonnegative
-integers $a,b$ and positive integers $h$,
+In fact Cauchy--Schwarz instead of the arithmetic mean in both steps
+of \eqref{eq:mixed-cycle} gives
+\begin{equation}\label{eq:holder}
+ M_F(U,U';V,V')\le
+ [W_F(U,V)W_F(U',V)W_F(U,V')W_F(U',V')]^{1/4}.
+\end{equation}
+In particular $\sqrt{W_F}$ also increases in expectation under either
+refinement, by taking $V=V'$ and then averaging over $U,U'$,
+or interchanging the roles of the two sides.
+
+Take two trees as above, possibly starting at arbitrary nodes, and
+continue them unchanged without marks after their last level.
+Write $U_i,V_j$ for the cells containing independent uniform vertices
+at depths $i,j$, and $W_{ij}=W_F(U_i,V_j)$.
+A \emph{hit} occurs at $(i,j)$ if the two nodes are marked with
+the same colour. The definition is independent of $F$.
+
+At a hit, sample one vertex from each of the four children, two
+on each side. Let $T$ be the probability that all four cross edges
+belong to $F$. Both internal edges cannot also have the marked colour.
+By Lemma~\ref{lem:cut} applied to these two internal edges,
 \[
-    \PP\left(\bigcup_{\substack{a\le i<a+h\\b\le j<b+h}}E(i,j)\right)
-    \le C\sigma^{-32}\bigl(w(a+h,b+h)-w(a,b)\bigr).
+ \sigma^2 T\le 2\xi,\qquad T\le\tau:=k^{-0.001}.
 \]
+Let $\overline W$ be the mean of the four child-pair densities $W_F$.
+In the definition of $W_{ij}$ the two samples on each side can lie
+in the same child or in opposite children. The four cases are equally
+likely. When both pairs are opposite the contribution conditional on
+this case is $T$. In each other case the conditional density is at most
+$\overline W$ by \eqref{eq:mixed-cycle}. Thus at a hit
+\begin{equation}\label{eq:jump}
+ W_{ij}\le \tfrac34\overline W+\tfrac14\tau .
+\end{equation}
+
+\begin{lemma}\label{lem:weight}
+Let $E$ be the event of at least one hit in $[0,h)\times[0,l)$
+for positive integers $h,l$. For absolute constants $0<\lambda<1$
+and $C>0$,
+\[
+ W_{00}\le \E[(1-\lambda\mathbf1_E)W_{hl}]+C\tau .
+\]
+This holds conditionally from any two starting nodes.
 \end{lemma}
 
 \begin{proof}
-By conditioning on the nodes at depths $a,b$, we may assume that
-$a=b=0$: we regard these nodes as the two new roots and then average
-over their choices. Write $\Delta=\E W_{hh}-W_{00}$.
-Let $P_i$ denote conditional averaging over the current cell $U_i$
-in the first variable, and $Q_j$ conditional averaging over $V_j$
-in the second variable.
-
-To control all pairs of depths using the same random variable, define
+If $W_{00}\le 2\tau$ we can take $C=2$. Otherwise put
 \[
-    g=W_{hh}+W_{h0}+W_{0h}+W_{00}-4M_F(U_h,X;V_h,Y).
+ A_{ij}=(W_{ij}/W_{00})^{1/2},\quad
+ M_{ij}=M_F(U_i,X;V_j,Y)/W_{00},\quad
+ \Delta=\E A_{hl}^2-1 .
 \]
-By \eqref{eq:mixed-cycle}, $0\le g\le4$.
-Moreover, the last mixed density has expectation $W_{00}$,
-since the average of the uniform measures on the random cells
-$U_h,V_h$ is the uniform measure on $X,Y$, respectively.
-Using monotonicity, we obtain $\E g\le3\Delta$.
+It suffices to show $\E[\mathbf1_E A_{hl}^2]\le C_0\Delta$ for
+an absolute $C_0$. This is immediate when $\Delta\ge1$, so suppose
+$0\le\Delta<1$. Write $B=A_{hl}$, $S=A_{h0}$ and $T'=A_{0l}$.
+For each $R$ among $B,S,T'$ we have
+$\E R\ge1$, $\E R^2\le1+\Delta$, and hence
+$\E(R-1)^2\le\Delta$. The variables $S,T'$ are independent.
 
-For any $i,j\le h$, the conditional expectation of this mixed
-density is $P_iQ_jM_F(U_h,X;V_h,Y)=M_F(U_i,X;V_j,Y)$.
-By monotonicity under further refinement and \eqref{eq:mixed-cycle},
-\begin{equation}\label{eq:terminal-envelope}
-\begin{aligned}
-    P_iQ_jg
-    &\ge P_iQ_jW_{hh}+W_{i0}+W_{0j}+W_{00}
-          -4M_F(U_i,X;V_j,Y)\\
-    &\ge P_iQ_jW_{hh}-W_{ij}.
-\end{aligned}
+Let $P_i,Q_j$ denote conditional averaging on cells at depths $i,j$
+in the first and second variables respectively. Put
+\[
+ g=B+ST'-2M_{hl}.
+\]
+By \eqref{eq:holder}, $2M_{ij}\le 2\sqrt{A_{ij}A_{i0}A_{0j}}
+\le A_{ij}+A_{i0}A_{0j}$, so $g\ge0$.
+Since $P_iQ_jM_{hl}=M_{ij}$ and $P_iQ_j(ST')=(P_iS)(Q_jT')$,
+monotonicity under refinement gives
+\begin{equation}\label{eq:envelope}
+ P_iQ_jg\ge P_iQ_jB-A_{ij}\qquad(i\le h,\ j\le l).
 \end{equation}
+Moreover $\E M_{hl}=1$, so $\E g\le\sqrt{1+\Delta}+1+\Delta-2
+\le 2\Delta$. Independence gives $\E(ST'-1)^2\le6\Delta$ by writing
+$ST'-1=(S-1)T'+(T'-1)$. Since
+$g\le2+|B-1|+|ST'-1|$, multiplication by $g$ and Cauchy--Schwarz give
+$\E g^2=O(\Delta)$.
 
-\claim{1}{For $i,j<h$, on the event $E(i,j)$ we have
-$P_iQ_jg\ge\sigma^{16}/8$.}
+Let $H=g+|B-1|$. At a hit we must have $P_iQ_jH>1/100$.
+Otherwise \eqref{eq:envelope} implies $A_{ij}\ge0.99$.
+Each of the four child pairs has conditional probability $1/4$,
+so $P_{i+1}Q_{j+1}|B-1|\le0.04$ on each, giving
+$A_{i+1,j+1}\le1.04$ there. Now \eqref{eq:jump} gives the impossible
+inequality $0.99^2\le(3/4)1.04^2+1/8$.
 
-Let $U^+,U^-$ and $V^+,V^-$ be the children of $U_i$ and $V_j$,
-respectively. These two nodes have the same marked colour.
-Let $T$ be the probability that four independently chosen uniform
-vertices, one from each of these four sets, have all four edges
-between the two sides of the colour indicated by $F$.
-If both edges within the sides also had the common marked colour,
-the four vertices would span at most two colours.
-By Lemma~\ref{lem:cut}, replacing the two edge indicators for
-these internal edges by their densities gives $\sigma^2 T\le2\sigma^{32}$.
-Hence $T\le2\sigma^{30}\le\sigma^{16}/2$.
-On the other hand, by the density condition of a good pair and
-\eqref{eq:cycle-density}, $W_{ij}\ge\sigma^{16}$.
-
-Let
-$\overline W=\frac14\sum_{a,b\in\{+,-\}}W_F(U^a,V^b)$
-be the expected four-cycle density after both marked splits.
-For the four vertices sampled in the definition of $W_{ij}$,
-consider whether the two vertices sampled from each side lie in
-the same child or in opposite children. There are four equally
-likely possibilities. If both pairs lie in opposite children,
-the conditional four-cycle density is $T$.
-In each of the other three cases the conditional density is at
-most $\overline W$ by \eqref{eq:mixed-cycle}.
-Thus $W_{ij}\le T/4+3\overline W/4$.
-The monotonicity of the expected density and \eqref{eq:terminal-envelope}
-now give
+Finally Doob's $L^2$ inequality~\cite{D19}, applied twice, gives
 \[
-    P_iQ_jg\ge\overline W-W_{ij}
-    \ge(W_{ij}-T)/3\ge\sigma^{16}/8.
+ \E\big(\max_{i,j}P_iQ_jH\big)^2
+ \le \E\big(\max_i P_i(\max_j Q_jH)\big)^2
+ \le16\E H^2=O(\Delta)
 \]
-This proves the claim.
-
-It remains to bound the probability that the lower bound in Claim~1
-holds at any pair of depths in the square.
-We apply Doob's $L^2$ maximal inequality~\cite[Theorem~4.4.4]{D19}
-to the two filtrations given by the levels of the partition trees.
-Since $g\ge0$ and $P_i,Q_j$ act on different variables,
-\[
-\begin{aligned}
-    \E\left[\left(\max_{0\le i,j\le h}P_iQ_jg\right)^2\right]
-    &\le\E\left[\left(\max_{0\le i\le h}P_i
-                \left(\max_{0\le j\le h}Q_jg\right)\right)^2\right]\\
-    &\le16\E g^2\le64\E g\le192\Delta.
-\end{aligned}
-\]
-By Claim~1 and Markov's inequality, the probability of some event
-$E(i,j)$ with $i,j<h$ is at most $C\sigma^{-32}\Delta$ for an
-absolute constant $C$. This proves the lemma.
+over the indicated ranges. Here $P_i,Q_j$ commute because the
+two vertices are independent. Hence $\PP(E)=O(\Delta)$, and
+$\E[\mathbf1_E B^2]\le2\PP(E)+2\E(B-1)^2=O(\Delta)$ as required.
 \end{proof}
 
-We may apply the lemma inside any two fixed nodes, with depths
-measured from these nodes.
+\begin{corollary}\label{cor:boxes}
+For a fixed ordered list of $m$ integer rectangles
+$[u,v)\times[w,z)$ in the depth plane, with each end at most the
+next start in both coordinates, the probability that the sampled
+edge has a prescribed colour and at least $s$ rectangles contain
+hits is at most
+\[
+ \big((1-\lambda)^s+Cm\tau\big)^{1/4}.
+\]
+\end{corollary}
+\begin{proof}
+Let $F$ consist precisely of the edges satisfying this joint event.
+Apply Lemma~\ref{lem:weight} on successive rectangles, using ordinary
+monotonicity in the gaps. Each previous factor is measurable at the
+next starting nodes, and the product of previous factors is in $[0,1]$.
+By iterated expectation, the initial $W_F$ is at most $Cm\tau$
+plus the expectation of the final $W_F$ times the product of all
+factors. At the last corner all hit events are determined, so on
+cells with fewer than $s$ occupied rectangles $F$ is empty.
+Elsewhere the product is at most $(1-\lambda)^s$. Now use
+\eqref{eq:cycle-density}.
+\end{proof}
 
-\subsection{Counting common marks}\label{subsec:counting}
+
+
+\section{Ordered scales of common marks}
+
+For a positive integer $m$ write $\ell(m)=\lfloor\log_2 m\rfloor$.
+In the following lemma and throughout this section a chain is strictly
+increasing in both coordinates.
+
+\begin{lemma}\label{lem:anchor}
+Let $D=2^L$ be sufficiently large. Suppose $Z\subseteq\{0,\ldots,D-1\}^3$
+has size at least $D^{0.8}$ and no two distinct points agree in any coordinate.
+For at least a constant fraction $\beta>0$ of the points $z\in Z$,
+there is a pair $i<j$ for which
+\[
+ \{(\ell(z'_i-z_i),\ell(z'_j-z_j)):
+ z'\in Z,\ z'_i>z_i,\ z'_j>z_j\}
+\]
+contains a chain of length at least $\delta L$, for some absolute $\delta>0$.
+\end{lemma}
+
+\begin{proof}
+Fix $\rho=2^{-200}$ and $B=8/\rho$. We construct a tree of subsets of
+$Z$, starting from $Z$ and ending in singletons. For a current nonsingleton
+set $S$ write $w_i$ for the difference between its largest and smallest
+$i$th coordinates, which is positive for each $i$.
+
+If an interval of length $\rho w_i$ in some coordinate contains at least
+$|S|/10$ points, split off those points and keep the remainder as the
+other child. Call this a narrow step. Otherwise partition each coordinate
+range into $B$ equal intervals, assigning boundary points uniquely,
+and take the nonempty intersections with the resulting boxes as children.
+Call this a grid step. Each grid step decreases every width by at least
+a factor $B$. Both types of step strictly decrease the size.
+
+Follow the path of a uniform point $z$. Let $N,G$ count the narrow
+and grid steps on this path. At a narrow step the probability of
+following the narrow child is at least $1/10$. Along any path this can
+happen at most $3(1+L/200)$ times, since each such choice shrinks
+one width by a factor at least $2^{200}$ until it reaches zero.
+Thus $\E N\le30(1+L/200)$. The logarithms to base two of the successive
+parent-to-child size ratios sum to $\log_2|Z|$. Their conditional means
+are at most $1$ for a narrow step and $3\log_2 B$ for a grid step,
+by the entropy bound for a distribution on the children. Hence
+\[
+ 0.8L\le \E N+3(\log_2 B)\E G,\qquad
+ \E G\ge L/(6\log_2 B)
+\]
+for large $L$.
+
+At a grid step take an independent uniform $z'\in S$. With probability
+at least $1-6/10$, all three absolute differences exceed $\rho w_i$
+in their respective coordinates, by covering each interval of radius
+$\rho w_i$ by two intervals of length $\rho w_i$. By symmetry, with
+probability at least $1/5$ this happens and $z'$ is larger in at least
+two coordinates. So the expected number of grid steps at which $z$
+has such a witness is at least $\E G/5$. Since $G\le 1+L/\log_2 B$,
+a positive fraction of points have at least $L/(60\log_2 B)$
+such steps. Keep one pair of increasing coordinates occurring at least
+a third of the time. At each later grid step the new gaps are at most
+$w_i/B<\rho w_i/2$ compared with the earlier widths. Reading the
+steps backwards gives the desired chain, for instance with
+$\delta=1/(180\log_2 B)$.
+\end{proof}
+
+The next lemma permits a union bound over ordered rectangles. Rounding
+a chain at every step would give too many possibilities. Instead we
+round the ends of longer blocks at a scale where most of the chain
+stays close to the chords.
+
+\begin{lemma}\label{lem:schedule}
+Fix $0<\delta\le1$ and $\varepsilon>0$. There are a constant
+$c>0$ and an integer $J$ such that, for every sufficiently large
+integer $L$, there are $J$ families of schedules with the following
+properties. A schedule consists of integer boxes in $[0,L)^2$,
+each a product of two half-open intervals, with the end of each
+interval at most the start of the next in the same coordinate.
+For each family there is an integer $q\ge cL$ such that
+the family has size at most $\exp(\varepsilon q)$ and each of its
+schedules has at most $q$ boxes. Every chain of at least $\delta L$
+lattice points in $[0,L)^2$, strictly increasing in both coordinates, meets at
+least $\delta q/6$ boxes of some schedule, with $q$ taken from its
+family.
+\end{lemma}
+
+\begin{proof}
+Put $P=\lceil 400/\delta\rceil$. Choose an integer $R$ so large that
+$R\ge 100/\delta$ and $4P\log(R+1)/R<\varepsilon$,
+and take $J=\lceil 100R^2/\delta\rceil$.
+The scales are $b=1,R,\ldots,R^{J-1}$. At scale $b$ put
+$q=\lceil 2L/(Pb)\rceil$.
+
+Parametrise the chain by the sum $s$ of its coordinates. Interpolate
+linearly and extend constantly at both ends to obtain two
+nondecreasing $1$-Lipschitz functions $x,y$ on $[0,2L]$.
+At scale $b$, use the complete consecutive blocks of length $Rb$
+starting at zero. Call a block bad if either coordinate differs
+somewhere by more than $2b$ from its chord on the block.
+At some scale the bad blocks have total length at most $\delta L/8$.
+Indeed, for either function $f$ let $D_b f$ be the average of
+$f'$ on each interval of the mesh $b$, including a possible final
+shorter interval. Orthogonality of successive differences gives
+\[
+ \sum_b\sum_{f\in\{x,y\}}
+ \int_0^{2L}|D_b f-D_{Rb}f|^2\,ds\le 4L .
+\]
+If a block is bad, the deviation from the chord for one coordinate
+exceeds $b$ at a mesh point of step $b$, since the deviation is
+$1$-Lipschitz. Integrating $D_b f-D_{Rb}f$ up to that point
+and applying Cauchy--Schwarz gives a contribution at least
+$b^2/(Rb)$, which is the block length divided by $R^2$.
+This proves the assertion by averaging.
+
+Round each coordinate down to a multiple of $b$ at the block
+endpoints and interpolate the rounded values linearly, writing
+$\widehat x,\widehat y$ for the resulting functions.
+Retain a block if both rounded slopes are at least $\delta/20$.
+On any discarded block one original coordinate increases by at
+most $\delta Rb/20+b$, so strict increase on lattice points
+bounds the number of chain points there by $\delta Rb/20+b+1$.
+At the scale just found, at least $\delta L/2$ points therefore
+lie in retained nonbad blocks. Here we count blocks as half-open
+and discard the final remainder, of length less than $Rb=o(L)$.
+
+List in order all intervals of length $b$ in the retained blocks,
+including those in bad blocks. For an interval starting at $s$ form
+the box with coordinate intervals
+\[
+ [\lfloor\widehat f(s)\rfloor-4b,\,
+   \lfloor\widehat f(s)\rfloor+5b)\cap[0,L),
+ \qquad f\in\{x,y\}.
+\]
+In a nonbad block this captures every chain point parametrised
+by that interval, by the chord error, the rounding error and
+the Lipschitz bound. Take a separate schedule for each residue
+class of the list index modulo $P$. In each coordinate, consecutive
+selected starts differ in rounded value by at least
+$Pb\delta/20\ge20b$, by monotonicity and the retained slopes.
+Thus the boxes are ordered as required and each schedule has at
+most $q$ boxes. Since an interval of length $b$ contains at most
+$b$ integer parameters, some schedule meets the chain in at least
+$\delta L/(2Pb)\ge\delta q/6$ distinct boxes.
+
+For the family at scale $b$, use all possible rounded endpoint
+records and all $P$ residues. There are at most $(L+1)^2$ initial
+records and at most $(R+1)^2$ choices for each successive pair
+of increments, by monotonicity and the Lipschitz bound.
+The family size is at most
+\[
+ P(L+1)^2 (R+1)^{4L/(Rb)}\le \exp(\varepsilon q)
+\]
+for sufficiently large $L$, by the choice of $R$.
+Taking $c=1/(PR^{J-1})$ suffices.
+\end{proof}
+
+
+
+\section{Combining the estimates}
+
+\begin{lemma}\label{lem:tail}
+For two trees starting at arbitrary fixed nodes, consider the random set
+\[
+ \mathcal H=\{(\ell(u),\ell(v)):1\le u,v<D,\quad
+                 \text{there is a hit at relative depths }(u,v)\}.
+\]
+For any prescribed colour, the probability that the sampled edge has
+this colour and $\mathcal H$ contains a chain of length at least
+$\delta L$, with $L=\log_2 D$ and $\delta$ from Lemma~\ref{lem:anchor},
+is at most $k^{-\gamma}$ for some absolute $\gamma>0$ independent of $a$.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:schedule} with
+$0<\varepsilon<\min\{\lambda\delta/48,10^{-5}\}$.
+Replace each interval $[u,v)$ in a schedule by $[2^u,2^v)$.
+These rectangles are still ordered, and a hit in a box of scales
+gives a hit in the corresponding rectangle of depths.
+For one family, Corollary~\ref{cor:boxes} and a union bound give
+\[
+ \exp(\varepsilon q)
+ \big((1-\lambda)^{\delta q/6}+Cq\tau\big)^{1/4}
+ \le \exp(-\lambda\delta q/48)
+       +\exp(\varepsilon q)(Cq\tau)^{1/4}.
+\]
+Here $cL\le q\le 2L$ by the construction, $L=\lfloor0.99\log_2 k\rfloor$
+and $\tau=k^{-0.001}$. In particular $L\ge\log k$ for sufficiently large $k$. The first
+term is at most $k^{-\lambda\delta c/48}$ and the second is at
+most $k^{-0.0002}$. There are only a constant number of families.
+We can thus take $\gamma=\min\{\lambda\delta c/96,0.0001\}$.
+\end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:four}]
-Suppose that a $(4,3)$-colouring of $K_n$ with $k$ colours exists.
-By Lemmas~\ref{lem:reduction} and~\ref{lem:common}, there are three
-partition trees and prescribed colours $\gamma_{ij}$ whose random
-set $Z$ of good depth triples satisfies
-\begin{equation}\label{eq:four-count}
-    \E|Z|\ge\frac{k}{(\log k)^6}.
-\end{equation}
-For $I=\{i,j\}\subseteq[3]$ with $i<j$, let $w_I(u,v)$ be the
-expected four-cycle density of $\gamma_{ij}$ between the nodes
-at depths $u,v$ of the corresponding two sampled paths.
-Similarly, write $E_I(u,v)$ for the event that they form a good pair.
-
-We compare points of $Z$ at a sequence of scales.
-Let $B$ be the least power of two at least $(\log k)^{12}$ and
-put $J=\floor{\log_B D}$. For $0\le j\le J$, set $m_j=D/B^j$.
-Since $D$ and $B$ are powers of two, these scales are all integers.
-Choose $j\in\{0,\ldots,J-1\}$ uniformly at random, independently
-of the paths, and write $m=m_j$ and $m'=m_{j+1}=m/B$.
-
-Let $T\subseteq Z$ be the set of points $z$ for which there is
-another point $z'\in Z$ satisfying
-$m'\le z_i'-z_i<m$ in at least two coordinates $i\in[3]$.
-We will show that both $T$ and its complement in $Z$ have expected
-size much smaller than $\E|Z|$, a contradiction.
-
-\claim{1}{$\E|T|=o(\E|Z|)$.}
-
-Fix three marked nodes with the same colour such that all three
-pairs have the required cross-colour density, and condition on the
-event that the three sampled paths visit these nodes.
-Under this conditioning, the vertices remain independent and
-uniform in the respective nodes.
-Let $z$ be the depth triple of these nodes.
-
-If $z\in T$, then for some coordinate pair $I$, another good pair
-occurs at depths in $[m',m)$ measured from the fixed nodes.
-By Lemma~\ref{prop:rectangle}, for fixed $I$ and $j$ this has probability
-at most
-$C\sigma^{-32}\bigl(w(m,m)-w(m',m')\bigr)$, where $w$ is the
-expected four-cycle density measured from the two fixed nodes.
-Averaging over the random choice of $j$, the density increments
-telescope, and their sum is at most one.
-Taking a union bound over the three coordinate pairs, the
-conditional probability of $z\in T$ is at most $3C\sigma^{-32}/J$.
-
-Sum this bound over all possible triples of fixed nodes, weighted
-by their visitation probabilities. These probabilities sum to
-$\E|Z|$. Consequently,
+Choose $0<a<\min\{10^{-7},\gamma/30\}$. Suppose the colouring exists
+and take a triangle $I$ from Lemma~\ref{lem:common}. Write $Z=Z_I$.
+Call a point of $Z$ an anchor if it has the chain property of
+Lemma~\ref{lem:anchor}, and let $R$ count the anchors. Then
 \[
-    \E|T|=O\left(\frac{\sigma^{-32}}{J}\right)\E|Z|
-    =o(\E|Z|),
+ \E R\ge\beta(\E|Z|-D^{0.8})\ge(\beta/2)\E|Z|,
 \]
-since $J=\Theta(\log k/\log\log k)$ and
-$\sigma^{-32}=t^{160}=O(\sqrt{\log k})$.
+since $\E|Z|\ge k^{0.93}$.
 
-\claim{2}{$\E|Z\setminus T|=o(\E|Z|)$.}
-
-Fix the scale $j$ and partition $\{0,\ldots,D-1\}$ into $D/m$
-intervals of length $m$.
-For $I=\{1,2\}$ or $\{1,3\}$, let $N_I$ count the two-dimensional
-cells in the resulting grid which contain a point in the projection
-of $Z$ onto coordinates in $I$.
-If such a cell is occupied, some good pair of nodes occurs at
-depths in that cell.
-Writing $u=D/m$, Lemma~\ref{prop:rectangle} gives
+Fix any eligible triple of nodes. Conditional on visiting these nodes
+the three sampled vertices are independent and uniform in them.
+The probability that the corresponding depth triple belongs to $Z$
+is at least $\sigma^3/2$. If it is an anchor, for some pair of trees
+the sampled edge has the prescribed colour and the required chain
+of hits occurs at positive relative depths. The witnesses in $Z$
+need only be considered in the two increasing coordinates. Thus
+by Lemma~\ref{lem:tail} the conditional probability of being an anchor
+is at most $3k^{-\gamma}$. Multiplying by the visitation probabilities
+and summing over all eligible triples gives
 \[
-\begin{aligned}
-    \E(N_I\mid j)
-    &\le C\sigma^{-32}\sum_{a,b=0}^{u-1}
-        \bigl(w_I((a+1)m,(b+1)m)-w_I(am,bm)\bigr)\\
-    &\le2C\sigma^{-32}u.
-\end{aligned}
+ \E R\le 6\sigma^{-3}k^{-\gamma}\E|Z|=o(\E|Z|),
 \]
-For the last inequality, split each density increment into one
-horizontal and one vertical increment, and telescope along each
-row and each column.
+a contradiction.
 
-Any two points of $Z\setminus T$ in the same three-dimensional
-cell must differ by less than $m'$ in some coordinate. Otherwise,
-in one of the two orders they witness membership in $T$.
-Fix one point in the cell. Every other point of $Z\setminus T$ in
-the cell has some coordinate within distance $m'$ of that point.
-Since no two points of $Z$ agree in any coordinate, the cell
-contains at most $6m'$ points of $Z\setminus T$.
-
-For a fixed interval of the first coordinate, let $a$ and $b$
-be the numbers of occupied projected cells in coordinates
-$\{1,2\}$ and $\{1,3\}$, respectively, using that first interval.
-There are at most $ab$ occupied three-dimensional cells above
-this interval, and at most $m$ points of $Z$ with first coordinate
-in it. Thus the number of points in $Z\setminus T$ above the
-interval is at most
-\[
-    \min\{m,6m'ab\}\le\sqrt{6mm'ab}\le\frac{\sqrt{6mm'}}2(a+b).
-\]
-Summing over the first-coordinate intervals and applying the
-bound on the expected number of occupied projected cells, we obtain
-\[
-    \E(|Z\setminus T|\mid j)
-    \le\frac{\sqrt{6mm'}}2\E(N_{\{1,2\}}+N_{\{1,3\}}\mid j)
-    =O(\sigma^{-32}D/\sqrt B).
-\]
-This estimate holds for every $j$. Since $D=O(k/\log k)$ and
-$B\ge(\log k)^{12}$, it follows that
-\[
-    \E|Z\setminus T|
-    =O\left(\frac{k}{(\log k)^{13/2}}\right)
-    =o(\E|Z|)
-\]
-by \eqref{eq:four-count}. This proves Claim~2.
-
-Together, Claims~1 and~2 contradict $|Z|=|T|+|Z\setminus T|$.
-We conclude that there is no $(4,3)$-colouring of $K_n$ with $k$
-colours whenever $k$ is sufficiently large and
-$n=\ceil{\exp(k/\sqrt t)}$.
-
-Finally, let $k=f(N,4,3)$. By the ordinary Ramsey theorem, $k\to\infty$
-as $N\to\infty$. Our result above shows that
-$N<\ceil{\exp(k/\sqrt t)}$, where $t=\ceil{(\log k)^{1/500}}$.
-As $N$ is an integer, this implies
-$\log N<k/\sqrt t\le k/(\log k)^{1/1000}$.
-In particular, $k>\log N$. Therefore
-\[
-    k>\log N\,(\log k)^{1/1000}
-    >\log N\,(\log\log N)^{1/1000}.
-\]
-This proves the theorem with $c=1/1000$.
+Finally, for $k=f(N,4,3)$ we have $k\to\infty$ by the ordinary Ramsey
+theorem. Since $N<\lceil\exp(k/\sqrt t)\rceil$, integrality gives
+$\log N< k/\sqrt t\le k^{1-a/2}$. This proves the theorem with
+$c=(1-a/2)^{-1}-1>0$.
 \end{proof}
 
- 
 
 \begin{thebibliography}{CFS15}
 \bibitem[CFS15]{CFS15}
 D.~Conlon, J.~Fox and B.~Sudakov, \href{https://doi.org/10.1017/CBO9781316106853.003}{Recent developments in graph Ramsey theory}, in \emph{Surveys in Combinatorics 2015}, London Math. Soc. Lecture Note Ser. \textbf{424}, Cambridge University Press, 2015, 49--118.
+
+\bibitem[LP]{Draft}
+LittleProposition, \href{https://github.com/LittleProposition/03-partial-results/tree/069e3f7e52df6122474eaa6a74ea9437e7de95b8/erdos-gyarfas-function}{A superlogarithmic lower bound for the Erd\H{o}s--Gy\'arf\'as function}, preliminary manuscript.
 
 \bibitem[D19]{D19}
 R.~Durrett, \href{https://doi.org/10.1017/9781108591034}{Probability: Theory and Examples}, 5th ed., Cambridge University Press, 2019.

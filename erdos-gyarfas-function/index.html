@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="../article.css">
 <link rel="alternate" type="application/pdf" href="https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/main.pdf">
 <link rel="sitemap" type="application/xml" href="../sitemap.xml">
-<meta name="description" content="The draft gives a superlogarithmic lower bound for f(n,4,3), addressing the 1997 question of Erdős and Gyárfás and Problem 3.25 of Conlon, Fox and Sudakov.">
+<meta name="description" content="The revised draft proposes a lower bound of (log n)^(1+c) for f(n,4,3), with an absolute constant c > 0. This would answer the 1997 question of Erdős and Gyárfás and Problem 3.25 of Conlon, Fox and Sudakov.">
 <meta name="robots" content="index,follow">
-<meta name="citation_title" content="A superlogarithmic lower bound for the Erdős–Gyárfás function">
+<meta name="citation_title" content="A power improvement on the logarithmic lower bound for the Erdős–Gyárfás function">
 <meta name="citation_author" content="Anonymous">
 <meta name="citation_publication_date" content="2026">
 <meta name="citation_language" content="en">
@@ -18,8 +18,8 @@
 <meta name="citation_pdf_url" content="https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/main.pdf">
 <meta name="citation_keywords" content="Erdős–Gyárfás function, (4,3)-colourings, generalized Ramsey numbers, superlogarithmic growth, edge colourings, four-cycle density">
 <meta property="og:type" content="article">
-<meta property="og:title" content="A superlogarithmic lower bound for the Erdős–Gyárfás function">
-<meta property="og:description" content="The draft gives a superlogarithmic lower bound for f(n,4,3), addressing the 1997 question of Erdős and Gyárfás and Problem 3.25 of Conlon, Fox and Sudakov.">
+<meta property="og:title" content="A power improvement on the logarithmic lower bound for the Erdős–Gyárfás function">
+<meta property="og:description" content="The revised draft proposes a lower bound of (log n)^(1+c) for f(n,4,3), with an absolute constant c > 0. This would answer the 1997 question of Erdős and Gyárfás and Problem 3.25 of Conlon, Fox and Sudakov.">
 <meta property="og:url" content="https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/">
 <script type="application/ld+json">
 {
@@ -28,9 +28,9 @@
   "@id": "https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/#article",
   "url": "https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/",
   "mainEntityOfPage": "https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/",
-  "headline": "A superlogarithmic lower bound for the Erdős–Gyárfás function",
-  "description": "The draft gives a superlogarithmic lower bound for f(n,4,3), addressing the 1997 question of Erdős and Gyárfás and Problem 3.25 of Conlon, Fox and Sudakov.",
-  "abstract": "The draft gives f(n,4,3) > log n · (log log n)^(1/1000) for all sufficiently large n. In particular, this would imply f(n,4,3) = ω(log n).",
+  "headline": "A power improvement on the logarithmic lower bound for the Erdős–Gyárfás function",
+  "description": "The revised draft proposes a lower bound of (log n)^(1+c) for f(n,4,3), with an absolute constant c > 0. This would answer the 1997 question of Erdős and Gyárfás and Problem 3.25 of Conlon, Fox and Sudakov.",
+  "abstract": "The draft gives f(n,4,3) > (log n)^(1+c) for some absolute constant c > 0 for all sufficiently large n. In particular, this would imply f(n,4,3) = ω(log n).",
   "inLanguage": "en",
   "creativeWorkStatus": "Partial result",
   "datePublished": "2026",
@@ -74,8 +74,8 @@
 <article>
 <header>
 <p class="status">Partial result · Anonymous manuscript · 2026</p>
-<h1>A superlogarithmic lower bound for the Erdős–Gyárfás function</h1>
-<p class="lead">The draft gives a superlogarithmic lower bound for f(n,4,3), addressing the 1997 question of Erdős and Gyárfás and Problem 3.25 of Conlon, Fox and Sudakov.</p>
+<h1>A power improvement on the logarithmic lower bound for the Erdős–Gyárfás function</h1>
+<p class="lead">The revised draft proposes a lower bound of (log n)<sup>1+c</sup> for f(n,4,3), with an absolute constant c &gt; 0. This would answer the 1997 question of Erdős and Gyárfás and Problem 3.25 of Conlon, Fox and Sudakov.</p>
 <div class="resources"><a href="https://littleproposition.github.io/03-partial-results/erdos-gyarfas-function/main.pdf">Read PDF</a>
 <a href="https://github.com/LittleProposition/03-partial-results/blob/main/erdos-gyarfas-function/main.tex">LaTeX</a>
 <a href="https://github.com/LittleProposition/03-partial-results/blob/main/erdos-gyarfas-function/README.md">Project notes</a></div>
@@ -83,13 +83,14 @@
 <section><h2>Original problem</h2>
 <p>How many colours are needed to colour the edges of Kₙ so that every copy of K₄ receives at least three colours? Erdős and Gyárfás asked whether this minimum, f(n,4,3), grows faster than log n.</p></section>
 <section class="result"><h2>Main result</h2>
-<p>The draft gives f(n,4,3) &gt; log n · (log log n)<sup>1/1000</sup> for all sufficiently large n. In particular, this would imply f(n,4,3) = ω(log n).</p></section>
+<p>The draft gives f(n,4,3) &gt; (log n)<sup>1+c</sup> for some absolute constant c &gt; 0 for all sufficiently large n. In particular, this would imply f(n,4,3) = ω(log n).</p></section>
 <section><h2>What remains open</h2>
-<p>The lower bound addresses superlogarithmic growth. Determining the order of f(n,4,3) up to constant factors remains a separate goal of this project.</p></section>
+<p>The draft leaves open whether a lower bound of order (log n)² holds and what the asymptotic order of f(n,4,3) is.</p></section>
 <section><h2>Proof method</h2>
-<p>The proof uses partition trees, common marked colours along random paths, and a multiscale argument based on four-cycle densities.</p></section>
+<p>The proof compares common marked colours on three random paths in partition trees. A weighted four-cycle estimate and a covering argument for increasing chains of scales bound how often these marks can occur.</p></section>
 <section><h2>Sources and related work</h2>
 <ul class="references">
+<li><a href="https://github.com/LittleProposition/03-partial-results/tree/069e3f7e52df6122474eaa6a74ea9437e7de95b8/erdos-gyarfas-function">Previous version of the manuscript</a></li>
 <li><a href="https://doi.org/10.1007/BF01195000">Erdős and Gyárfás, A variant of the classical Ramsey problem, p. 460 (1997)</a></li>
 <li><a href="https://doi.org/10.1017/CBO9781316106853.003">Conlon, Fox and Sudakov, Recent developments in graph Ramsey theory, Problem 3.25 (2015)</a></li>
 </ul></section>
