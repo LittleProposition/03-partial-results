@@ -1,0 +1,534 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={},pdftitle={The leading coefficient for cycle lengths in degree 3-critical graphs}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The leading coefficient for cycle lengths in degree $3$-critical graphs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ be an $n$-vertex graph with $2n-2$ edges and no proper
+induced subgraph of minimum degree at least three. We prove that
+$G$ contains cycles of at least $3\log_2 n-O(\log\log n)$ distinct
+lengths. The leading coefficient $3$ is optimal. This gives an
+asymptotically sharp bound towards a conjecture of Narins, Pokrovskiy
+and Szab\'o, although the conjectured constant-order additive error
+is not obtained.
+\end{abstract}
+
+\section{Introduction}
+A finite simple graph $G$ of order $n\ge4$ is called \emph{degree
+$3$-critical} if $e(G)=2n-2$ and every nonempty proper induced
+subgraph has a vertex of degree at most two. Write $m(G)$ for
+the number of distinct lengths of simple cycles in $G$.
+Narins, Pokrovskiy and Szab\'o~\cite[Conjecture~6.2]{NPS}
+conjectured, in its asymptotic formulation, that
+$m(G)\ge3\log_2 n-O(1)$.
+Di Braccio, Katsamaktsis, Ma, Malekshahian and Zhao~\cite{DB}
+proved the lower bound $m(G)\ge \log_2 n/(3+\log_2 3)-O(1)$.
+We obtain the leading coefficient in the conjecture.
+
+\begin{theorem}\label{thm:main}
+Every $n$-vertex degree $3$-critical graph satisfies
+\[
+m(G)\ge 3\log_2 n-O(\log\log n).
+\]
+The constant implicit in the error term is absolute.
+\end{theorem}
+
+The optimality of the leading coefficient follows from the standard
+two-hub construction of Bollob\'as and Brightwell~\cite{BB,NPS}. For $d\ge1$, take a rooted tree
+$T$ with all internal vertices of degree three and all leaves at
+distance $d$ from the root. Add adjacent vertices $x,y$, each joined
+to every leaf of $T$. The resulting graph has $n=3\cdot2^d$ vertices
+and $2n-2$ edges. Every vertex of $T$ has degree three, so an
+induced subgraph of minimum degree at least three containing any
+tree vertex must contain all its neighbours, hence all vertices of
+$T$ and both hubs. An induced subgraph containing no tree vertex
+cannot have minimum degree at least three. Thus the graph is
+degree $3$-critical. Every leaf-to-leaf path of $T$ has even
+length at most $2d$. A cycle containing just one hub has even
+length at most $2d+2$; a cycle using the edge $xy$ has odd length
+at most $2d+3$; a cycle containing both hubs but not $xy$
+consists of two leaf paths and four hub edges, and thus has even
+length at most $4d+4$ (a leaf path may have length zero).
+There are at most $3d+2=3\log_2 n+O(1)$ distinct cycle lengths.
+Theorem~\ref{thm:main} leaves open the constant-order error term
+of the original conjecture.
+
+\section{A polynomial bound on forward path lengths}
+
+We use the following ordering, as in~\cite[Lemma~11]{DB}.
+Orient each edge from the earlier to the later endpoint in an
+ordering $x_1,\ldots,x_n$.
+
+\begin{lemma}\label{lem:ordering}
+A degree $3$-critical graph has an ordering in which $x_1$ has
+outdegree three, every vertex $x_i$ with $2\le i\le n-2$ has
+outdegree two, $x_{n-1}$ has outdegree one and $x_n$ has outdegree
+zero. Every vertex other than $x_1$ has positive indegree.
+\end{lemma}
+\begin{proof}
+The graph has minimum degree at least three: otherwise deleting
+a vertex of degree at most two gives a $2$-degenerate graph
+with at least $2n-4>2(n-1)-3$ edges, a contradiction.
+A vertex of degree exactly three exists, since otherwise deleting
+any vertex leaves minimum degree at least three.
+Choose it first, and then successively remove vertices of degree
+at most two from the remaining proper induced subgraph. The upper
+bounds on the outdegrees in the resulting ordering sum to $2n-2$,
+so equality holds in each. Positive indegree of every later vertex
+follows from minimum degree at least three.
+\end{proof}
+
+Fix such an ordering throughout. A directed path in this acyclic
+orientation will be called a forward path. Put $m=m(G)$.
+
+\begin{lemma}\label{lem:longest}
+If the longest forward path has length $h$, then
+\[
+h-1\le(3m-1)m(m+1)^4.
+\]
+\end{lemma}
+\begin{proof}
+Let $P=p_0p_1\cdots p_h$ be a longest forward path; its endpoint
+is $p_h=x_n$, the unique sink.
+For each $0\le i\le h-2$, a forward edge other than $p_ip_{i+1}$
+leads from $p_i$ to a forward path that eventually reaches $P$.
+Stop on first reaching $P$ again. Among all such detours choose
+$Q_i$ with endpoint $p_{j_i}$ and length $\ell_i$ so as to maximize
+$(j_i-\ell_i,j_i)$ lexicographically. Remaining ties can be resolved
+by assigning an optimal successor to each vertex outside $P$,
+using reverse topological order. Indeed, reaching a vertex
+outside $P$ adds the same prefix length to every candidate suffix,
+which preserves the preference order. Consequently two detours
+that meet outside $P$ follow the same tail and have the same
+endpoint. Set
+\[
+g_i=j_i-i,\qquad c_i=g_i+\ell_i.
+\]
+By maximality of $P$, we have $1\le\ell_i\le g_i$ and $g_i\ge2$.
+The detour with $P[p_i,p_{j_i}]$ forms a cycle of length $c_i$.
+
+We first note that
+\begin{equation}\label{eq:tight}
+\ell_i=g_i\quad\Longrightarrow\quad j_i=h.
+\end{equation}
+Indeed, if the chosen detour has equality then every candidate
+detour from $p_i$ must also have equality, by the first coordinate
+of the maximization. In this situation no candidate is a single
+edge, since its endpoint would have to be $p_{i+1}$ and that
+edge is excluded. Choose a latest vertex $w$ in the ordering that
+is reachable by a candidate prefix before returning to $P$.
+All outneighbours of $w$ lie on $P$; if there were two or more,
+extending a fixed prefix to $w$ by two of its outgoing edges
+would give equal lengths but distinct endpoints, incompatible with
+equality for every candidate. Thus $w=x_{n-1}$ and its outneighbour
+is $p_h=x_n$. The second coordinate of the maximization now
+forces $j_i=h$.
+
+Associate to $Q_i$ the interval $[i,j_i]$ on $P$; it covers precisely
+the edges with indices $i,i+1,\ldots,j_i-1$. We claim that each edge
+is covered by at most
+\begin{equation}\label{eq:B}
+B=m(m+1)^4
+\end{equation}
+intervals.
+
+First fix the values $c_i=c$ and $j_i=j$. The corresponding
+detours form a rooted tree oriented towards $p_j$, with the start
+vertices as leaves: their interiors avoid $P$ and their tails
+coalesce. Their depths are $d_i=\ell_i=c-j+i$. Let $i_0$ be the
+earliest start in this class and, for $i>i_0$, let $s_i$ be the
+depth of the first common vertex of $Q_i$ and $Q_{i_0}$
+as seen along $Q_i$ (equivalently their lowest common ancestor).
+The two detours up to this vertex together with the intervening
+segment of $P$ give a simple cycle of length
+\[
+d_{i_0}+d_i-2s_i+(i-i_0)=2(d_i-s_i).
+\]
+Partition the starts other than $i_0$ into at most $m$ classes
+by this length. Within a class, $s_i$ strictly increases with
+$i$. For $i<i'$ in that class, the two distinct attachment
+depths on $Q_{i_0}$ imply that the detours $Q_i,Q_{i'}$ first
+meet at depth $s_i$. They therefore give a cycle of length
+$2(d_{i'}-s_i)$. Fixing the earliest start of this class and
+varying the other start gives distinct cycle lengths.
+Thus a class contains at most $m+1$ starts. In total there are
+at most $1+m(m+1)\le(m+1)^2$ intervals for fixed $c,j$.
+
+Next fix $c$ and an edge of $P$. Choose one interval of this
+length parameter covering the edge for each distinct right
+endpoint, ordered by increasing start. For two representatives
+$i<i'$ the endpoints $j_i,j_{i'}$ are distinct, so their detours
+have disjoint interiors. As both intervals cover the same edge,
+the two detours can be connected along the left and right
+segments of $P$ to form a cycle. Its length is
+\[
+\ell_i+\ell_{i'}+(i'-i)+|j_i-j_{i'}|
+=2(c-\min\{j_i,j_{i'}\}+i').
+\]
+On a strictly increasing or strictly decreasing subsequence of
+the right endpoints, fixing the first start makes these lengths
+strictly increase as the second start varies. Thus each kind of
+monotone subsequence has at most $m+1$ terms. The
+Erd\H{o}s--Szekeres theorem bounds the number of representatives
+by $(m+1)^2$. Finally $c$ is one of $m$ cycle lengths;
+multiplying these bounds proves~\eqref{eq:B}.
+
+Build a sequence of selected detours by starting at $i=0$ and,
+while its endpoint is not $p_h$, taking the next start at
+$j_i-1$. Right endpoints strictly increase, so this terminates.
+The first detour and its corresponding segment of $P$ form
+a cycle. Each subsequent detour replaces the last edge
+$p_{j_i-1}p_{j_i}$ of the previous prefix of $P$ by the new
+detour and the new segment of $P$ traversed backwards.
+The new detour has a distinct right endpoint, hence its interior
+is disjoint from all earlier detours; the new segment of $P$
+extends beyond the previous endpoint. Thus the replacement
+produces a simple cycle whose length increases by
+$c_{j_i-1}-2>0$. There are at most $m$ selected detours.
+The resulting cycle $C$ contains every edge of $P$ except the
+overlap edges removed at these at most $m-1$ replacements.
+
+Discard all intervals covering one of these missing edges, and
+all intervals with the same right endpoint as a selected detour.
+The second family for any one endpoint $j$ covers the edge
+$p_{j-1}p_j$. Thus at most $(2m-1)B$ intervals are discarded.
+Every remaining interval corresponds to a segment of $P$ all
+of whose edges lie on $C$, a detour whose interior avoids $C$,
+and, by~\eqref{eq:tight}, a strictly shorter detour (since $h$
+is a selected right endpoint).
+
+Take any pairwise edge-disjoint family of remaining intervals.
+Their right endpoints are different, so the detours have
+mutually disjoint interiors. Replacing the associated segments
+of $C$ by these detours, one at a time, gives a sequence of
+simple cycles of strictly decreasing lengths. There are at most
+$m$ intervals in such a family. Greedily select an interval
+with the earliest right endpoint and remove all intervals sharing
+an edge with it, repeating until none are left. Each step
+removes at most $B$ intervals, since each removed interval covers
+the last edge of the selected interval. The selected intervals are
+edge-disjoint, so the number of remaining intervals before this
+greedy process was at most $mB$. Summing the discarded and
+remaining intervals proves the lemma.
+\end{proof}
+
+\section{Three large groups of leaves}
+
+Set $H=h+1$. It suffices to consider sufficiently large $n$ and
+$m<3\log_2 n$; otherwise the desired result is immediate.
+Lemma~\ref{lem:longest} gives
+\begin{equation}\label{eq:H}
+H=O((\log n)^6).
+\end{equation}
+The reachability relation in the orientation is a partial order
+with maximum chain size at most $H$. Assigning each vertex
+the maximum length of a forward path ending there gives a
+partition into at most $H$ antichains. Choose an antichain $A$
+of size at least $n/H$.
+
+Choose one incoming edge at each vertex other than $x_1$.
+Acyclicity and positive indegree away from $x_1$ imply that
+these edges form a rooted forward tree with root $x_1$.
+Take the union $S$ of its paths from the root to $A$; its
+leaves are exactly $A$, because the leaves are incomparable.
+Every internal vertex has at most two children except the root,
+which has at most three, and hence $\Delta(S)\le3$.
+
+Set $x=x_{n-1}$, $y=x_n$, and $z=x_{n-2}$. These three
+form a triangle by the outdegrees in Lemma~\ref{lem:ordering}.
+Assign $x,y$ the real coordinates $0,1$, respectively. In reverse
+ordering, assign each earlier vertex a distinct real coordinate
+strictly between the smallest and largest coordinates of its
+outneighbours. For each vertex other than $x,y$, choose its two
+outneighbours of extremal coordinates. Let $L(a)$ be the path
+obtained from $a\in A$ by following the smaller-coordinate
+outneighbour repeatedly until $x$, and $R(a)$ the analogous
+path following the larger-coordinate outneighbour until $y$.
+Delete $x,y,z$ from $A$ if present and restrict $S$ to the
+paths to the remaining leaves. This loses at most three leaves. This ensures all the paths
+are well defined as stated.
+
+The paths $L(a)$ and $R(a)$ are strictly decreasing and
+strictly increasing in coordinate, respectively. Paths of the
+same direction coalesce when they meet. Paths of opposite
+directions intersect at most once, since two common vertices
+would be in the same topological order on both paths but in
+opposite coordinate orders. A path from any leaf to either hub
+meets $S$ only in that leaf: any later vertex of $S$ leads
+forward to a leaf, contradicting the antichain property
+or acyclicity.
+
+We retain leaves having the same depth in $S$, the same length
+of $L(a)$, the same length of $R(a)$, and the same two indicators
+of whether $z$ lies on these paths. At most $4H^3$ types arise,
+so at least a constant multiple of $n/H^4$ leaves survive.
+Restrict $S$ to the corresponding rooted paths. Denote the
+resulting leaf set by $A'$.
+
+There exist three vertex-disjoint subtrees of $S$ whose
+leaf groups each have at least a constant fraction of $|A'|$
+of the retained leaves. Indeed a tree of maximum degree three
+with weights one on specified leaves and zero elsewhere has
+a centroid vertex with every branch carrying at most half
+the total weight. For large total weight the centroid has
+weight zero (otherwise a single leaf's only branch contains
+too much weight). One branch then carries at least one
+third of the weight; deleting its attachment edge separates
+two trees each holding at least one third. Splitting either
+large tree once more by the same argument produces three
+disjoint trees each with at least a ninth of the original
+weight. Trim their leaf groups to a common size. The groups
+can be further restricted to constant fractions and relabelled
+$A_1,A_2,A_3$ so that every coordinate in $A_i$ is less
+than every coordinate in $A_{i+1}$. To see this, take the
+least lower-third quantile among the three groups, keeping
+the corresponding lower third and retaining only larger
+coordinates in the other two groups. Repeat with the two
+remaining groups. Up to harmless rounding, each operation
+costs only a constant factor.
+
+\subsection{Uniform intersections and coalescence}
+
+We give two selection arguments for groups of leaves. Throughout
+all paths have at most $H$ vertices.
+
+\begin{lemma}\label{lem:opposite}
+For two groups $U,V$ of leaves, the paths $R(u)$, $L(v)$
+can be made either disjoint for every $(u,v)\in U\times V$,
+or intersecting at one fixed vertex for every such pair,
+by restricting each group to a fraction $\Omega(H^{-3})$.
+This holds whenever $|U|,|V|\ge 8H$.
+\end{lemma}
+\begin{proof}
+For a vertex $w$ write
+$U_w=\{u\in U:w\in R(u)\}$ and
+$V_w=\{v\in V:w\in L(v)\}$. The nonempty sets $U_w$
+form a laminar family, because any two right paths
+coalesce if they meet; each leaf lies in at most $H$
+such sets when vertices $w$ are counted with multiplicity.
+Put $\delta=1/(8H)$. If some $w$ has
+$|U_w|\ge\delta|U|$ and
+$|V_w|\ge\delta|V|/(4H)$, restrict to these sets.
+All resulting path pairs intersect at $w$ only.
+
+Otherwise at most $H/\delta$ vertices $w$ have
+$|U_w|\ge\delta|U|$. Delete from $V$ the union of the
+corresponding $V_w$; at most $|V|/4$ leaves are deleted.
+The remaining nonempty sets $U_w$ of size less than
+$\delta|U|$ are nested or disjoint. Their distinct maximal
+sets together with the uncovered singletons partition $U$.
+Every part has size at most $\delta|U|$. Greedily merge
+parts to form blocks of size at least $\delta|U|$ and
+less than $2\delta|U|$ (discard the final remainder
+if its size is less than $\delta|U|$).
+There are at least $4H$ blocks, as their total size is
+greater than $(1-\delta)|U|$.
+Every retained $v\in V$ meets at most $H$ of these blocks
+via intersections of $L(v)$ with the right paths: each vertex
+of $L(v)$ with nonempty $U_w$ belongs to the small-set case,
+and its set $U_w$ is contained in a single block or
+in the discarded remainder. Averaging over blocks, one block
+has intersections with at most a quarter of the retained
+leaves of $V$. Keep that block and the nonintersecting
+leaves of $V$.
+\end{proof}
+
+\begin{lemma}\label{lem:same}
+For two groups $U,V$ and one of the directions $L,R$, one
+can retain a fraction $\Omega(H^{-1})$ of each group so that
+every cross-group pair of paths in the chosen direction
+has the same first meeting vertex.
+\end{lemma}
+\begin{proof}
+The union of the paths in this direction is a rooted tree,
+oriented towards the relevant hub, since the continuation
+from each vertex is uniquely determined. Each path has at
+most $H$ vertices, and the chosen leaves are an antichain,
+so no such leaf is an ancestor of another in this tree.
+Write $\varepsilon=1/(4H)$. Starting at the root, descend
+into a child whenever it contains a proportion greater than
+$1-\varepsilon$ of the current leaves of both groups.
+There are at most $H$ steps, leaving at least
+$(1-\varepsilon)^H\ge 3/4$ of each original group.
+At the stopping vertex, the child branches carry two
+probability distributions of masses from the surviving
+$U,V$. No child has both masses greater than
+$1-\varepsilon$.
+
+If some child has $U$-mass at least $\varepsilon/2$,
+either the other children have $V$-mass at least
+$\varepsilon/2$, giving the required partition, or that
+child has $V$-mass greater than $1-\varepsilon/2$, in which
+case the other children have $U$-mass at least
+$\varepsilon$ and the roles of the two sides can be swapped.
+If no child has $U$-mass at least $\varepsilon/2$,
+choose a union of children of $U$-mass between
+$\varepsilon/2$ and $\varepsilon$. If its complement has
+$V$-mass at least $\varepsilon/2$, use the union for $U$
+and the complement for $V$. Otherwise use the complement
+for $U$ and the union for $V$. In all cases the two
+groups retained lie in disjoint unions of child branches,
+and their paths first meet at the stopping vertex.
+\end{proof}
+
+Apply Lemma~\ref{lem:opposite} to the adjacent ordered
+pairs $(A_1,A_2)$ and $(A_2,A_3)$. Apply
+Lemma~\ref{lem:same} in each of the two directions to
+these same two pairs. All previously fixed intersection or
+coalescence properties persist under further restrictions.
+Since there are only constantly many applications, we obtain
+three groups, still denoted $A_i$, each of cardinality
+\begin{equation}\label{eq:groups}
+|A_i|\ge c n/H^K
+\end{equation}
+for absolute constants $c>0$ and $K$. All applications take
+place on groups of size much greater than $H$ for large $n$,
+by~\eqref{eq:H}. The three groups are still separated
+both in coordinate order and in their disjoint subtrees
+of $S$.
+
+\subsection{Distance sets}
+
+For each $i=1,2,3$, let $D_i$ consist of the distances in $S$
+between distinct leaves in $A_i$. These distances are even
+because their depths in $S$ coincide. Moreover
+\begin{equation}\label{eq:distances}
+|D_i|\ge\log_2|A_i|-O(1)
+       \ge\log_2 n-O(\log\log n).
+\end{equation}
+For completeness this elementary equal-depth case of a
+leaf-distance bound follows by walking from the root of $S$
+to a leaf of $A_i$, always choosing a child with the largest
+number of $A_i$ descendants. At each branching vertex with
+at least two children containing $A_i$ leaves, the number
+of surviving leaves drops by at most a factor two, except
+at the root where it may drop by a factor three. Thus the
+path traverses at least $\log_2|A_i|-O(1)$ such branching
+vertices. Each is the lowest common ancestor of the
+chosen leaf and another leaf of $A_i$ in a different
+branch. The equal depths of the two leaves imply that
+these branching vertices give pairwise distinct positive
+even distances. This proves the first inequality, and the
+second follows from~\eqref{eq:H} and~\eqref{eq:groups}.
+Every path realizing a distance in $D_i$ is contained in
+the subtree reserved for that group, since trees are convex
+under their unique paths.
+
+\section{Combining the leaf paths}
+
+We use that for finite nonempty integer sets
+$E,F$, $|E+F|\ge |E|+|F|-1$.
+Indeed the ordered chain of sums obtained by first increasing
+the first summand from its minimum to its maximum and then
+increasing the second is strictly increasing.
+
+\paragraph{Case 1.}
+Suppose both adjacent pairs have the intersecting outcome
+of Lemma~\ref{lem:opposite}, with respective intersection
+vertices $u_{12},u_{23}$. For each $i$ choose distinct
+$a_i,b_i\in A_i$ with $a_i$ smaller than $b_i$ in coordinate.
+Travel from $x$ along $L(a_1)$ backwards to $a_1$, then
+along the tree path to $b_1$, along $R(b_1)$ to $u_{12}$,
+and along $L(a_2)$ backwards from $u_{12}$ to $a_2$.
+Continue in the same fashion through the second and third
+groups, ending along $R(b_3)$ to $y$, and close via $yx$.
+
+This is a simple cycle. The three tree paths lie in the
+three disjoint subtrees of $S$. The external connections
+avoid $S$ except for their stated endpoints. Their respective
+coordinate intervals are
+\[
+[0,a_1],\quad [b_1,a_2],\quad [b_2,a_3],\quad [b_3,1],
+\]
+where a vertex in an interval denotes its assigned coordinate.
+These intervals are pairwise disjoint. Each external connection
+is a simple path: the two portions of an internal connection
+meet only at its fixed intersection vertex.
+Furthermore the lengths of all external connections are
+fixed, independent of the selected leaves. Indeed the
+total lengths of all left paths are equal, and the tails
+from either fixed intersection vertex to $x$ also agree by
+coalescence; the corresponding assertions hold for right paths.
+Thus the cycle lengths contain an integer translate of
+$D_1+D_2+D_3$. By~\eqref{eq:distances} their number is at least
+\[
+|D_1|+|D_2|+|D_3|-2
+\ge 3\log_2 n-O(\log\log n).
+\]
+
+\paragraph{Case 2.}
+Otherwise some adjacent ordered pair, say $A,B$, has the
+disjoint outcome. All coordinates in $A$ are smaller than
+all those in $B$, and every $R$-path from $A$ is disjoint
+from every $L$-path from $B$. Choose low and high leaves
+$a_A,b_A$ in $A$ and $a_B,b_B$ in $B$, respectively, with
+$a_A$ below $b_A$ and $a_B$ below $b_B$. Join $a_A$ and
+$a_B$ by the union of their left paths truncated at their
+fixed first meeting vertex, and join $b_A$ and $b_B$ by the
+analogous right-path union. Together with the two leaf paths
+in $S$, these two connections form a simple cycle.
+The left paths meet the right paths neither within a group
+nor for the cross-pair $(a_A,b_B)$, by the strict coordinate
+inequalities; for $(a_B,b_A)$ disjointness follows from
+the selected outcome of Lemma~\ref{lem:opposite}.
+The tree paths are vertex-disjoint and all connections
+avoid $S$ except their specified endpoints.
+Both connection lengths are fixed and even because each
+is the sum of two equal-length initial segments ending
+at their fixed meeting vertex. The possible cycle lengths
+therefore include an even translate of $D_A+D_B$, giving
+at least
+\[
+2\log_2 n-O(\log\log n)
+\]
+distinct even cycle lengths.
+
+To obtain additional odd lengths, use just the low and high
+leaves $a,b$ of group $A$. Traverse from $x$ backwards along
+$L(a)$, along $S[a,b]$, and along $R(b)$ to $y$, then close
+by the edge $yx$. These paths are internally disjoint by the
+coordinate order and the antichain property. If $z$ belongs
+to neither external path, replace the edge $yx$ by the
+two-edge path $yzx$, which is still simple. If $z$ lies on
+one of the external paths, it cannot lie on the other
+and is immediately before its hub in the forward direction,
+since its only later neighbours are $x,y$.
+If $z$ lies on the left path, replace the two edges $xz$ and
+$xy$ by the single edge $zy$; if $z$ lies on the right path,
+replace the two edges $yz$ and $yx$ by $zx$. In either case
+this shortens the cycle by one and omits the intervening hub,
+leaving a simple cycle. Thus in every instance
+there are two choices whose lengths differ by one.
+The length before the modification is the leaf distance
+plus a fixed constant, and the choice of adding or
+subtracting one is uniform because the indicators of the
+presence of $z$ on the two kinds of external path were
+fixed throughout. Since $D_A$ consists of even integers,
+we obtain an odd translate of the whole set $D_A$, giving
+at least $\log_2 n-O(\log\log n)$ distinct odd cycle lengths.
+Together the even and odd lengths give the theorem.\qed
+
+\begin{thebibliography}{9}
+\bibitem{BB}
+B.~Bollob\'as and G.~Brightwell,
+\emph{Long cycles in graphs with no subgraphs of minimal degree $3$},
+Discrete Mathematics \textbf{75} (1989), 47--53.
+
+\bibitem{NPS}
+L.~Narins, A.~Pokrovskiy and T.~Szab\'o,
+\emph{Graphs without proper subgraphs of minimum degree $3$ and short cycles},
+\href{https://arxiv.org/abs/1408.5289}{arXiv:1408.5289}, 2014.
+
+\bibitem{DB}
+F.~Di Braccio, K.~Katsamaktsis, J.~Ma, A.~Malekshahian and Z.~Zhao,
+\emph{Leaf-to-leaf paths and cycles in degree-critical graphs},
+Combinatorica \textbf{46} (2026), Article~11,
+\href{https://doi.org/10.1007/s00493-026-00205-2}{doi:10.1007/s00493-026-00205-2}.
+\end{thebibliography}
+\end{document}
