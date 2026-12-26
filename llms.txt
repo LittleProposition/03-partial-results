@@ -11,6 +11,8 @@
 - [The optimal leading coefficient for cycle lengths in degree 3-critical graphs](https://github.com/LittleProposition/03-partial-results/tree/main/degree-three-critical-cycle-lengths) — Narins–Pokrovskiy–Szabó Conjecture 6.2; Di Braccio et al., Conjecture A (Combinatorica 2026). The draft proves m(G)≥3 log₂ n−O(log log n) for degree 3-critical graphs; the O(1) error remains open. Preliminary manuscript, not externally peer reviewed.
   Keywords: Narins–Pokrovskiy–Szabó (Narins Pokrovskiy Szabo); Conjecture 6.2; Conjecture A; Di Braccio–Katsamaktsis–Ma–Malekshahian–Zhao; Leaf-to-leaf paths and cycles in degree-critical graphs; 3-critical graph; degree 3-critical graph; 2-degenerate proper induced subgraphs; n vertices 2n−2 edges; minimum number of distinct cycle lengths; cycle spectrum; 3 log₂ n; O(log log n); Bollobás–Brightwell; forward orientation; vine; antichain; leaf-to-leaf distances; 3-critical 图圈长谱.
 
+- [Disjoint triangles of one colour under a minimum degree condition](https://github.com/LittleProposition/03-partial-results/tree/main/monochromatic-triangles) — Balogh–Freschi–Treglown Question 1.6. The draft gives a uniform asymptotic formula for same-colour triangle tilings, counterexamples to (C.1) and (C.2), and an exact bound for minimum degree at least 35n/37. Intermediate integer values remain unresolved.
+
 ## Full text
 
 - [Large connected components using few colours (PDF)](https://littleproposition.github.io/03-partial-results/many-colours/many-colours.pdf)
@@ -19,3 +21,5 @@
 
 - [The optimal leading coefficient for cycle lengths in degree 3-critical graphs (PDF)](https://github.com/LittleProposition/03-partial-results/blob/main/degree-three-critical-cycle-lengths/main.pdf)
 - [The optimal leading coefficient for cycle lengths in degree 3-critical graphs (LaTeX)](https://github.com/LittleProposition/03-partial-results/blob/main/degree-three-critical-cycle-lengths/main.tex)
+- [Disjoint triangles of one colour under a minimum degree condition (PDF)](https://github.com/LittleProposition/03-partial-results/blob/main/monochromatic-triangles/monochromatic-triangles.pdf)
+- [Disjoint triangles of one colour under a minimum degree condition (LaTeX)](https://github.com/LittleProposition/03-partial-results/blob/main/monochromatic-triangles/monochromatic-triangles.tex)

@@ -1,0 +1,528 @@
+% Compile twice with pdflatex. No external data files are required.
+% The Python verifier is printed in Appendix B and is not run by LaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage{listings}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,newtxtext,newtxmath}
+\usepackage{xcolor,booktabs,microtype,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{164A66}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\hypersetup{pdftitle={Disjoint triangles of one colour under a minimum degree condition}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Monochromatic triangle tilings}
+\fancyhead[R]{\small\color{ink}Minimum degree}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rr}{\mathrm{r}}
+\newcommand{\bb}{\mathrm{b}}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{13pt}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Disjoint triangles of one colour\\[3pt] under a minimum degree condition\par}
+\vspace{9pt}
+{\small Research manuscript \quad$\cdot$\quad Draft for verification}
+\end{center}
+\begin{abstract}
+We determine the maximum number of disjoint triangles of a single colour guaranteed by the order and minimum degree of a two-edge-coloured graph, up to a uniform additive error of order $(n\log(en))^{2/3}$. The intermediate term $(3\delta-2n)/4$ changes the proposed answer to Question~1.6 of Balogh, Freschi and Treglown. The proof combines a sharp weighted inequality for fractional triangle packings with a quantitative rounding argument. A separate computer-assisted proof gives the exact value $\lfloor(\delta+1)/5\rfloor$ for $\delta\ge35n/37$.
+\end{abstract}
+
+\section{Main results}
+For a finite simple graph $G$ whose edges are coloured red or blue, let $\nu_c(G)$ be the largest number of pairwise vertex-disjoint triangles of colour $c$. Define
+\[
+ f(n,\delta)=\min_G\max\{\nu_\rr(G),\nu_\bb(G)\},
+\]
+where $G$ ranges over all such graphs on $n$ vertices with minimum degree at least $\delta$. The entire tiling must be of one colour. Throughout, $n\ge1$ and $0\le\delta\le n-1$ are integers, $d=n-\delta$, $[a]_+=\max\{a,0\}$ and logarithms are natural.
+
+\begin{theorem}\label{thm:main}
+For real $s\ge0$ put
+\[
+ F(n,s)=\left[\min\left\{\frac{n-5s}{2},\frac{n-3s}{4},\frac{n-s}{5}\right\}\right]_+ .
+\]
+Then, uniformly in $\delta$,
+\[
+ F(n,d)-80(n\log(en))^{2/3}\le f(n,\delta)\le F(n,d)+\tfrac12 .
+\]
+In particular, $f(n,\delta)=F(n,d)+o(n)$, where
+\[
+ F(n,d)=
+ \begin{cases}
+ 0 & 0\le\delta\le 4n/5,\\[2pt]
+ (5\delta-4n)/2 & 4n/5\le\delta\le 6n/7,\\[2pt]
+ (3\delta-2n)/4 & 6n/7\le\delta\le 10n/11,\\[2pt]
+ \delta/5 & 10n/11\le\delta\le n-1 .
+ \end{cases}
+\]
+\end{theorem}
+
+The first-order threshold for the guarantee $\delta/5-o(n)$ is therefore $10n/11$. In \cref{sec:examples} we disprove (C.1) and (C.2) of \cite[Question~1.6]{BFT} by a five-part construction. Part (C.3) holds to first order. The integer value throughout the intermediate ranges remains undetermined here.
+
+\Cref{sec:weighted,sec:round} give the lower bound without computation. The exact high-degree argument in \cref{sec:app} is independent of this proof. It improves the sufficient condition $\delta\ge65n/66$ from \cite[Theorem~1.5]{BFT} to $\delta\ge35n/37$. Its finite checks are included in \cref{sec:code}.
+
+\newpage
+\section{Constructions and exact ranges}\label{sec:examples}
+
+In each construction $d=n-\delta$. In the first three we use the same five-part pattern. Index the parts by $\mathbb Z/5\mathbb Z$ and include all cross edges. Give pairs of consecutive parts red edges and all other pairs blue edges. Each colour on the indices forms a five-cycle, so every monochromatic triangle must use an internal edge of some part.
+
+\paragraph{Below $4n/5$.}
+For $n\le5d$ use five independent parts as equal as possible, allowing empty parts. The largest has size at most $d$, so the minimum degree is sufficient and neither colour has a triangle.
+
+\paragraph{From $4n/5$ to $6n/7$.}
+For $5d\le n\le7d$ start with five independent parts each of size $d$. Add $n-5d$ universal vertices, split into two sets $P,Q$ of sizes differing by at most one. Colour all edges from $P$ to the original vertices and all edges within $P$ red. Use blue for $Q$ in the same way, and colour the edges between $P$ and $Q$ arbitrarily. Every red triangle meets $P$ and every blue triangle meets $Q$. The minimum degree is $\delta$ and the upper bound is $\lceil(n-5d)/2\rceil$.
+
+\paragraph{From $6n/7$ to $10n/11$.}
+Keep parts $2,3,4$ independent of size $d$. Split $n-3d$ vertices as evenly as possible between parts $0,1$. Make part $0$ a red clique and part $1$ a blue clique. The minimum degree is $\delta$. Every red triangle uses at least two vertices of part $0$, and every blue triangle uses at least two of part $1$. Consequently
+\begin{equation}\label{eq:middle}
+ f(n,\delta)\le\left\lfloor\frac{\lceil(n-3d)/2\rceil}{2}\right\rfloor
+ =\left\lfloor\frac{3\delta-2n+1}{4}\right\rfloor .
+\end{equation}
+The two internal colours occur in different parts of the five-cycle.
+
+\paragraph{Above $10n/11$.}
+Use the construction of \cite[Extremal Example 3]{BFT}. Put $j=\lfloor(\delta+1)/5\rfloor$. Take an independent set $S$ of size $d$ and cliques $P,Q$ of orders $3j+2$ and $\delta-3j-2$. These sizes are feasible since $\delta\ge10d$. Include all edges between parts. Use red inside $P$ and between $S$ and $Q$, and blue elsewhere. Red triangles are confined to $P$ and blue triangles use at least two vertices of $Q$. As $|Q|\le2j+1$, the maximum is at most $j$.
+
+These four constructions give the upper bound in \cref{thm:main}. In the first nonzero range the ceiling costs at most $1/2$. In the last two ranges the displayed floors cost at most $1/4$ and $1/5$, respectively.
+
+\paragraph{Effect on Question 1.6.}
+For $n=34a$, $\delta=30a$ and integer $a\ge1$, the middle construction has part sizes $11a,11a,4a,4a,4a$. The maximum is exactly $\lfloor11a/2\rfloor$, since we can pair vertices in part $0$ and complete them with distinct vertices of part $1$. Both proposed bounds at this density are $6a$. In particular the ratio to $\delta$ tends to $11/60<1/5$. More generally, the leading term in \eqref{eq:middle} falls short of the leading term in (C.2) by $(7\delta-6n)/12$ and of (C.1) by $(10n-11\delta)/20$ in their respective ranges of overlap. This gives a linear gap at each fixed density in $(6/7,10/11)$.
+
+\paragraph{Exact values.}
+The constructions and \cite[Theorem~1.5(B.2)]{BFT} give the first two cases below. The last follows from the high-degree construction and \cref{thm:exact}.
+\[
+ f(n,\delta)=
+ \begin{cases}
+ 0 & 0\le\delta\le 4n/5,\\[2pt]
+ \lceil(5\delta-4n)/2\rceil & 4n/5\le\delta\le5n/6,\\[2pt]
+ \lfloor(\delta+1)/5\rfloor & 35n/37\le\delta\le n-1 .
+ \end{cases}
+\]
+For the middle case, if the actual minimum degree is larger than $\delta$, delete enough edges at a vertex of minimum degree to reduce its degree to $\delta$. Every other vertex loses at most one edge, and any tiling in the resulting graph is still a tiling in the original graph.
+\newpage
+\section{A weighted packing inequality}\label{sec:weighted}
+
+Give each vertex $v$ of a finite red--blue graph a positive mass $w_v$, write $|S|=\sum_{v\in S} w_v$ and $N=|V|$, and suppose
+\begin{equation}\label{eq:non}
+ |V\setminus N_G(v)|\le 1\quad\text{for every }v .
+\end{equation}
+The left side includes $v$ itself. Every independent set therefore has mass at most one, and the common neighbourhood of any $k$ vertices has mass at least $N-k$.
+
+A fractional packing of one colour assigns nonnegative weights to its triangles. At each vertex the total weight of incident triangles is at most $w_v$. Its size is the sum of triangle weights. The red and blue packing problems use the capacities independently.
+
+\begin{theorem}\label{thm:weighted}
+If each of the two maximum fractional packing sizes is at most $m\ge0$, then
+\begin{equation}\label{eq:main}
+ N\le \max\{5+2m,\ 3+4m,\ 1+5m\}.
+\end{equation}
+\end{theorem}
+
+By finite linear programming duality, a maximum red packing has size equal to the minimum of $\sum_v w_v x_v$ over $x_v\ge0$ with $\sum_{v\in T}x_v\ge1$ for each red triangle $T$. Take minimum covers $x,y$ in red and blue respectively, with entries in $[0,1]$, and fix maximum packings in each colour. We use two consequences of equality in the primal and dual problems.
+\begin{itemize}
+\item Each vertex with $x_v>0$ is saturated by the red packing, meaning that its incident weight equals $w_v$. Each triangle used in this packing is tight, meaning that its three $x$-entries sum to one.
+\item In particular $|\{x>0\}|\le 3m$. If a subset of $\{x>0\}$ meets each used red triangle in at most two vertices, that subset has mass at most $2m$.
+\end{itemize}
+The same statements hold in blue. Write $Z=\{v:x_v=y_v=0\}$. No triangle inside $Z$ can be monochromatic.
+
+\begin{lemma}\label{lem:zero}
+Suppose $m\ge1$. If $Z$ contains a triangle, then $N\le3+4m$. If $Z$ is triangle-free and contains an edge, then $N\le2+5m$. In particular, $m=1$ implies $N\le7$.
+\end{lemma}
+\begin{proof}
+First observe that if $P$ is a set on which $x,y$ cover all red and blue \emph{edges}, respectively, with costs $a,b$ on $P$, then
+\begin{equation}\label{eq:matching}
+ |P|\le a+b+\max\{1,a,b\}.
+\end{equation}
+Indeed, we can round each cover to entries $0,1/2,1$ without increasing its cost. For a uniform $s\in(0,1/2)$ round entries below $s$ down to zero, those above $1-s$ up to one, and the rest to $1/2$. Each edge constraint is preserved and each expected entry equals the original one. For each colour choose a threshold whose cost is no greater than the expectation.
+
+If there is a double zero after rounding, each neighbour of it in $P$ pays at least one in total, giving $|P|\le a+b+1$. Otherwise only types $(1/2,0)$ and $(0,1/2)$ can pay less than one. If just one type is present its total shortfall is at most the cost of its positive coordinate. If both are present there are no edges between them, so each type has mass at most one. This proves \eqref{eq:matching}.
+
+Now let $p,q,r\in Z$ span a triangle with $pq,qr$ red and $pr$ blue, exchanging colours if needed. Let $S$ be their common neighbourhood. Set aside vertices of $S$ with either entry one, of total mass $h$. Each remaining vertex $v$ sees at least one of $p,r$ in red, since otherwise $vpr$ would be blue. It then sees $q$ in blue, since otherwise there is a red triangle through it and two vertices of $Z$. Split these vertices into $P_1,P_2$ according to a choice of red neighbour $p$ or $r$. In each class a red edge completes a red triangle with the chosen anchor and a blue edge completes a blue triangle with $q$. Thus \eqref{eq:matching} applies in each class. Each individual cost is at most $m$, and the four costs together are at most $2m-h$. As $m\ge1$ this gives $N-3\le |S|\le h+(2m-h)+2m=4m$.
+
+For the second case take a red edge $pq$ in $Z$, say, and let $S$ be its common neighbourhood, disjoint from $Z$. We have $|S\cap\{x>0\}|\le3m$. Every remaining vertex has $y>0$ and sees at least one of $p,q$ in blue. A tight blue triangle cannot lie among these vertices because two would see the same anchor in blue, forcing their $y$-sum to be at least one while the third entry is positive. By saturation the remaining mass is at most $2m$. This gives $N-2\le5m$. Finally, when $m=1$ and $N>7$ we have $|Z|\ge N-6>1$, so $Z$ contains an edge, a contradiction.
+\end{proof}
+
+\subsection{Varying the masses}
+If $m<1$, add two vertices, each of mass $1-m$, joined to all old vertices and to each other. Give the first red edges to the old graph and the second blue edges, and colour their mutual edge arbitrarily. Extend $(x,y)$ on these vertices by $(1,0)$ and $(0,1)$. Both new covers have cost at most one, and \eqref{eq:non} persists. The case $m=1$ gives $N+2(1-m)\le7$, as desired.
+
+For $m>1$ we have $3+4m>5+2m$. Suppose now that \eqref{eq:main} fails in this range. Choose $\varepsilon>0$ small enough that
+\begin{equation}\label{eq:gap}
+ N-\max\{3+4m,1+5m\}-\varepsilon m>0 .
+\end{equation}
+Keep the original finite coloured graph fixed. Maximise the left side over all nonnegative masses satisfying \eqref{eq:non} and all $m\ge1$ for which both fractional packing sizes are at most $m$. This maximum exists. Indeed, we may include two feasible covers in $[0,1]^V$ of costs at most $m$ as variables, giving closed constraints. Each mass is at most one, and we may bound $m$ by the original number of vertices.
+
+Discard the zero-mass vertices of a maximiser. Any cover on the remaining graph extends to the original graph by assigning one at discarded vertices. All mass decreases on the support preserve even the discarded vertices' constraints in \eqref{eq:non}. We use $N,m,w$ for the maximiser and take minimum covers $x,y$ there. By \cref{lem:zero}, $m>1$.
+
+\begin{lemma}\label{lem:prices}
+There are $\lambda,\mu>1$ with $\lambda+\mu>4$ and
+\begin{equation}\label{eq:prices}
+ \lambda x_v+\mu y_v\le1\qquad(v\in V).
+\end{equation}
+Both maximum fractional packing sizes equal $m$.
+\end{lemma}
+\begin{proof}
+Each minimum cover cost equals $m$. Otherwise, if just one is tight, some vertex has its tight cover entry at least $1/3$ since that colour has a triangle. Decreasing its mass by $h>0$ sufficiently small allows $m$ to decrease by $h/3$, improving \eqref{eq:gap} since the subtracted function has slope at least $4+\varepsilon$. If neither cost is tight, just decrease $m$.
+
+Let $c=1/(4+\varepsilon)$. The convex hull of the points $(x_v,y_v)$ avoids the open quadrant $(c,\infty)^2$. Indeed, given a probability vector $p$ whose two averages both exceed $c$, decrease $w_v$ by $hp_v$ and $m$ by $h$ times the smaller average. For small $h>0$ both covers stay within budget, and the objective strictly increases. By separating the convex hull from that open quadrant, we get nonnegative coefficients, not both zero, with
+\[
+ \lambda x_v+\mu y_v\le (\lambda+\mu)c .
+\]
+Nonnegativity follows because the quadrant is unbounded in both positive directions. Scale to $\lambda+\mu=4+\varepsilon$. Summing over a red triangle gives $\lambda\le3$ and similarly $\mu\le3$, so both coefficients exceed one.
+\end{proof}
+
+\subsection{The structure forced by the two covers}
+
+Interchange colours so $\lambda\ge\mu$. Then $\lambda>2$, and $x_v\le1/\lambda<1/2$ for every $v$. Put
+\[
+ R=\{x>0\},\quad A=\{x>0,\ y=0\},\quad B=\{x=0,\ y>0\},\quad Z=\{x=y=0\}.
+\]
+Every red triangle lies entirely in $R$, since two entries of $x$ sum to less than one. The red packing therefore saturates exactly $R$ and $|R|=3m$. Every $v\in R$ is in a red triangle, so $x_v\ge1-2/\lambda$. By \eqref{eq:prices},
+\begin{equation}\label{eq:pair}
+ y_v+y_u\le(3-\lambda)/\mu+1/\mu<1\quad(v\in R,\ u\in V).
+\end{equation}
+Two consequences will be used repeatedly.
+\begin{enumerate}[label=(\roman*)]
+\item A vertex outside $R$ has red neighbours in $R$ of mass at most $m$. Indeed it sees at most one vertex of each packed red triangle in red, and the packing saturates $R$.
+\item For $z\in Z$, all edges in its red neighbourhood are blue. In its blue neighbourhood every edge touching $R$ is red by \eqref{eq:pair}.
+\end{enumerate}
+
+\paragraph{The set $Z$ is independent.}
+By \cref{lem:zero} and \eqref{eq:gap} it is triangle-free. Suppose $p,q\in Z$ are adjacent, and let $S=N_G(p)\cap N_G(q)$. Then $S\cap Z=\varnothing$, so $S\setminus R\subseteq\{y>0\}$ and
+\[
+ |S|\ge N-2>4m+1,\qquad |S\cap R|\ge |S|-3m>m+1 .
+\]
+If $pq$ is blue, at most mass $m$ of $S\cap R$ sees $p$ in red by (i). The rest sees $p$ in blue and must see $q$ in red because every $y_v<1$. This rest is independent by (ii) applied at $p$ and $q$, contradicting its mass greater than one.
+
+Thus $pq$ is red. There is no common red neighbour. Partition $S$ into $U,V',W$ according as a vertex sees just $p$, just $q$, or both in blue. In each of $U,V'$ the vertices belonging to $R$ are independent by (ii), and so have mass at most one per class.
+
+Each vertex in $S\setminus R$ belongs to $B$ and sees at least one of $p,q$ in blue. As in the second part of \cref{lem:zero}, no tight blue triangle lies entirely in $S\setminus R$. Hence $|S\setminus R|\le2m$ and
+\[
+ |S\cap R|>2m+1.
+\]
+Choose $b\in S\setminus R$, possible since $|R|=3m<|S|$. It shares a blue anchor in $\{p,q\}$ with all of $S\cap R$ except possibly the vertices in one of $U,V'$. Excluding that mass of at most one, and its non-neighbours of mass at most one, $b$ has red neighbours in $R$ of mass greater than $2m-1>m$ by (ii). This contradicts (i).
+
+\paragraph{A tight blue triangle finishes the proof.}
+We have $|A|,|B|\ge N-3m-|Z|$. Whenever $D\subseteq B$ has mass greater than $2m$, saturation gives a tight blue triangle $T$ inside $D$. All three $y$-entries on $T$ are positive, so each $a\in A$ sees at most one member of $T$ in blue. In particular, for $A'\subseteq A$, if each member of $T$ sees red neighbours in $A'$ of mass at most $h$, counting the red and missing incidences from $T$ gives
+\begin{equation}\label{eq:finish}
+ 2|A'|\le3(h+1).
+\end{equation}
+
+If $Z$ is empty, both $|A|$ and $|B|$ exceed $2m+1$ by \eqref{eq:gap}. Use $D=B$, $A'=A$ and $h=m$ by (i). This contradicts \eqref{eq:finish} since $2(2m+1)>3(m+1)$.
+
+Otherwise fix $z\in Z$, and write $X,Y$ for its blue and red neighbourhoods, respectively. Since $Z$ is independent, $N_G(z)\setminus A\subseteq\{y>0\}$. Thus $A'=A\cap N_G(z)$ has mass at least $N-1-3m>\max\{m+2,2m\}$. By (i), $|A\cap X|>2$. All edges in $A\cap X$ are red by (ii). If $b\in X\setminus R$, then its neighbours in $A\cap X$ have mass greater than one, so two are adjacent. They form a red triangle with $b$ by (ii), impossible. Thus $X\subseteq R$.
+
+Since every neighbour of $z$ outside $R$ then lies in $B\cap Y$, it follows that $D=B\cap Y$ has mass at least $N-1-3m>2m$. Take $T$ inside $D$ as above. Each $b\in T$ has no red neighbours in $Y$ by (ii), and its red neighbours in $A\cap X$ are independent since a red triangle cannot contain $b$. Thus \eqref{eq:finish} applies with $h=1$, contradicting $|A'|>m+2>3$. This completes the proof of \cref{thm:weighted}. \hfill$\square$
+
+\paragraph{Sharpness.}
+Use \cref{sec:examples} with unit mass on each independent part and individual vertex masses at most one. For $m\le1$, give each new group mass $m$ and cover it in its colour by ones. For $1\le m\le2$, give each clique part mass $2m$ and cover it in its colour by halves. For $m\ge2$, give $P,Q$ masses $3m,2m$ and use thirds on $P$ in red and halves on $Q$ in blue. With all other entries zero, both covers cost $m$. These examples attain $5+2m,3+4m,1+5m$, respectively, under \eqref{eq:non}.
+\newpage
+\section{From fractional packings to disjoint triangles}\label{sec:round}
+
+Here $|S|$ denotes the ordinary cardinality of $S$. The weighted theorem by itself gives a fractional packing. We first show that a fractional packing can be rounded efficiently when no pair carries much weight. We then enforce this condition by averaging several packings. A fractional packing of triples on an unweighted vertex set has vertex loads at most one. Its \emph{pair load} at $\{u,v\}$ is the sum of weights of triples containing both vertices.
+
+\begin{lemma}\label{lem:round}
+Suppose a family of triples on $n$ vertices has a fractional packing of size $W$ with pair loads at most $0<\eta\le1$. It has a matching of size at least
+\[
+ W-31n\sqrt{\eta}\log(e/\sqrt{\eta}).
+\]
+\end{lemma}
+\begin{proof}
+Put $p=\sqrt{\eta}$. To account for losses from overloaded vertices define
+\[
+ H_p(z)=\frac1p\int_0^p (z-1+s)_+\,ds,\qquad
+ P_p=\sum_v H_p(\ell_v),
+\]
+where $\ell_v=\sum_{e\ni v}f_e$ and $f_e$ is the weight on triple $e$. Thus $H_p$ is nondecreasing with derivative in $[0,1]$, the derivative is $1/p$-Lipschitz, and $H_p$ is linear of slope one above one. Also $H_p(z)\le p/2$ if $z\le1$. We prove the inductive guarantee
+\begin{equation}\label{eq:ind}
+ W-P_p-Knp\log(e/p)
+\end{equation}
+with $K=30$. For $p\ge1/4$ this is immediate for $K\ge2$, since $3W\le n$. For $p<1/4$ set $q=1-p$. Our recursion replaces $p$ by $p'=p/q$, so it reaches the base case in finitely many steps ($1/p'=1/p-1$).
+
+Select triples independently with probabilities $pf_e$. Keep the selected triples that meet no other selected triple. These form a matching of expected size at least $p(1-3p)W$, by a union bound conditional on the selection of each triple.
+
+Remove all vertices of all selected triples, including the ones that were not kept. A vertex $v$ survives this deletion with probability $a_v=\prod_{e\ni v}(1-pf_e)\ge1-p\ell_v\ge q$. Thin the survivors by additional independent coins, keeping $v$ with probability $q/a_v$. Write $L$ for the resulting vertex set, so $\mathbb E|L|=qn$. For every set $D$ of at most five vertices,
+\begin{equation}\label{eq:survival}
+ q^{|D|}\le \Pr(D\subseteq L)
+ =q^{|D|}\prod_{e}(1-pf_e)^{-(|e\cap D|-1)_+}
+ \le q^{|D|}\exp(20p\eta).
+\end{equation}
+Indeed, a triple touching $D$ needs to be unselected only once. For the last inequality use $-\log(1-pf_e)\le2pf_e$ and
+$\sum_e f_e(|e\cap D|-1)_+\le\binom{|D|}{2}\eta$.
+
+Give each surviving triple weight $f_e/q^2$. The expected total is at least $qW$. Conditional on $v\in L$, let $X_v$ be its new load. Then $\mathbb E[X_v\mid v\in L]\in [\ell_v,\ell_v\exp(20p\eta)]$ by \eqref{eq:survival}. For its second moment, the ordered pairs of triples $e,e'$ through $v$ meeting only at $v$ contribute at most $\exp(20p\eta)f_ef_{e'}$ each after conditioning and rescaling. Those sharing at least one more vertex contribute at most $q^{-2}\exp(20p\eta)f_ef_{e'}$ each, including $e=e'$. Their total unscaled product weight is at most $2\eta\ell_v$ by the pair load bound. Hence
+\[
+ \mathbb E[X_v^2\mid v\in L]\le \exp(20p\eta)
+ \big(\ell_v^2+2\eta\ell_v(q^{-2}-1)\big)
+ \le \ell_v^2+O(p\eta).
+\]
+It follows that $\mathbb E[(X_v-\ell_v)^2\mid v\in L]=O(p\eta)$. Writing $\mathbb E_v$ for this conditional expectation and using $H_{p'}(z)\le H_p(z)+(p'-p)/2$ (substitute $s=pu$ in the integral), we get
+\begin{align*}
+ \mathbb E_v H_{p'}(X_v)&\le H_p(\ell_v)+H_p'(\ell_v)\mathbb E_v(X_v-\ell_v)
+ +\frac{\mathbb E_v(X_v-\ell_v)^2}{2p}+\frac{p'-p}{2}\\
+ &\le H_p(\ell_v)+O(p^2).
+\end{align*}
+
+\paragraph{Trimming and induction.}
+Visit the surviving vertices in any order and decrease incident weights just enough to remove any current excess above one. Whenever we remove weight $a$ this way, the penalty at that vertex falls by exactly $a$ and all other penalties are nonincreasing. Thus the resulting feasible packing has size $W'$ and penalty $P'_{p'}$ satisfying
+\[
+ \mathbb E(W'-P'_{p'})\ge q(W-P_p)-Cnp^2
+\]
+with $C=28$. To see the constants, $\exp(20p^3)\le1+28p^3\le1.44$ by convexity on $0\le p^3\le1/64$, and $q^{-2}-1\le4p$. Hence the conditional drift is at most $28p^3$ and the conditional mean squared change at most $40p^3$. The three error terms in the penalty estimate sum to at most $(7+20+2/3)p^2$. The trimmed packing has pair loads at most $\eta/q^2=(p')^2$. Applying the inductive bound \eqref{eq:ind} to this packing on $L$ and adding the kept matching, the expected guarantee is at least
+\begin{align*}
+ &p(1-3p)W+q(W-P_p)-Cnp^2-Kqnp'\log(e/p')\\
+ &\qquad\ge W-P_p-(C+1)np^2-Knp\log(e/p)+Knp\log(1/q).
+\end{align*}
+Since $\log(1/q)\ge p$, the choice $K\ge C+1$ completes the induction. Now $P_p\le np/2$ gives the result.
+\end{proof}
+
+\subsection{Distributing the pair loads}
+\begin{proof}[Proof of the lower bound in \cref{thm:main}]
+Let $G$ be a graph as in \cref{thm:main}. We show that
+\[
+ \max\{\nu_\rr(G),\nu_\bb(G)\}
+ \ge F(n,d)-80\big(n\log(en)\big)^{2/3}.
+\]
+For any graph on $n$ vertices with at most $s>0$ non-neighbours per vertex including itself, scale each vertex to mass $1/s$. If the larger fractional packing has weight $m$ with these masses, \eqref{eq:main} gives $n/s\le\max\{5+2m,3+4m,1+5m\}$. At least one line on the right is at least $n/s$, so $sm\ge F(n,s)$. Multiplying its weights by $s$ gives a fractional packing of one colour of size at least $F(n,s)$ with vertex loads at most one.
+
+Run $k=\max\{4,\lceil(n\log(en))^{2/3}\rceil\}$ rounds. Before each round delete all edges whose cumulative pair load in the previous packings has reached at least one, counting both colours. At any vertex the sum of its incident pair loads increases by at most two per round, so at most $2(k-1)$ incident edges have been deleted in total. Choose a fractional packing of one colour in the remaining graph as above. Since $F$ is $5/2$-Lipschitz in its second argument, every round gives size at least
+\[
+ F(n,d+2(k-1))\ge F(n,d)-5(k-1).
+\]
+Each pair accumulates load at most two, as a single round contributes at most one and no subsequent triangle uses a deleted edge.
+
+Average just the packings of the more frequent colour, of which there are at least $k/2$. This preserves the lower bound on size, has vertex loads at most one and pair loads at most $4/k$. Writing $M=(n\log(en))^{2/3}$, we have $M\le k\le4M$, $k-1\le3M$ and $\sqrt{k}/2\le n$. By \cref{lem:round} the total loss is at most
+\[
+ 5(k-1)+62n k^{-1/2}\log(e\sqrt{k}/2)\le 15M+62M\le80M.\qedhere
+\]
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{BFT}
+J.~Balogh, A.~Freschi and A.~Treglown,
+\href{https://doi.org/10.1016/j.ejc.2025.104228}{Ramsey-type problems for tilings in dense graphs},
+\emph{European Journal of Combinatorics} \textbf{131} (2026), 104228.
+\href{https://arxiv.org/abs/2502.13876}{arXiv:2502.13876}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{An exact result in the high-degree range}\label{sec:app}
+The following exact lower bound uses three finite checks. It matches the last construction in \cref{sec:examples} and is independent of the asymptotic lower bound.
+
+\begin{theorem}\label{thm:exact} Let $G$ be a finite simple graph of order $n\ge1$ and put $d=n-\delta(G)$. If $2n\ge37d$, equivalently $\delta(G)\ge 35n/37$, then every red-blue edge-colouring of $G$ contains at least $m=\lfloor (\delta(G)+1)/5\rfloor$ pairwise vertex-disjoint triangles, all of one colour.
+\end{theorem}
+
+The proof uses the bowtie method of Balogh, Freschi and Treglown \cite[Section 4]{BFT}. A \emph{block} is a set of five vertices spanning a clique with a red and a blue triangle. The two triangles meet in just one vertex, the centre.
+
+\subsection{Three finite facts}
+
+The script in \cref{sec:code} checks these statements by exhaustive enumeration over colourings of graphs on at most ten vertices, with no solver or external dependencies. The checks examine 32,768 assignments in Fact 1, reach 270 admissible seven-vertex colourings in Fact 2, and find four admissible assignments per defect position in Fact 3.
+
+\begin{enumerate}[label=\textbf{Fact \arabic*.},leftmargin=4em]
+\item Suppose $D$ is a block and $D\cup\{u,v\}$ spans a clique. Call $p\in D$ \emph{releasable} if there is a block on these seven vertices omitting $p$. At least one vertex is releasable. If there is just one such $p$, the following hold.
+\begin{itemize}
+\item The edges $cu$ and $cv$ have different colours, where $c$ is the centre of any chosen bowtie on $D$.
+\item After exchanging $u,v$ if necessary, $D-p+v$ is a block, and $up$ has the colour opposite to $uv$.
+\item For fixed $D$, the colour of $uv$ is the same for every such pair with a unique releasable vertex.
+\end{itemize}
+\item In a two-coloured $K_7$ with a red triangle, no blue triangle and no two disjoint red triangles there is a six-set $Q$ such that adjoining any vertex adjacent to every member of $Q$ creates either a block or two disjoint red triangles on the eight vertices.
+\item Suppose $X=\{x_0,\ldots,x_4\}$ is a clique coloured red on consecutive pairs modulo 5 and blue on the other pairs. Suppose $D$ is a disjoint block and the sole missing edge of $X\cup D$ is $x_i z$, $z\in D$. If there are no two disjoint triangles of the same colour, the vertices of $D$ admit the following labels. The vertex $z$ is labelled $i$. Two other vertices are both labelled $k$ and form a red edge. The last two are both labelled $l$ and form a blue edge. The labels $i,k,l$ are distinct. Each vertex of label $j$ sees all the $x_a$ for $a\ne j$ in the colour of $x_j x_a$. In addition, both vertices of the red pair see $x_k$ in red, and both of the blue pair see $x_l$ in blue.
+\end{enumerate}
+
+The first check fixes the six edges of the specified bowtie and enumerates all $2^{15}$ remaining assignments. The second grows all possible cliques from the specified red triangle, pruning whenever a forbidden configuration already occurs, and tries all omissions and all assignments of the six new edges. The edge to the omitted vertex is treated as missing. Adding it in either colour preserves any witness found. The third rotates the labels to make $i=0$ and tests the three possible positions of $z$ up to the symmetries of the two arms. It again prunes only upon finding an already forbidden pair of triangles.
+
+\newpage
+\subsection{Extremal choice and extension}
+
+Suppose that $G$ has no monochromatic tiling of size $m$. Choose disjoint families $\mathcal B,\mathcal T$ of pairwise disjoint blocks and triangles respectively, with all triangles of $\mathcal T$ of the same colour. First maximise $b=|\mathcal B|$, then $a=|\mathcal T|$. A block supplies either colour, so
+\[
+a+b\le m-1\le(n-d-4)/5.
+\]
+We maintain these sizes throughout all exchanges. Fix a set $X$ outside the families, $j=|X|\le5$, and let $U$ consist of the $u$ vertices left outside both families and $X$. Thus
+\[
+u=n-5b-3a-j\ge d+4+2a-j,\qquad
+2b+u=n-3(b+a)-j\ge 8d+12/5-j.
+\]
+
+\textbf{Extension claim.} Let $Q\subseteq X\cup V(\mathcal T)$ with $q=|Q|\le 6$. Suppose that, fixing $\mathcal T$ and $X$, some choice of $\mathcal B$ leaves an edge in $U$. Then some such choice of $\mathcal B$ leaves a vertex of $U$ seeing all of $Q$ (the edge need not remain).
+
+Assume this fails. Every vertex of $U$ then misses a vertex of $Q$ for every choice of the blocks. Among these choices (with no restriction on whether an edge remains) maximise $r=\omega(G[U])$, so $r\ge2$. Let $g,s$ count the blocks with respectively zero and one vertices failing to see all of $Q$. Each vertex has at most $d-1$ non-neighbours other than itself. Counting missing edges from $Q$ gives
+\[
+2b-2g-s+u\le q(d-1).
+\]
+A block of the first kind cannot be completely joined to an edge of $U$, by Fact 1. Indeed we could replace that block by the new block, leaving a vertex in the new unused set adjacent to all of $Q$. For one of the second kind, every edge of $U$ completely joined to it must have the single bad vertex as its unique releasable vertex.
+
+If $r\ge3$, let $L$ be a maximum clique in $U$. Each first-kind block sends at least $r-1$ missing edges to $L$, and each second-kind one sends at least $r-2$, since three fully joined vertices cannot all have pairwise differently coloured incidences to the centre. Every vertex in $U\setminus L$ misses at least one vertex of $L$. Consequently
+\[
+(r-1)g+(r-2)s\le r(d-1)-(u-r)=rd-u,
+\]
+so $2g+s\le2(rd-u)/(r-1)\le2d+1$, using $r\ge3$ and $u\ge d-1$.
+
+If $r=2$, fix an edge $vw$ of $U$. Let $e$ count the second-kind blocks fully joined to this edge. As $G[U]$ is triangle-free, $d_U(v)+d_U(w)\le u$. Counting missing edges from $v,w$ to the blocks gives
+\[
+g+s-e\le 2d-2u+d_U(v)+d_U(w)\le2d-u.
+\]
+If $e=0$ this gives $2g+s\le4d-2u$. Otherwise take one of these $e$ blocks $D$ and apply Fact 1. Interchanging the endpoints if necessary we can insert $w$ into $D$ and release $p$, leaving $vp$ an edge of the opposite colour in $U'=U-w+p$. By maximality of $r$, the vertex $p$ must miss every member of $N_U(v)\setminus\{w\}$. It must also miss a vertex of each of the other $e-1$ blocks, since an opposite-coloured fully joined edge cannot have a unique releasable vertex there. Finally, for each first-kind block completely joined to $v$, the vertex $p$ must miss a vertex of it. Calling the number of the latter blocks $g_v$ and using the non-neighbour budget of $v$ gives
+\[
+(d_U(v)-1)+(e-1)+g_v\le d-1,\qquad g-g_v\le d-u+d_U(v).
+\]
+Thus $e+g\le 2d-u+1$, and $2g+s\le4d-2u+1\le2d+3$.
+
+As $q\le6$ and $j\le5$, the two estimates imply
+\[
+ 8d-13/5\le 2b+u\le q(d-1)+2d+3\le8d-3 ,
+\]
+a contradiction. This proves the claim.
+
+\subsection{Completing the proof}
+
+First suppose $a>0$. Fix $T\in\mathcal T$, say red. Starting from $X=\emptyset$ apply the claim with $Q=T\cup X$ to grow a clique on $T\cup X$ to order seven. At each step $u>d$, so an edge exists. Maximality of $b$ excludes a block in this clique. Consequently there is no blue triangle. Indeed, if it meets $T$ we have a block. If it is disjoint from $T$, one vertex of one triangle sends two edges of the opposite colour to the other triangle, again giving a block. Otherwise each of the six vertices would account for at most one of the nine cross edges. Two disjoint red triangles would increase $a$ by replacing $T$. Use Fact 2 and the claim for the indicated six-set. At this step $j=4$, and $u\ge d+2a>d$ still guarantees an unused edge. The eight vertices would contain either an extra block or two disjoint red triangles, a contradiction.
+
+Now $a=0$. Starting again from the empty set apply the claim with $Q=X$ while $j\le4$ and there is an edge in $U$. If $U$ is independent, it has size at most $d$, so this can first happen at $j=4$, with $u=d$, and then every vertex of $U$ sees all of $X$. In all cases we get a clique $X$ of order five. There is no monochromatic triangle outside the blocks, so $X$ has precisely the colouring of Fact 3. Indeed a vertex with three neighbours in one colour would force a monochromatic triangle. Both colour degrees are therefore two and both colours form five-cycles. If any choice of blocks fixing $X$ leaves an edge in $U$, the claim produces a clique of order six, impossible by $R(3,3)=6$. Thus $U$ is independent, and each vertex misses at least one vertex of $X$. Hence $u\le d-1$ and so $u=d-1$, $5b=n-d-4$.
+
+No block together with $X$ contains two disjoint triangles of one colour, since these and the other $b-1$ blocks would give $b+1=m$ triangles of that colour. Every block must therefore miss an edge to $X$. Indeed, if all edges were present, temporarily erase one edge $x_i z$ to the block and apply Fact 3. If the erased edge was red, complete the red pair in the block with $x_k$. Choose a red neighbour $x_j$ of $x_i$ on the cycle with $j\ne k$. Restoring the edge gives the disjoint red triangle $zx_ix_j$. The blue case is symmetric.
+
+There are at most $5(d-1)-u=4(d-1)$ missing edges from $X$ to the blocks. Thus the number $s_1$ of blocks with exactly one missing edge satisfies
+\[
+s_1\ge 2b-4(d-1)\ge 3d+12/5>3(d-1).
+\]
+\paragraph{Counting labels.}
+Label each of these blocks by Fact 3. A vertex $z$ which is the sole vertex of label $i$ in its block $D$ must be nonadjacent to every vertex $y$ of label $i$ in every other labelled block $D'$. Indeed suppose $zy$ is red, exchanging colours if necessary. Write $N(j)$ for the neighbours of $j$ in the red five-cycle. The red pair in $D$ has label $k\ne i$, so choose $h\in N(k)\setminus(\{i\}\cup N(i))$, possible on a five-cycle. Extend this red pair by $x_h$.
+
+If $y$ belongs to the red pair of $D'$, take its partner with $x_i,x_p$ for one $p\in N(i)$, and take $zy$ with $x_j$ for the other $j\in N(i)$. Otherwise extend the red pair of $D'$ of label $k'$ by $x_{h'}$ for any $h'\in N(k')\setminus\{h\}$, and take $zy$ with $x_j$ for any $j\in N(i)\setminus\{h'\}$. These are three disjoint red triangles, which together with the other $b-2$ blocks contradict the assumption of no tiling of size $m=b+1$.
+
+Since $z$ also misses $x_i$, each label appearing as a singleton occurs at most $d-1$ times altogether on the labelled blocks. If at most three distinct labels occur as singletons, then $s_1\le3(d-1)$. If at least four do, then every labelled block contains at least three vertices with such labels, so $3s_1\le5(d-1)$. Both are impossible. This proves \cref{thm:exact}. \hfill$\square$
+
+\clearpage
+\section{Verification code for the exact theorem}\label{sec:code}
+This listing uses Python 3.9 or later and the standard library. The three functions check Facts 1, 2 and 3 in order. To reproduce the checks, copy the code between the listing delimiters in the TeX source to \texttt{verify.py} and run \texttt{python verify.py}. Alternatively, with the original filename, the following Python lines read the listing directly and run it without creating a separate script.
+\begin{verbatim}
+from pathlib import Path
+s = Path('monochromatic-triangles.tex').read_text(encoding='utf-8')
+code = s.split('% START verify.py' + '\n')[1].split('\n',1)[1]
+exec(code.split('\n' + r'\end{lstlisting}')[0])
+\end{verbatim}
+
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,numbers=left,numberstyle=\tiny\color{ink},numbersep=8pt,frame=lines,rulecolor=\color{ink}}
+% START verify.py
+\begin{lstlisting}
+"""Finite checks for the 35/37 theorem. Plain Python 3.9+, no dependencies."""
+from itertools import combinations, product
+
+if not __debug__:
+    raise RuntimeError('Run Python with assertions enabled.')
+
+R, B, M = 0, 1, 2  # M denotes a missing edge
+
+def c(g,i,j):
+    return g[min(i,j),max(i,j)]
+
+def triangles(g,n):
+    t=[[],[]]
+    for i,j,k in combinations(range(n),3):
+        a=g[i,j]
+        if a!=M and a==g[i,k]==g[j,k]:
+            t[a].append({i,j,k})
+    return t
+
+def two(ts):
+    return any(t.isdisjoint(u) for t,u in combinations(ts,2))
+
+def check_switch():
+    H=set(range(5))
+    fixed={(0,1):R,(0,2):R,(1,2):R,(0,3):B,(0,4):B,(3,4):B}
+    count=[0]*6
+    for core in product([R,B],repeat=4):
+        g=fixed|dict(zip(product([1,2],[3,4]),core))
+        uniq=set()
+        for col in (R,B):
+            g[5,6]=col
+            for bits in product([R,B],repeat=10):
+                g.update(zip(product(range(5),[5,6]),bits))
+                rs,bs=triangles(g,7)
+                blocks=[a|b for a,b in product(rs,bs) if a&b]
+                free=set().union(*(H-u for u in blocks))
+                count[len(free)]+=1
+                assert free
+                if len(free)==1:
+                    uniq.add(col)
+                    z=next(iter(free))
+                    assert g[0,5]!=g[0,6]
+                    assert any(g[z,i]!=col and ((H-{z})|{11-i}) in blocks
+                               for i in (5,6))
+        assert len(uniq)<=1
+    assert sum(count)==2**15
+    print('Switches, by number of releasable vertices:', count)
+
+def check_extension():
+    def rec(g,n):
+        red,blue=triangles(g,n)
+        if blue or two(red):return
+        if n==7:
+            yield g
+            return
+        for bits in product([R,B],repeat=n):
+            yield from rec(g|{(i,n):bits[i] for i in range(n)},n+1)
+    def good(g,k):
+        for bits in product([R,B],repeat=6):
+            it=iter(bits)
+            h=g|{(i,7):(M if i==k else next(it)) for i in range(7)}
+            red,blue=triangles(h,8)
+            has_block=any(k not in (a|b) and (a&b) for a,b in product(red,blue))
+            if not two(red) and not has_block:
+                return False
+        return True
+    num=0
+    for g in rec({(0,1):R,(0,2):R,(1,2):R},3):
+        assert any(good(g,k) for k in range(7))
+        num+=1
+    assert num==270
+    print('Seven-vertex cliques with a fixed red triangle:',num)
+
+def check_terminal():
+    # Rotate X so the single missing edge meets vertex 0.
+    # The centre of the block has index 5. Its red arms have indices
+    # 6,7 and its blue arms 8,9. The defect meets 5 or 6 or 8 up to symmetry.
+    X=range(5)
+    base={(i,j):int((j-i)%5 in (2,3)) for i,j in combinations(X,2)}
+    base.update({(5,6):R,(5,7):R,(6,7):R,(5,8):B,(5,9):B,(8,9):B})
+    def rec(g,n):
+        if n==10:
+            yield g
+            return
+        empty=[(i,n) for i in range(n) if (i,n) not in g]
+        for bits in product([R,B],repeat=len(empty)):
+            h=g|dict(zip(empty,bits))
+            # A disjoint pair anywhere among already specified edges is fatal.
+            partial={e:h.get(e,M) for e in combinations(range(10),2)}
+            if not any(two(ts) for ts in triangles(partial,10)):
+                yield from rec(h,n+1)
+    for z in (5,6,8):
+        num=0
+        for g in rec(base|{(0,z):M},5):
+            assert all(c(g,i,z)==c(g,i,0) for i in range(1,5))
+            labels=[[],[]]
+            for y in set(range(5,10))-{z}:
+                h=c(g,y,0)
+                w=[k for k in range(1,5) if c(g,k,0)==h
+                   and c(g,y,z)==h and all(c(g,i,y)==c(g,i,k) for i in X if i!=k)]
+                assert len(w)==1
+                labels[c(g,w[0],y)].append((w[0],y))
+            for h,group in enumerate(labels):
+                assert len(group)==2 and group[0][0]==group[1][0]
+                assert c(g,group[0][1],group[1][1])==h
+            assert labels[0][0][0]!=labels[1][0][0]
+            num+=1
+        assert num==4
+        print('Terminal configurations with defect at vertex',z,':',num)
+
+if __name__=='__main__':
+    check_switch()
+    check_extension()
+    check_terminal()
+\end{lstlisting}
+% END verify.py
+\end{document}
+

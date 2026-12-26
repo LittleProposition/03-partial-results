@@ -84,6 +84,21 @@ Preliminary manuscript; internally reviewed, not externally peer reviewed.
 Narins–Pokrovskiy–Szabó (Narins Pokrovskiy Szabo); Conjecture 6.2; Conjecture A; Di Braccio–Katsamaktsis–Ma–Malekshahian–Zhao; Leaf-to-leaf paths and cycles in degree-critical graphs; 3-critical graph; degree 3-critical graph; 2-degenerate proper induced subgraphs; n vertices 2n−2 edges; minimum number of distinct cycle lengths; cycle spectrum; 3 log₂ n; O(log log n); Bollobás–Brightwell; forward orientation; vine; antichain; leaf-to-leaf distances; 3-critical 图圈长谱.
 
 
+## [Disjoint triangles of one colour under a minimum degree condition](./monochromatic-triangles/)
+
+The draft gives the leading term for the number of vertex-disjoint triangles of one colour guaranteed by the minimum degree of a red–blue graph. A five-part construction contradicts (C.1) and (C.2) of Balogh–Freschi–Treglown Question 1.6. The proposed first-order threshold for $\delta/5-o(n)$ is $10n/11$.
+
+A separate computer-assisted argument gives the exact value $\lfloor(\delta+1)/5\rfloor$ for $\delta\ge35n/37$. Exact rounding in the intermediate ranges remains unresolved in this preliminary manuscript.
+
+[PDF](./monochromatic-triangles/monochromatic-triangles.pdf) · [TeX](./monochromatic-triangles/monochromatic-triangles.tex) · [Notes](./monochromatic-triangles/README.md)
+
+**Problem and background**  
+[Balogh, Freschi and Treglown, *Ramsey-type problems for tilings in dense graphs*, Question 1.6](https://arxiv.org/pdf/2502.13876#page=4)
+
+**Keywords and related searches**  
+Monochromatic triangle tilings, vertex-disjoint triangles, minimum degree, Ramsey-type tilings in dense graphs, fractional triangle packings, Balogh–Freschi–Treglown Question 1.6.
+
+
 ---
 
 [Manuscripts in preparation](https://github.com/LittleProposition/01-manuscripts-in-preparation) · [Complete results](https://github.com/LittleProposition/02-complete-results) · **Partial results**
